@@ -1,0 +1,138 @@
+{
+  "scene_id": "scene0575_01",
+  "dataset": "ScanNet-v2",
+  "split": "validation",
+  "source": "Supplementary Figure 1a",
+  "camera": {
+    "projection": "orthographic",
+    "azimuth_deg": 95,
+    "elevation_deg": 24,
+    "viewport_coverage": 0.98,
+    "paper_bounds_padding": 1.07,
+    "width": 1000,
+    "height": 750
+  },
+  "target_instance": 5,
+  "distractor_instance": 6,
+  "trajectory_repeat": 0,
+  "click_ids": [
+    105436,
+    104039,
+    106432,
+    100762,
+    99939
+  ],
+  "marker_uv": [
+    [
+      0.223825,
+      0.349128
+    ],
+    [
+      0.349034,
+      0.159477
+    ],
+    [
+      0.188633,
+      0.380735
+    ],
+    [
+      0.291317,
+      0.399289
+    ],
+    [
+      0.395061,
+      0.890595
+    ]
+  ],
+  "display_points": 7494,
+  "color_scale": {
+    "lookup": "static/gallery/cosine-scale.png",
+    "palette_sha256": "75c81f5910bd7add88c2932b78a4628411fc3fc64db53944dfd9254033bbae28",
+    "clamp": [
+      0,
+      1
+    ],
+    "labels": [
+      "\u2264 0",
+      "0.5",
+      "1"
+    ],
+    "score": "Maximum original-descriptor cosine similarity to the first N positive clicks. All response views share the same palette, camera and range."
+  },
+  "files": {
+    "rgb.webp": {
+      "bytes": 363446,
+      "sha256": "586023ae4a12ea0dcc7981164eaa568405bc3438c79683845fb3914719643948"
+    },
+    "loc3d-1.webp": {
+      "bytes": 368914,
+      "sha256": "4d044be4cb5e376c549d02cdf3fee951b58a892911fd05afb05941c9b5cfdf9e"
+    },
+    "loc3d-2.webp": {
+      "bytes": 362532,
+      "sha256": "f5ea85eda8f7e7142c52bb3fda8e39300c78c7ecdd6bf5cab99ec59ec5848e08"
+    },
+    "loc3d-3.webp": {
+      "bytes": 367892,
+      "sha256": "c8fa9ca351377544404193d9fb0f0667b5de5ff129535f0a168289231f6264fe"
+    },
+    "loc3d-4.webp": {
+      "bytes": 368570,
+      "sha256": "d8d7f30841e34767d81fe3a8a43f4ce7c18c77d5c2f24adc8428191b3d2998dc"
+    },
+    "loc3d-5.webp": {
+      "bytes": 367272,
+      "sha256": "7008b2df41535d5d799c01052a9e719c80ccbcc39ed6fc73a13c72409d3f8cdd"
+    },
+    "segment3d-1.webp": {
+      "bytes": 351372,
+      "sha256": "eb0b2b6cd6cef5866ebb137f338276c726014300fc623117ff99091539286053"
+    },
+    "segment3d-2.webp": {
+      "bytes": 349132,
+      "sha256": "f03f89f2ea07f772eac4e944fee8e40a25b14e1d4c23ec9090aaf5767fdb7180"
+    },
+    "segment3d-3.webp": {
+      "bytes": 349976,
+      "sha256": "77607933141e1c6b6c89b989bfc0f0aaba238a65b245127c289a712f9ffb7a3f"
+    },
+    "segment3d-4.webp": {
+      "bytes": 344566,
+      "sha256": "f4002fafd50d9b50f9b101869bad31df6f2a4bc5e237fba3b0e001cfe66dea9d"
+    },
+    "segment3d-5.webp": {
+      "bytes": 345064,
+      "sha256": "67a0967cbd18e01e80c4a8272180d6cb387c5fddfb1ba50b554f2df6b53ce2ad"
+    }
+  },
+  "models": {
+    "loc3d": {
+      "display_name": "LOC3D",
+      "native_dimensions": 72,
+      "grid_m": 0.02,
+      "checkpoint_sha256": "bd11b9c19e21b4c220bd23bff0402fb73ad9a86197ef4ee5c3e4ee81229a447c",
+      "feature_file_sha256": "f94395f9fc3146bb7bbe721ccf0bb451c8371d38e5e8db17d52b7efeb2d48f3e"
+    },
+    "segment3d": {
+      "display_name": "Segment3D",
+      "native_dimensions": 96,
+      "grid_m": 0.02,
+      "checkpoint_sha256": "2affe626b3b3fa16e11f63875cffc635eb1ffb64b16c216ce2bffd6851416f64",
+      "feature_file_sha256": "fde8106fd61669ce41e6f4f92a4972ce841382e139827543054a476915e1bb94",
+      "source": "CPU replay of the frozen Segment3D encoder with the original scene, shared evaluation grid and checkpoint. The saved pair AP and AUROC were verified at both measured click counts.",
+      "evaluator_sha256": "6d04ad61ab34b0f082a2bdde08d1b35479e32f79daff710b4374c62b27516a62",
+      "encoder_state_sha256": "d07fd762f719d63ad86fedc8c285315e2780792ebd78e5ae63f17cd12e7a9263",
+      "common_grid_sha256": "2e7fa6d3d97d1f3e64ac9fa557dec0e0367884e5db857d5f0fa8f6c82965f24e",
+      "source_scene_sha256": "118b390ef516e4be48dd5d0f1514ba2cce5b2508149c03b867965942e4a9b9a1"
+    }
+  },
+  "scoring": "Original annotated vertices on the two chairs are displayed and queried through the common 2 cm grid. The original clicked vertices are excluded from the paper\u2019s pair ranking. Shared clicks are overlaid by the viewer.",
+  "source_assets": {
+    "pair_ply_sha256": "3d3d2e8d215af485fc1f519a7bcddb8e8dfdc4ab5135e96c3dd3fc03528d7a8f",
+    "pair_camera_sha256": "1c86d4df96a5c9e24ad3f2f589070708bb3c4a56ab11bfdb33054e7d2fce516c",
+    "pair_list_seal_sha256": "2b184dc746de4a8ff55032c03c4bd2d8ad5390e5e40395829bbbaf8dfa7484d0",
+    "scene_scores_sha256": "5f1a8eddc78b4e597ba506b34a2014e6a26b4305d4c2942a14bff0cfb02f6c10",
+    "color_npy_sha256": "b5a5e9d7fd98e5f0b26b2a056dd4af1c939e27cd070a6fe13c03d10601590740",
+    "common_mapping_sha256": "2e7fa6d3d97d1f3e64ac9fa557dec0e0367884e5db857d5f0fa8f6c82965f24e"
+  }
+}

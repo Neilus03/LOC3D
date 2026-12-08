@@ -1,0 +1,4 @@
+# Per-point ScanNet coordinates are available for local inspection.
+static/scenes/*
+!static/scenes/demo/
+__pycache__/

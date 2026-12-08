@@ -1,0 +1,164 @@
+{
+  "dataset": "ScanNet-v2",
+  "split": "validation",
+  "task": "class-agnostic instance segmentation",
+  "training": "Full-data Mask3D fine-tuning of the backbone and decoder with equal learning rates. LOC3D is initialized from its selected-proposal epoch-150 checkpoint. Utonia-S is initialized from its own pretrained weights.",
+  "display": "Masks with score >= 0.25 and at least 100 original vertices, descending score, greedy mask NMS at IoU 0.5, maximum 20 masks. Highest score claims overlapping vertices. Unclaimed vertices retain RGB.",
+  "colors": "One-to-one Hungarian prediction-to-instance matching at IoU >= 0.1 selects display colors only. Each retained mask is overlaid at 72% opacity.",
+  "evaluation": "Qualitative replays, RGB + normals, 5 cm, per-scene BatchNorm without updating running statistics. AP uses raw proposals. These display filters are only used for the images.",
+  "sources_relative_to": "/cluster/work/igp_psr/nedela/loc3d_visual_reset_20261107",
+  "checkpoints": {
+    "utonia-50": {
+      "checkpoint_sha256": "4726090ff055385d10482df52f9a64e9fcf3cd746f5800c199956ea25b0fd6db",
+      "checkpoint_file": "epoch_0050.pt",
+      "model": "Utonia-S + Mask3D",
+      "training_epoch": 50,
+      "config_sha256": "e8667dbd13fbe6625f7132118812a70ea2f9743937992164326cef2ec2467dc9",
+      "evaluation_sha256": "3b7d5e0d4c75c98d21261d2d882ecce8f4c0c76deb78056c4ebebf15d351c548"
+    },
+    "loc3d-50": {
+      "checkpoint_sha256": "7176daac83384534f3ba44a595a64b53a37f03a30e75a589772b98215937570b",
+      "checkpoint_file": "epoch_0050.pt",
+      "model": "LOC3D + Mask3D",
+      "training_epoch": 50,
+      "config_sha256": "45781ffc12a906607e71c0926292fe031991ab8557a34dbedf1190becc3ddb48",
+      "evaluation_sha256": "4a81b0a50627c35717c26702d02f0f7b50f80ca69b48a0d420d7b1243fcb03d6"
+    },
+    "utonia-600": {
+      "checkpoint_sha256": "c543ad3305388cf3a292a073b02c19de2fc80853f01d6e3514793e61b8aaa305",
+      "checkpoint_file": "epoch_0600.pt",
+      "model": "Utonia-S + Mask3D",
+      "training_epoch": 600,
+      "config_sha256": "e8667dbd13fbe6625f7132118812a70ea2f9743937992164326cef2ec2467dc9",
+      "evaluation_sha256": "b22e9cd17535fcee1b75d380597b475d3b94229a957d64b8117b479cd5c407c9"
+    },
+    "loc3d-600": {
+      "checkpoint_sha256": "abedc85a09d9d13f4f84637f2571446e4117c5aae193cc4e2a5b1ea4cc6199d1",
+      "checkpoint_file": "epoch_0600.pt",
+      "model": "LOC3D + Mask3D",
+      "training_epoch": 600,
+      "config_sha256": "45781ffc12a906607e71c0926292fe031991ab8557a34dbedf1190becc3ddb48",
+      "evaluation_sha256": "4d6402350a9df5e6cac7571c09d4a278c92747a2a92e06b3dcd37a649e36321e"
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene0552_00",
+      "name": "Adjacent tables and chairs",
+      "width": 960,
+      "height": 720,
+      "camera_source": "new_figures_b/cpu_renders/scene0552_00_yaw135/rendering.json",
+      "camera_sha256": "ff7a74adc429649daa65e096dcd6a11a0126e6645b9b5857304971e2e616a365",
+      "projection_bbox_xyxy": [
+        205,
+        9,
+        1399,
+        1085
+      ],
+      "source_mesh_sha256": "3631fc64ba6926c86ebb1209f62eb1f8738d87b7147a2844cfe19a962889457a",
+      "layers": {
+        "rgb": {
+          "file": "scene0552_00/rgb.webp",
+          "source_image": "new_figures_b/cpu_renders/scene0552_00_yaw135/input.png",
+          "source_sha256": "d70bdea2096454889469370d626e9baa527891f359b5a7c24151b4fe0ef3e025",
+          "sha256": "640cbdf3b0dbc9695e3bec7a0474adac3e1eafabfe0059fb749d16a291d5760d"
+        },
+        "utonia-50": {
+          "file": "scene0552_00/utonia-50.webp",
+          "source_image": "new_figures_b/cpu_renders/scene0552_00_yaw135/utonia_50.png",
+          "source_sha256": "ba9e5598ac19a3d839918e5bfe73e9354f4b7f4a7bced71318ee15178a2ab2d7",
+          "sha256": "a95489f92dc0a88d05c71834870018d9aca792f789bf0cfb5b825046fe005f81",
+          "complete_receipt": "mask3d/predictions/scene0552_00/utonia/epoch_0050/COMPLETE.json",
+          "complete_sha256": "71ef752dc2fcf3c6278500b650fe5680d9f4ebf6d96a479ffbbcd9d724bc5bd8",
+          "proposals_sha256": "01265eae5d6bbf1864190a7fc7d021a0f5e73716d616ad62744c962876a63dad"
+        },
+        "loc3d-50": {
+          "file": "scene0552_00/loc3d-50.webp",
+          "source_image": "new_figures_b/cpu_renders/scene0552_00_yaw135/loc3d_50.png",
+          "source_sha256": "e71f07d36bf3779579077f6c5848eaaa5b32f40e7f33c820763c0515f9702be9",
+          "sha256": "5b494e573f9aa34eaf3a362cdce7d68302c0f8e176198453ae05ac93e4df8164",
+          "complete_receipt": "mask3d/predictions/scene0552_00/loc3d/epoch_0050/COMPLETE.json",
+          "complete_sha256": "6f599594ca92cefbb84c7a43a0b2842dbfd364ebbaffa0be7232e0c513aa5b3a",
+          "proposals_sha256": "776909981b3c292dcbbae5bcd2a42d986316b95cf5c81f6da0b37189d07555a1"
+        },
+        "utonia-600": {
+          "file": "scene0552_00/utonia-600.webp",
+          "source_image": "new_figures_b/cpu_renders/scene0552_00_yaw135/utonia_600.png",
+          "source_sha256": "287a8b962cb8094081e5b0bf7f7ccd0f36afaf8bb7e4eaf94863ca3d6d65ad58",
+          "sha256": "230e5d4017849be79d159dd158a3cc68fd342705a0de7e8a29c65b69dfacbfa9",
+          "complete_receipt": "mask3d/predictions/scene0552_00/utonia/epoch_0600/COMPLETE.json",
+          "complete_sha256": "66b85498bb67e0c06bf915da3e96e056afa540d96c26dabe6fb5a3c91015d1fd",
+          "proposals_sha256": "0fe015f8a27090912bc43180b25a184f0db4649c858da75b218cc03c845f5b63"
+        },
+        "loc3d-600": {
+          "file": "scene0552_00/loc3d-600.webp",
+          "source_image": "new_figures_b/cpu_renders/scene0552_00_yaw135/loc3d_600.png",
+          "source_sha256": "aa27c6f6773f3cb7aef85ad7c5fe2e0c0612eced9aaf77b3b5e49e7789e1a692",
+          "sha256": "2f1356360ae7add391215446c74c338518c6b7dd8b4cb9cb668cc32906834c68",
+          "complete_receipt": "mask3d/predictions/scene0552_00/loc3d/epoch_0600/COMPLETE.json",
+          "complete_sha256": "eb2cf5e2f530a4b60e1eba7d85b86cd447fd376440cdd1bf9937716478cd044a",
+          "proposals_sha256": "dfc0ecd4f20443c35f7ab6cd55aacd49c1eb8bd653e2914e03009c3fdfea02f4"
+        }
+      }
+    },
+    {
+      "id": "scene0329_01",
+      "name": "Facing sofas",
+      "width": 960,
+      "height": 720,
+      "camera_source": "story/downstream_training/cpu_renders/scene0329_01_yaw45/rendering.json",
+      "camera_sha256": "25a54a9cdb37a6e20f25b0f82b8f32ccc13f28a5c1b8dd99d2652d71e962aae7",
+      "projection_bbox_xyxy": [
+        140,
+        19,
+        1461,
+        1090
+      ],
+      "source_mesh_sha256": "9e08cbead3e668429b4c6c999a8354ded212e37c40028c22167e36e3b2d96456",
+      "layers": {
+        "rgb": {
+          "file": "scene0329_01/rgb.webp",
+          "source_image": "story/downstream_training/cpu_renders/scene0329_01_yaw45/input.png",
+          "source_sha256": "387644a7bbf216c31592230e3885bd52356940fc73b33e77c499ad1511c25302",
+          "sha256": "c426cd9b07a8d1ce73d9a89ee9ace6acd901878ab81d5bb7bad9d5fd00e71cb5"
+        },
+        "utonia-50": {
+          "file": "scene0329_01/utonia-50.webp",
+          "source_image": "story/downstream_training/cpu_renders/scene0329_01_yaw45/utonia_50.png",
+          "source_sha256": "1854e4ce0664efcf57659a03c414ff2b69b5718ea5e57750c212cb5c3f130d63",
+          "sha256": "2122b8a7ff522e2da27704ece3af7765718720c08b8bd49b0d90d8acacdb48b5",
+          "complete_receipt": "mask3d/predictions/scene0329_01/utonia/epoch_0050/COMPLETE.json",
+          "complete_sha256": "2ef9d3cfe6056a52be899c6fef26acc77ed79886b73899efb1a489ba6b43e62c",
+          "proposals_sha256": "a6695dd7e531da738835b31bf7bfd26b66fd67b015f80011463fa79ecff5918a"
+        },
+        "loc3d-50": {
+          "file": "scene0329_01/loc3d-50.webp",
+          "source_image": "story/downstream_training/cpu_renders/scene0329_01_yaw45/loc3d_50.png",
+          "source_sha256": "1439f3aa9cdbc3cb8655eb0a09131cb8a54baddb88178704e1ad530a67b0e749",
+          "sha256": "396ef3ffe9af2839fd7cb59c905307d8b2f6276fb033b26fa5097f10f391a236",
+          "complete_receipt": "mask3d/predictions/scene0329_01/loc3d/epoch_0050/COMPLETE.json",
+          "complete_sha256": "10433e510b991a522f334e8cbff0bb63131bc1d516c17cf7b7359d5acfbccf78",
+          "proposals_sha256": "d31bc12c68695798ce673925526b349610cb72f55c1276c740f830a1ea022108"
+        },
+        "utonia-600": {
+          "file": "scene0329_01/utonia-600.webp",
+          "source_image": "story/downstream_training/cpu_renders/scene0329_01_yaw45/utonia_600.png",
+          "source_sha256": "c6f72e3e09d7ead10fef319b6082e8b670703d581c6ec3b6c727fac2c12f8118",
+          "sha256": "cbf8f158e222c3b5f0c1089de390312b7c5541cbdbf238ecb792d9857bd430a5",
+          "complete_receipt": "mask3d/predictions/scene0329_01/utonia/epoch_0600/COMPLETE.json",
+          "complete_sha256": "df889634ce63d45ff75857b086d4ccadb6be5e070b7f3916b4bb0f1dfe2f2228",
+          "proposals_sha256": "ecab1d493742bc0004410fed969efbd9811a75e382abeceade14722d104babd2"
+        },
+        "loc3d-600": {
+          "file": "scene0329_01/loc3d-600.webp",
+          "source_image": "story/downstream_training/cpu_renders/scene0329_01_yaw45/loc3d_600.png",
+          "source_sha256": "6ef7c57eb25ebaa1550287dacb42a41467bf2f5b2ec987b3e6f8238515457c3e",
+          "sha256": "f782fa5787ea4ed851e5a1d226d560d33d6e150112f06859de0978dc9c7ed427",
+          "complete_receipt": "mask3d/predictions/scene0329_01/loc3d/epoch_0600/COMPLETE.json",
+          "complete_sha256": "76332d4281d058983e2a1131ac910fad994e7dbd9002cf47adb722c6f3278c38",
+          "proposals_sha256": "29f537afd5cddd97bbea8ab105ef6ded1fc6a68f3a8560d4af155f20c74f3d42"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "scene_id": "scene0616_00",
+  "dataset_split": "ScanNet v2 validation",
+  "encoder": "LOC3D, finest decoder features at epoch 150",
+  "native_dimension": 72,
+  "grid_m": 0.05,
+  "fits": "Spherical k-means on cells containing any eligible ScanNet200 original vertex, with equal cell weight; five restarts, feature-only selection; original Hungarian coloring. Non-instance vertices gray.",
+  "source_geometry": "delimit3d_feature_clustering_scannet200_20261022_v1/inputs/scene0616_00/scene.npz",
+  "source_fields": "loc3d_teaser_utonia_gt_background_gray_20261028_v1/provenance.json (scene0616_00; litept_sam2_selected_proposal_100k_e0150)",
+  "source_foreground_state": "loc3d_foreground_kmeans_20261107_v1/litept_sam2_selected_proposal_100k_e0150_state.npz",
+  "projection": "Project homogeneous original XYZ with P; divide the first two coordinates by the third. Subtract projected_bounds_center_px, multiply by projected_bounds_scale and add image_size / 2. All four views share the same depth buffer.",
+  "publication_relation": "Website rerender of Figure 1 scene and original query. The projection was recovered from submitted panels, then reframed to include the full height cut.",
+  "height_clip_m": 1.65,
+  "camera_forward_depth_order": [
+    -0.5720614028176845,
+    -0.5720614028176843,
+    0.5877852522924731
+  ],
+  "supersampling": 2,
+  "point_radius_px": 4,
+  "pca_color_radius": 0.7272914055881292,
+  "source_points": 310248,
+  "displayed_vertices": 211351,
+  "foreground_cells": 26601,
+  "full_native_cells": 46676,
+  "K": 25,
+  "foreground_vertices": 169987,
+  "camera_projection_matrix": [
+    [
+      -0.030836145548087612,
+      0.030495652365984668,
+      0.00011676247057062717,
+      -0.13256831420087414
+    ],
+    [
+      0.017695015594867324,
+      0.018082187447808824,
+      0.035003004548634205,
+      -0.22500390707588092
+    ],
+    [
+      -7.517641577874942e-07,
+      1.8890617352951444e-07,
+      5.564706146656713e-07,
+      -0.0002685502117359924
+    ]
+  ],
+  "projected_bounds_center_px": [
+    535.988481164171,
+    390.4538471322786
+  ],
+  "projected_bounds_scale": 0.966796478422109,
+  "image_size": [
+    1080,
+    778
+  ],
+  "query_vertex": 175325,
+  "query_pixel": [
+    315.0572547032873,
+    388.7290116689701
+  ],
+  "query_instance": 8,
+  "raw_geometry_sha256": "109bb8319d5e2c34c16276ca79737857aaddf3961dff05d36c56786a3f41ea19",
+  "checkpoint_sha256": "bd11b9c19e21b4c220bd23bff0402fb73ad9a86197ef4ee5c3e4ee81229a447c",
+  "feature_sha256": "f354779914451ecae07febcdbdb6c94afd4e10aff65100816f7d7b19a5f75a2e",
+  "selected_fit_state_sha256": "93129353a244c96ce0756fceeab28d922a8ba6cd53148abec3258cdd6bad51cb",
+  "render_archive_state_sha256": "c0c25c840c4035a69f476dab7f8b4c8303fc752b94c722394f190d8a1cdebc6b",
+  "pca_cosine_state_sha256": "c78bd3d397edd78d4132951c80c6701c2306a3e3bc8d136df78f7ef9a43bb313",
+  "query_cell_similarity_is_one": true,
+  "foreground_support_and_selected_assignment_verified": true,
+  "render": {
+    "rgb.webp": "800cd764797120eed4a07cea2eb58e9a856e27f1523a65779161ef1e9b46dd6c",
+    "loc3d-pca.webp": "a5ca6503c875a4a3d2f168f6ffbfcddc5bd81fd3b7551ac408eccd17ae45221b",
+    "loc3d-similarity.webp": "218d5fa629f74418b7e27342703d62ccc80a3ac31a8386ff9d1c3fab518ea2c1",
+    "loc3d-clusters.webp": "b0405b0f69e9230c670e2d072bf4f8e323fe10855cb5bb514dcc0423a74492a7"
+  },
+  "all_alpha_channels_identical": true
+}

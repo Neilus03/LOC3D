@@ -1,0 +1,5 @@
+*.f16 binary
+*.f32 binary
+*.u16 binary
+*.u32 binary
+*.rgb8 binary
