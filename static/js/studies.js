@@ -207,7 +207,7 @@ const partExamples = [
   ]},
   {id: 'molded', name: 'Molded chairs', steps: [
     ['Left chair', '1 click', 'The positive query is on the left chair. The first LOC3D prediction also includes 31 foreground vertices outside this display crop.'],
-    ['Upper region', '1 click · new query', 'Start a new query on the upper region.'],
+    ['Upper region', '1 click · new query', 'Start a new query on the upper region. The Segment3D prediction extends to the neighboring backrest.'],
     ['Exclude seat', '2 clicks', 'A background click on the seat refines the upper-region selection.']
   ]},
   {id: 'pedestal', name: 'Pedestal table', steps: [
@@ -220,9 +220,15 @@ const partExamples = [
 function mountParts(root) {
   root.classList.add('ls-study', 'ls-parts');
   const exampleBar = group('Object examples', 'ls-object-list');
-  const screen = comparison('Input RGB and recorded LOC3D predictions');
+  const screen = comparison('Segment3D and LOC3D predictions from identical clicks');
   const toolbar = el('div', 'ls-toolbar');
-  toolbar.append(screen.layouts, expandControl(root));
+  const inputToggle = action('Show input', () => {
+    inputShown = inputToggle.getAttribute('aria-pressed') !== 'true';
+    render();
+  }, 'ls-button');
+  const options = el('div', 'ls-inline');
+  options.append(inputToggle, screen.layouts);
+  toolbar.append(options, expandControl(root));
   const timeline = group('Recorded click states', 'ls-steps');
   const legend = el('div', 'ls-legend');
   for (const [type, text] of [['mask', 'Predicted mask'], ['positive', 'Foreground click'], ['negative', 'Background click']]) {
@@ -231,7 +237,7 @@ function mountParts(root) {
     legend.append(key);
   }
   const note = status();
-  let current = 0, step = 0;
+  let current = 0, step = 0, inputShown = false;
   let displayedExample = 0, shown, latest;
   function labelSteps(index) {
     displayedExample = index;
@@ -241,25 +247,27 @@ function mountParts(root) {
     });
   }
   async function render() {
-    const selection = {current, step};
+    const selection = {current, step, inputShown};
     const item = partExamples[current], [stepName,, description] = item.steps[step];
-    const pending = screen.update([
-      {url: asset(studiesURL, item.id + '-input.webp'), name: 'Input RGB',
-       alt: item.name + ', original RGB crop'},
-      {url: asset(studiesURL, item.id + '-loc3d-' + (step + 1) + '.webp'), name: 'LOC3D',
-       alt: 'LOC3D prediction for ' + item.name + ', ' + stepName.toLowerCase() + ', with recorded click markers'}
-    ]);
+    const pending = screen.update((inputShown ? ['rgb', 'loc3d'] : ['segment3d', 'loc3d']).map(model => {
+      const name = {rgb:'Input RGB', loc3d:'LOC3D', segment3d:'Segment3D'}[model];
+      const file = model === 'rgb' ? 'input' : model + '-' + (step + 1);
+      return {url:asset(studiesURL, item.id + '-' + file + '.webp'), name,
+        alt:model === 'rgb' ? item.name + ', original RGB crop' : name + ' prediction for ' + item.name + ', ' + stepName.toLowerCase() + ', with recorded click markers'};
+    }));
     latest = pending;
     const ready = await pending;
     if (latest !== pending) return;
     if (!ready) {
-      if (shown) ({current, step} = shown);
+      if (shown) ({current, step, inputShown} = shown);
       return;
     }
     shown = selection;
     labelSteps(current);
     choose(exampleBar, current);
     choose(timeline, step);
+    inputToggle.setAttribute('aria-pressed', String(inputShown));
+    inputToggle.textContent = inputShown ? 'Hide input' : 'Show input';
     note.textContent = description;
   }
   partExamples.forEach((item, i) => {
@@ -272,7 +280,7 @@ function mountParts(root) {
     button.append(el('strong'), el('small')); timeline.append(button);
   }
   root.append(exampleBar, toolbar, screen.node, legend, timeline, note,
-    caption('Supplementary Fig. 2 · ScanNet. Saved AGILE3D predictions from frozen backbones with heads trained on the full ScanNet training set. Each new query clears the earlier clicks.'));
+    caption('Supplementary Fig. 2 · ScanNet. Saved AGILE3D predictions from frozen backbones with heads trained on the full ScanNet training set. Both methods receive the same clicks. Each new query clears the earlier clicks.'));
   labelSteps(current);
   render();
 }

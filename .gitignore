@@ -1,4 +1,4 @@
-# Per-point ScanNet coordinates are available for local inspection.
+# Other per-point scan exports are available for local inspection.
 static/scenes/*
-!static/scenes/demo/
+!static/scenes/frl_apartment_1/
 __pycache__/

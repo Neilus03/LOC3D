@@ -251,7 +251,7 @@ function room(root, manifest, points, truth, cells, array, rooms, changeRoom, or
   roomMenu.value = manifest.scene_id;
   $('.xp-room-label').hidden = !actualRooms.length;
   $('.xp-scene-name').hidden = Boolean(actualRooms.length);
-  $('.xp-scene-name').textContent = manifest.placeholder ? 'Synthetic room' : manifest.scene_id;
+  $('.xp-scene-name').textContent = manifest.scene_name || (manifest.placeholder ? 'Synthetic room' : manifest.scene_id);
   $('.xp-dataset').textContent = manifest.placeholder ? '' : manifest.dataset + ' · ' + manifest.split;
   $('.xp-placeholder').hidden = !manifest.placeholder;
   $('.xp-model').hidden = models.length === 1;

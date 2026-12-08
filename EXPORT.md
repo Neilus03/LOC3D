@@ -1,6 +1,16 @@
 # Export interactive 3D rooms
 
-The public gallery displays the paper’s rendered examples. Its optional free-orbit demonstration uses a labelled synthetic room. The private preview also opens real 3D rooms with point descriptors. The private room catalog and coordinates are Git-ignored.
+The public gallery displays the paper’s rendered examples. The public free-camera viewer uses the Replica apartment from the supplementary film. The private preview also opens real 3D rooms with point descriptors. The private room catalog and coordinates are Git-ignored.
+
+## Rebuild the Replica apartment
+
+Run in the site directory with the Euler CPU environment. This reads the archived film inputs and checks their digests. It exports only measured display samples and PCA-reduced LOC3D features. Spherical k-means fits the native features of cells touching the film’s archived annotated foreground. The manifest records the foreground count, retained instance labels, frozen checkpoint and feature counts. Geometry and RGB are derived from the real scan under the [Replica Dataset Research Terms](https://github.com/facebookresearch/Replica-Dataset/blob/main/LICENSE).
+
+```bash
+module load stack/2024-06 gcc/12.2.0 python/3.12.8
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+/cluster/work/igp_psr/nedela/litept-env/bin/python -B tools/export_replica.py ../loc3d-room-exports/frl_apartment_1
+```
 
 ## Rebuild the four private examples on CPU
 
