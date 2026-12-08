@@ -104,16 +104,12 @@
 #lm-svg .lm-zrow.on{opacity:1}
 #lm-svg .lm-zrow.hl .lm-zlab{font-weight:800}
 #lm-svg .lm-zdot{fill:var(--lm-arrow)}
-#lm-svg .lm-sphere{fill:none;stroke:var(--lm-box-stroke);stroke-width:1.3;stroke-dasharray:3 4}
-#lm-svg .lm-emb-n{fill:var(--lm-arrow)}
-#lm-svg .lm-emb circle{stroke:var(--lm-surface);stroke-width:1.6}
-#lm-svg .lm-emb text{font-family:"Times New Roman",Times,"Nimbus Roman","DejaVu Serif",serif;font-size:15px;font-weight:700}
-#lm-svg .lm-eline{stroke-width:2;opacity:0;transition:opacity .3s}
-#lm-svg .lm-eline.pos{stroke:var(--lm-pos)}
-#lm-svg .lm-eline.neg{stroke:var(--lm-neg);stroke-dasharray:4 3;stroke-width:1.6}
-#lm-svg .lm-eline.on{opacity:.9}
-#lm-svg .lm-phase{font-size:11.5px;font-weight:700;opacity:0;transition:opacity .3s}
-#lm-svg .lm-phase.on{opacity:1}
+#lm-svg .lm-cmark text{font-family:"Times New Roman",Times,"Nimbus Roman","DejaVu Serif",serif;font-size:15px;font-weight:700;paint-order:stroke;stroke:var(--lm-surface);stroke-width:3.4px;stroke-linejoin:round}
+#lm-svg .lm-cmark circle{stroke:var(--lm-surface);stroke-width:1.5}
+#lm-svg .lm-cmark .lm-cring{fill:none;stroke:#1f8fd6;stroke-width:1.6}
+#lm-svg .lm-cval{font-family:Inter,Arial,sans-serif;font-size:11.5px;font-weight:700;font-variant-numeric:tabular-nums}
+#lm-svg .lm-ph1{fill:var(--lm-m1);font-weight:700}
+#lm-svg .lm-ph2{fill:var(--lm-m2);font-weight:700}
 #lm-svg .lm-chip rect{fill:var(--lm-box);stroke:var(--lm-box-stroke);transition:fill .35s,stroke .35s}
 #lm-svg .lm-chip text{font-size:11.5px;font-weight:600;fill:var(--lm-sub);transition:fill .35s}
 #lm-svg .lm-chip.on rect{fill:var(--lm-hot-soft);stroke:var(--lm-hot)}
