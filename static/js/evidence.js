@@ -68,35 +68,3 @@ window.addEventListener("pageshow", event => {
   if (event.persisted) restoreResultState();
 });
 restoreResultState();
-
-for (const diagram of document.querySelectorAll("[data-method]")) {
-  const group = diagram.querySelector(".ev-method-choices");
-  const buttons = [...group.querySelectorAll("button")];
-  const panels = [...diagram.querySelectorAll("[data-view]")];
-  const play = document.createElement("button");
-  play.type = "button";
-  play.textContent = "Play walkthrough";
-  let step = 0, timer;
-  function show(index) {
-    step = index;
-    buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === step)));
-    for (const panel of panels) panel.hidden = panel.dataset.view !== buttons[step].dataset.proposal;
-  }
-  function stop() {
-    clearInterval(timer);
-    timer = undefined;
-    play.textContent = "Play walkthrough";
-  }
-  buttons.forEach((button, i) => button.addEventListener("click", () => { stop(); show(i); }));
-  play.addEventListener("click", () => {
-    if (timer !== undefined) { stop(); return; }
-    show(0);
-    play.textContent = "Pause walkthrough";
-    timer = setInterval(() => {
-      if (step === buttons.length - 1) stop();
-      else show(step + 1);
-    }, 3800);
-  });
-  group.append(play);
-  group.hidden = false;
-}
