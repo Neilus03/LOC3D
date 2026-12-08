@@ -16,7 +16,6 @@ html[data-theme="dark"] #loc3d-explorer {
 .xp-scene-name,.xp-room-label { font-weight:650; }
 .xp-dataset,.xp-status,.xp-model,.xp-reference { color:var(--xp-muted); font-size:.85rem; }
 .xp-status { flex:1 1 15rem; }
-.xp-share-field { flex:1 1 100%; min-width:0; padding:.48rem .55rem; border:1px solid var(--xp-line); border-radius:6px; background:var(--xp-surface); color:var(--xp-text); font:inherit; font-size:.8rem; }
 #loc3d-explorer select,#loc3d-explorer button { font:inherit; line-height:1.2; cursor:pointer; color:inherit; }
 #loc3d-explorer button { min-height:36px; padding:.45rem .7rem; border-radius:6px; border:1px solid var(--xp-line); background:var(--xp-surface); font-size:.86rem; font-weight:560; }
 #loc3d-explorer button:hover { background:var(--xp-hover); }

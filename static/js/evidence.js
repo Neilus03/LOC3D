@@ -26,29 +26,9 @@ for (const unit of document.querySelectorAll("[data-evidence]")) {
     }
   }
 
-  const share = document.createElement("button");
-  share.type = "button";
-  share.className = "ev-share";
-  share.textContent = "Copy result link";
-  const feedback = document.createElement("span");
-  feedback.className = "ev-share-status";
-  feedback.setAttribute("role", "status");
-  const field = document.createElement("input");
-  field.className = "ev-share-field";
-  field.type = "text";
-  field.readOnly = true;
-  field.hidden = true;
-  field.setAttribute("aria-label", "Link to this quantitative result");
-  controls.append(share, feedback, field);
-
-  function clearShare() {
-    feedback.textContent = "";
-    field.hidden = true;
-  }
   function render() {
     showCondition();
     showMetric();
-    clearShare();
   }
   function optionExists(select, value) {
     return [...select.options].some(option => option.value === value);
@@ -70,35 +50,11 @@ for (const unit of document.querySelectorAll("[data-evidence]")) {
     }
     render();
   }
-  function resultURL() {
-    const url = new URL(location.pathname, location.href);
-    url.hash = resultId;
-    url.searchParams.set("result", resultId);
-    url.searchParams.set("case", selects.map(select => select.value).join(" "));
-    if (clickBudget) url.searchParams.set("clicks", clickBudget.value);
-    return url;
-  }
-
   for (const select of controls.querySelectorAll("select")) {
     // The result URL restores these controls together with the matching score panel.
     select.setAttribute("autocomplete", "off");
     select.addEventListener("change", render);
   }
-  share.addEventListener("click", async () => {
-    const href = resultURL().href;
-    clearShare();
-    try {
-      await navigator.clipboard.writeText(href);
-      feedback.textContent = "Link copied";
-    } catch {
-      field.value = href;
-      field.hidden = false;
-      field.focus();
-      field.select();
-      feedback.textContent = "Copy the selected link.";
-    }
-  });
-
   controls.hidden = false;
   resultUnits.push({restore});
 }
@@ -117,11 +73,30 @@ for (const diagram of document.querySelectorAll("[data-method]")) {
   const group = diagram.querySelector(".ev-method-choices");
   const buttons = [...group.querySelectorAll("button")];
   const panels = [...diagram.querySelectorAll("[data-view]")];
-  for (const button of buttons) {
-    button.addEventListener("click", () => {
-      for (const other of buttons) other.setAttribute("aria-pressed", String(other === button));
-      for (const panel of panels) panel.hidden = panel.dataset.view !== button.dataset.proposal;
-    });
+  const play = document.createElement("button");
+  play.type = "button";
+  play.textContent = "Play walkthrough";
+  let step = 0, timer;
+  function show(index) {
+    step = index;
+    buttons.forEach((button, i) => button.setAttribute("aria-pressed", String(i === step)));
+    for (const panel of panels) panel.hidden = panel.dataset.view !== buttons[step].dataset.proposal;
   }
+  function stop() {
+    clearInterval(timer);
+    timer = undefined;
+    play.textContent = "Play walkthrough";
+  }
+  buttons.forEach((button, i) => button.addEventListener("click", () => { stop(); show(i); }));
+  play.addEventListener("click", () => {
+    if (timer !== undefined) { stop(); return; }
+    show(0);
+    play.textContent = "Pause walkthrough";
+    timer = setInterval(() => {
+      if (step === buttons.length - 1) stop();
+      else show(step + 1);
+    }, 3800);
+  });
+  group.append(play);
   group.hidden = false;
 }

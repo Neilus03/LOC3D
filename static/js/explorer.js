@@ -213,7 +213,7 @@ function room(root, manifest, points, truth, cells, array, rooms, changeRoom, or
   const pane = side => '<div class="xp-pane" data-pane="'+side+'"><canvas tabindex="0" aria-label="'+(side===0?'Primary':'Comparison')+' interactive point cloud" aria-describedby="xp-help"></canvas><span class="xp-pane-name"></span><div class="xp-marks"></div></div>';
   root.innerHTML = `<div class="xp-panel">
     <div class="xp-toolbar"><div class="xp-scene"><span class="xp-scene-name"></span><label class="xp-room-label">Room <select aria-label="Room"></select></label><span class="xp-dataset"></span></div>
-    <div class="xp-tools"><button type="button" class="xp-compare" aria-pressed="false">Compare</button><button type="button" class="xp-share">Copy 3D view link</button><button type="button" class="xp-expand" aria-label="Enter fullscreen">${cameraIcon}<span>Fullscreen</span></button></div></div>
+    <div class="xp-tools"><button type="button" class="xp-compare" aria-pressed="false">Compare</button><button type="button" class="xp-expand" aria-label="Enter fullscreen">${cameraIcon}<span>Fullscreen</span></button></div></div>
     <div class="xp-stage"><div class="xp-panes">${pane(0)}${pane(1)}</div>
       <span class="xp-placeholder" hidden>placeholder — not a result</span>
       <div class="xp-legend" hidden><span>Cosine</span><span>≤ 0</span><i></i><span>1</span></div>
@@ -222,7 +222,7 @@ function room(root, manifest, points, truth, cells, array, rooms, changeRoom, or
     <div class="xp-controls"><div class="xp-modes" role="group" aria-label="Display mode">${modeButtons}</div>
       <div class="xp-selection"><label class="xp-model">Encoder <select aria-label="Primary encoder"></select></label><label class="xp-reference" hidden>Compare with <select aria-label="Comparison reference"></select></label><button type="button" class="xp-mobile-swap" hidden>Show comparison</button></div>
     </div>
-    <div class="xp-query-tools"><span class="xp-status" role="status"></span><div class="xp-query-actions"><label class="xp-object-label">Query an object <select aria-label="Query an object"><option value="">Choose…</option></select></label><button type="button" data-action="add" aria-pressed="false" title="Accumulate clicks and show the maximum cosine similarity to any query">Add queries</button><button type="button" data-action="undo" disabled>Undo</button><button type="button" data-action="focus" disabled>Frame object</button></div><input class="xp-share-field" type="text" aria-label="Link to this 3D view" readonly hidden></div>
+    <div class="xp-query-tools"><span class="xp-status" role="status"></span><div class="xp-query-actions"><label class="xp-object-label">Query an object <select aria-label="Query an object"><option value="">Choose…</option></select></label><button type="button" data-action="add" aria-pressed="false" title="Accumulate clicks and show the maximum cosine similarity to any query">Add queries</button><button type="button" data-action="undo" disabled>Undo</button><button type="button" data-action="focus" disabled>Frame object</button></div></div>
     <details class="xp-options"><summary>Scene controls</summary><div class="xp-options-row"><label>Height slice <input type="range" min="10" max="100" step="1" aria-label="Height slice"><output></output></label><label><input type="checkbox" class="xp-fg"> Foreground only</label><button type="button" data-action="top">Top view</button><button type="button" data-action="saved">Saved query</button></div></details>
   </div><p class="xp-caption"></p><details id="xp-help" class="xp-help"><summary>Keyboard and touch controls</summary><p>Drag or use the arrow keys to orbit. Tap any point to see its similarity field. Pinch or use + and − to zoom. Enter selects a visible point near the centre. Home resets the view. Add queries accumulates clicks using their maximum cosine similarity.</p></details>`;
   const $ = s => root.querySelector(s);
@@ -236,7 +236,7 @@ function room(root, manifest, points, truth, cells, array, rooms, changeRoom, or
   for (const type of inputs) reference.add(new Option(viewModes[type],type));
   let model = 0, ref = 'paired', comparing = panel.clientWidth >= 660, mobileAlt = false;
   let mode = 'rgb', append = false, focusId = 0, queries = [], primaryColors = null, refColors = null;
-  let focusSlice, fitRatio = 1, clipboardRequest = 0;
+  let focusSlice, fitRatio = 1;
   let frameId = 0, revision = 0, disposed = false, moving = false, settleTimer = 0;
   const objectMenu = $('.xp-object-label select');
   const objectCounts = new Map();
@@ -291,7 +291,6 @@ function room(root, manifest, points, truth, cells, array, rooms, changeRoom, or
   }
   function queueDraw() { if (!disposed && !frameId) frameId=requestAnimationFrame(draw); }
   function cameraChanged() {
-    dismissShare();
     moving = true;
     clearTimeout(settleTimer);
     settleTimer = setTimeout(() => { moving = false; queueDraw(); }, 110);
@@ -378,12 +377,7 @@ function room(root, manifest, points, truth, cells, array, rooms, changeRoom, or
     if(Number.isInteger(saved) && saved >= 0 && saved < truth.length && visibleCloud().visible(saved*3)) return saved;
     return centrePoint();
   }
-  function dismissShare() {
-    clipboardRequest++;
-    $('.xp-share-field').hidden = true;
-  }
   async function update(notice = '') {
-    dismissShare();
     const token=++revision;
     if(mode==='similarity' && !queries.length) { const q=automaticPoint(); if(q>=0) queries=[q]; else mode='pca'; }
     configure();
@@ -437,17 +431,17 @@ function room(root, manifest, points, truth, cells, array, rooms, changeRoom, or
   };
   const orbit = (dx,dy) => {const c=visibleCloud();c.yaw-=dx*.007;c.pitch=Math.max(-1.5,Math.min(1.53,c.pitch+dy*.007));sync(c);cameraChanged();};
   function reset() {
-    dismissShare();focusId=0; const c=visibleCloud();c.reset();sync(c);$('.xp-fg').checked=false;updateSlider();refit();
+    focusId=0; const c=visibleCloud();c.reset();sync(c);$('.xp-fg').checked=false;updateSlider();refit();
   }
   action('in').onclick=()=>zoom(1.25);action('out').onclick=()=>zoom(.8);action('reset').onclick=reset;
-  action('top').onclick=()=>{dismissShare();const c=visibleCloud();c.pitch=1.50;sync(c);refit();};
-  action('add').onclick=()=>{dismissShare();append=!append;configure();};
+  action('top').onclick=()=>{const c=visibleCloud();c.pitch=1.50;sync(c);refit();};
+  action('add').onclick=()=>{append=!append;configure();};
   action('undo').onclick=()=>{queries=queries.slice(0,-1);if(!queries.length)mode='rgb';update();};
   action('saved').onclick=()=>{reset();queries=[];query(automaticPoint());};
   action('focus').onclick=()=>{const c=visibleCloud();focusId=truth[queries.at(-1)];focusSlice=c.slice;c.centreVisible(focusId);c.zoom=0.54;sync(c);refit();};
-  slider.oninput=()=>{dismissShare();const c=visibleCloud();c.slice=Number(slider.value)/100;sync(c);updateSlider();queueDraw();};
-  $('.xp-fg').onchange=e=>{dismissShare();const c=visibleCloud();c.foregroundOnly=e.target.checked;sync(c);queueDraw();};
-  $('.xp-mobile-swap').onclick=()=>{dismissShare();mobileAlt=!mobileAlt;configure();refit();};
+  slider.oninput=()=>{const c=visibleCloud();c.slice=Number(slider.value)/100;sync(c);updateSlider();queueDraw();};
+  $('.xp-fg').onchange=e=>{const c=visibleCloud();c.foregroundOnly=e.target.checked;sync(c);queueDraw();};
+  $('.xp-mobile-swap').onclick=()=>{mobileAlt=!mobileAlt;configure();refit();};
   $('.xp-compare').onclick=()=>{comparing=!comparing;mobileAlt=false;update();refit();};
   function restore(params) {
     const sameScene = params.get('scene') === manifest.scene_id;
@@ -506,42 +500,6 @@ function room(root, manifest, points, truth, cells, array, rooms, changeRoom, or
     refit(true);
     update(notice);
   }
-  $('.xp-share').onclick=async()=>{
-    dismissShare();
-    const ticket = clipboardRequest;
-    const status=$('.xp-status'), field=$('.xp-share-field');
-    const page=new URL(location.pathname,location.href);
-    page.hash='rooms';
-    page.searchParams.set('view','orbit');
-    page.searchParams.set('scene',manifest.scene_id);
-    page.searchParams.set('xpmode',mode);
-    page.searchParams.set('xpmodel',models[model].id);
-    page.searchParams.set('xpref',comparing ? (['paired','rgb','gt'].includes(ref) ? ref : models[Number(ref)].id) : 'off');
-    if (queries.length || focusId) page.searchParams.set('xporder', order);
-    if (queries.length) page.searchParams.set('xpq', queries.join(','));
-    if (append) page.searchParams.set('xpadd', '1');
-    if (comparing && mobileAlt && mobile()) page.searchParams.set('xpalt', '1');
-    const c = visibleCloud();
-    if (c.foregroundOnly) page.searchParams.set('xpfg','1');
-    const decimal = n => Number(n.toFixed(8));
-    if (focusId) page.searchParams.set('xpframe', [focusId, decimal(focusSlice)].join(','));
-    // A user can orbit without refitting. Store its scale relative to a fit at the new angle.
-    const fit = c.fit;
-    c.fitToCanvas(focusId);
-    const ratio = fit / c.fit;
-    c.fit = fit;
-    c.frame();
-    const yaw = Math.atan2(Math.sin(c.yaw), Math.cos(c.yaw));
-    page.searchParams.set('xpcam', [yaw, c.pitch, c.zoom, c.slice, ratio].map(decimal).join(','));
-    try {
-      await navigator.clipboard.writeText(page.href);
-      if (!disposed && ticket === clipboardRequest) status.textContent='3D view link copied';
-    } catch {
-      if (disposed || ticket !== clipboardRequest) return;
-      field.value=page.href;field.hidden=false;field.focus();field.select();
-      status.textContent='Copy the selected 3D view link.';
-    }
-  };
   primary.onchange=()=>{model=Number(primary.value);update();};
   reference.onchange=()=>{ref=reference.value;update();};
   $$('.xp-modes button').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;update();});

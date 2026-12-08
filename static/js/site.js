@@ -218,4 +218,4 @@ filmTrack.addEventListener('load', showChapters);
 filmTrack.track.mode = 'hidden';
 showChapters();
 movie.addEventListener('timeupdate', updateChapter);
-document.getElementById('replica-cue').addEventListener('click', () => seekFilm(130));
+document.getElementById('replica-cue').addEventListener('click', () => seekFilm(138));

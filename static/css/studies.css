@@ -24,9 +24,6 @@ html[data-theme="dark"] :is(.ls-study, .ls-dialog) {
 .ft-field select { max-width: 100%; min-height: 40px; padding: .35rem .55rem; border: 1px solid var(--ls-rule); border-radius: 6px; background: var(--ls-surface); color: var(--ls-ink); font: inherit; }
 .ft-timeline { display: flex; align-items: center; flex-wrap: wrap; gap: .45rem .75rem; margin-top: .85rem; }
 .ft-timeline strong { font-size: .87rem; font-weight: 600; }
-.ls-share { display: flex; gap: .45rem .75rem; align-items: center; flex-wrap: wrap; margin-top: .75rem; }
-.ls-share .ls-caption { margin: 0; }
-.ls-share input { width: min(27rem, 100%); min-width: 0; font: inherit; color: inherit; background: var(--ls-surface); border: 1px solid var(--ls-rule); border-radius: .3rem; padding: .4rem; }
 .ft-timeline button { min-width: 2.6rem; }
 .ft-details { margin-top: .5rem; color: var(--ls-muted); font-size: .86rem; }
 .ft-details summary { width: fit-content; }

@@ -83,26 +83,6 @@
     "loc3d-5.webp": {
       "bytes": 367272,
       "sha256": "7008b2df41535d5d799c01052a9e719c80ccbcc39ed6fc73a13c72409d3f8cdd"
-    },
-    "segment3d-1.webp": {
-      "bytes": 351372,
-      "sha256": "eb0b2b6cd6cef5866ebb137f338276c726014300fc623117ff99091539286053"
-    },
-    "segment3d-2.webp": {
-      "bytes": 349132,
-      "sha256": "f03f89f2ea07f772eac4e944fee8e40a25b14e1d4c23ec9090aaf5767fdb7180"
-    },
-    "segment3d-3.webp": {
-      "bytes": 349976,
-      "sha256": "77607933141e1c6b6c89b989bfc0f0aaba238a65b245127c289a712f9ffb7a3f"
-    },
-    "segment3d-4.webp": {
-      "bytes": 344566,
-      "sha256": "f4002fafd50d9b50f9b101869bad31df6f2a4bc5e237fba3b0e001cfe66dea9d"
-    },
-    "segment3d-5.webp": {
-      "bytes": 345064,
-      "sha256": "67a0967cbd18e01e80c4a8272180d6cb387c5fddfb1ba50b554f2df6b53ce2ad"
     }
   },
   "models": {
@@ -112,18 +92,6 @@
       "grid_m": 0.02,
       "checkpoint_sha256": "bd11b9c19e21b4c220bd23bff0402fb73ad9a86197ef4ee5c3e4ee81229a447c",
       "feature_file_sha256": "f94395f9fc3146bb7bbe721ccf0bb451c8371d38e5e8db17d52b7efeb2d48f3e"
-    },
-    "segment3d": {
-      "display_name": "Segment3D",
-      "native_dimensions": 96,
-      "grid_m": 0.02,
-      "checkpoint_sha256": "2affe626b3b3fa16e11f63875cffc635eb1ffb64b16c216ce2bffd6851416f64",
-      "feature_file_sha256": "fde8106fd61669ce41e6f4f92a4972ce841382e139827543054a476915e1bb94",
-      "source": "CPU replay of the frozen Segment3D encoder with the original scene, shared evaluation grid and checkpoint. The saved pair AP and AUROC were verified at both measured click counts.",
-      "evaluator_sha256": "6d04ad61ab34b0f082a2bdde08d1b35479e32f79daff710b4374c62b27516a62",
-      "encoder_state_sha256": "d07fd762f719d63ad86fedc8c285315e2780792ebd78e5ae63f17cd12e7a9263",
-      "common_grid_sha256": "2e7fa6d3d97d1f3e64ac9fa557dec0e0367884e5db857d5f0fa8f6c82965f24e",
-      "source_scene_sha256": "118b390ef516e4be48dd5d0f1514ba2cce5b2508149c03b867965942e4a9b9a1"
     }
   },
   "scoring": "Original annotated vertices on the two chairs are displayed and queried through the common 2 cm grid. The original clicked vertices are excluded from the paper\u2019s pair ranking. Shared clicks are overlaid by the viewer.",

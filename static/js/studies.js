@@ -51,35 +51,6 @@ function caption(text) {
 }
 
 // Share the scientific selection. Each device uses its own split or swipe layout.
-function exampleLink(anchor, selection) {
-  const row = el('div', 'ls-share');
-  const feedback = el('span', 'ls-caption');
-  feedback.setAttribute('role', 'status');
-  const field = el('input');
-  field.type = 'text';
-  field.readOnly = true;
-  field.hidden = true;
-  field.setAttribute('aria-label', 'Example URL');
-  const button = action('Copy example link', async () => {
-    const url = new URL(location.pathname, location.href);
-    url.hash = anchor;
-    url.search = new URLSearchParams(selection()).toString();
-    field.hidden = true;
-    try {
-      await navigator.clipboard.writeText(url.href);
-      feedback.textContent = 'Link copied';
-    } catch {
-      field.value = url.href;
-      field.hidden = false;
-      field.focus();
-      field.select();
-      feedback.textContent = 'Copy the selected link.';
-    }
-  }, 'ls-button');
-  row.append(button, feedback, field);
-  return row;
-}
-
 // History traversal can restore native selects after the images have been initialized.
 function followExample(anchor, key, restore) {
   let frame;
@@ -236,7 +207,7 @@ const partExamples = [
   ]},
   {id: 'molded', name: 'Molded chairs', steps: [
     ['Left chair', '1 click', 'The positive query is on the left chair. The first LOC3D prediction also includes 31 foreground vertices outside this display crop.'],
-    ['Upper region', '1 click · new query', 'Start a new query on the upper region. The Segment3D prediction extends to the neighboring backrest.'],
+    ['Upper region', '1 click · new query', 'Start a new query on the upper region.'],
     ['Exclude seat', '2 clicks', 'A background click on the seat refines the upper-region selection.']
   ]},
   {id: 'pedestal', name: 'Pedestal table', steps: [
@@ -249,15 +220,9 @@ const partExamples = [
 function mountParts(root) {
   root.classList.add('ls-study', 'ls-parts');
   const exampleBar = group('Object examples', 'ls-object-list');
-  const screen = comparison('Recorded predictions from identical clicks');
+  const screen = comparison('Input RGB and recorded LOC3D predictions');
   const toolbar = el('div', 'ls-toolbar');
-  const inputToggle = action('Show input', () => {
-    inputShown = inputToggle.getAttribute('aria-pressed') !== 'true';
-    render();
-  }, 'ls-button');
-  const options = el('div', 'ls-inline');
-  options.append(inputToggle, screen.layouts);
-  toolbar.append(options, expandControl(root));
+  toolbar.append(screen.layouts, expandControl(root));
   const timeline = group('Recorded click states', 'ls-steps');
   const legend = el('div', 'ls-legend');
   for (const [type, text] of [['mask', 'Predicted mask'], ['positive', 'Foreground click'], ['negative', 'Background click']]) {
@@ -266,7 +231,7 @@ function mountParts(root) {
     legend.append(key);
   }
   const note = status();
-  let current = 0, step = 0, inputShown = false;
+  let current = 0, step = 0;
   let displayedExample = 0, shown, latest;
   function labelSteps(index) {
     displayedExample = index;
@@ -276,27 +241,25 @@ function mountParts(root) {
     });
   }
   async function render() {
-    const selection = {current, step, inputShown};
+    const selection = {current, step};
     const item = partExamples[current], [stepName,, description] = item.steps[step];
-    const pending = screen.update((inputShown ? ['rgb', 'loc3d'] : ['loc3d', 'segment3d']).map(model => {
-      const name = {rgb:'Input RGB', loc3d:'LOC3D', segment3d:'Segment3D'}[model];
-      const file = model === 'rgb' ? 'input' : model + '-' + (step + 1);
-      return {url:asset(studiesURL, item.id + '-' + file + '.webp'), name,
-        alt:model === 'rgb' ? item.name + ', original RGB crop' : name + ' prediction for ' + item.name + ', ' + stepName.toLowerCase() + ', with recorded click markers'};
-    }));
+    const pending = screen.update([
+      {url: asset(studiesURL, item.id + '-input.webp'), name: 'Input RGB',
+       alt: item.name + ', original RGB crop'},
+      {url: asset(studiesURL, item.id + '-loc3d-' + (step + 1) + '.webp'), name: 'LOC3D',
+       alt: 'LOC3D prediction for ' + item.name + ', ' + stepName.toLowerCase() + ', with recorded click markers'}
+    ]);
     latest = pending;
     const ready = await pending;
     if (latest !== pending) return;
     if (!ready) {
-      if (shown) ({current, step, inputShown} = shown);
+      if (shown) ({current, step} = shown);
       return;
     }
     shown = selection;
     labelSteps(current);
     choose(exampleBar, current);
     choose(timeline, step);
-    inputToggle.setAttribute('aria-pressed', String(inputShown));
-    inputToggle.textContent = inputShown ? 'Hide input' : 'Show input';
     note.textContent = description;
   }
   partExamples.forEach((item, i) => {
@@ -309,7 +272,7 @@ function mountParts(root) {
     button.append(el('strong'), el('small')); timeline.append(button);
   }
   root.append(exampleBar, toolbar, screen.node, legend, timeline, note,
-    caption('Supplementary Fig. 2 · ScanNet. Saved AGILE3D predictions from frozen backbones with heads trained on the full ScanNet training set. Both methods receive the same clicks. Each new query clears the earlier clicks.'));
+    caption('Supplementary Fig. 2 · ScanNet. Saved AGILE3D predictions from frozen backbones with heads trained on the full ScanNet training set. Each new query clears the earlier clicks.'));
   labelSteps(current);
   render();
 }
@@ -423,15 +386,12 @@ function neighborResponses() {
   scale.append(ramp, el('span', '', '≤ 0'), el('span', '', '0.5'), el('span', '', '1'));
   const pointKey = el('span', 'ls-response-key', 'Positive click');
   legend.append(el('span', '', 'Maximum cosine similarity'), scale, pointKey);
-  async function update(count, reference) {
+  async function update(count) {
     const clicks = count === 1 ? 'one positive click' : count + ' positive clicks';
-    const left = reference === 'rgb'
-      ? {name: 'Input RGB', url: asset(studiesURL, 'pair-fields/rgb.webp'),
-         alt: 'Original scan colors of the two neighboring chairs, with saved click markers.'}
-      : {name: 'Segment3D', url: asset(studiesURL, 'pair-fields/segment3d-' + count + '.webp'),
-         alt: 'Segment3D cosine similarity to ' + clicks + ' on the target chair, with saved click markers.'};
     const committed = await screen.update([
-      left, {name: 'LOC3D', url: asset(studiesURL, 'pair-fields/loc3d-' + count + '.webp'),
+      {name: 'Input RGB', url: asset(studiesURL, 'pair-fields/rgb.webp'),
+       alt: 'Original scan colors of the two neighboring chairs, with saved click markers.'},
+      {name: 'LOC3D', url: asset(studiesURL, 'pair-fields/loc3d-' + count + '.webp'),
              alt: 'LOC3D cosine similarity to ' + clicks + ' on the target chair, with saved click markers.'}
     ]);
     if (committed) {
@@ -458,7 +418,6 @@ function mountNeighbors(root) {
     dot.style.left = x*100 + '%'; dot.style.top = y*100 + '%';
     dot.setAttribute('aria-hidden', 'true'); pair.append(dot); return dot;
   });
-  const hist = neighborHistogram();
   const legend = el('div', 'ls-legend');
   for (const [key,text] of [['target','Target'],['distractor','Nearest distractor'],['query','Saved clicks']]) {
     const item=el('span');item.append(el('i','ls-key-'+key),document.createTextNode(text));legend.append(item);
@@ -553,48 +512,39 @@ function mountNeighbors(root) {
   const source = caption(pairCaption);
   const controls = el('div', 'ls-pair-controls');
   controls.append(player, camera);
-  const views = [['responses', 'Model responses'], ['pair', 'Pair and clicks'], ['cohort', 'Across targets']];
+  const views = [['responses', 'LOC3D response'], ['pair', 'Pair and clicks']];
   for (const [key, label] of views) tabs.append(action(label, () => { nearby = true; setMode(key); }));
   const tools = el('div', 'ls-response-tools');
-  const reference = selectField('Left view', [['segment3d', 'Segment3D'], ['rgb', 'Input RGB']], updateResponse);
-  tools.append(reference.label, responses.screen.layouts);
-  let shown, request, lastKey;
-  const share = exampleLink('neighbors', () => ({
-    neighbor: 'responses', reference: shown.reference, click: String(shown.count)
-  }));
-  const copy = share.querySelector('button');
-  copy.disabled = true;
-  root.append(toolbar, tools, responses.screen.node, responses.legend, stage, hist, controls, description, source, share);
+  tools.append(responses.screen.layouts);
+  let shown, request, lastCount;
+  root.append(toolbar, tools, responses.screen.node, responses.legend, stage, controls, description, source);
+
+  const cohort = el('details', 'follow-on');
+  cohort.append(el('summary', '', 'Five-click AP differences across targets'), neighborHistogram());
+  root.parentElement.append(cohort);
 
   function responseDetails() {
     responses.legend.hidden = description.hidden = source.hidden = !shown;
     if (!shown) return;
-    const context = shown.reference === 'rgb' ? 'LOC3D saw the full scan. ' : 'Both encoders saw the full scan. ';
-    description.textContent = context + responseText;
+    description.textContent = 'LOC3D saw the full scan. ' + responseText;
     source.textContent = responseCaption;
-    choose(clickBar, shown.count - 1);
+    choose(clickBar, shown - 1);
   }
 
   async function updateResponse() {
     if (!nearby || mode !== 'responses') return;
-    const next = {count, reference: reference.select.value};
-    const key = next.reference + '/' + next.count;
-    if (key === lastKey) return;
-    lastKey = key;
-    copy.disabled = true;
-    const pending = responses.update(next.count, next.reference);
+    const next = count;
+    if (next === lastCount) return;
+    lastCount = next;
+    const pending = responses.update(next);
     request = pending;
     const committed = await pending;
     if (pending !== request) return;
     if (committed) shown = next;
     else {
-      lastKey = null;
-      if (shown && mode === 'responses') {
-        count = shown.count;
-        reference.select.value = shown.reference;
-      }
+      lastCount = null;
+      if (shown && mode === 'responses') count = shown;
     }
-    copy.disabled = !shown;
     if (mode === 'responses') responseDetails();
   }
 
@@ -602,17 +552,15 @@ function mountNeighbors(root) {
     mode = key;
     choose(tabs, views.findIndex(([id]) => id === key));
     stage.hidden = key !== 'pair';
-    hist.hidden = key !== 'cohort';
-    controls.hidden = key === 'cohort';
     camera.hidden = key !== 'pair' || !positions;
     const showing = key === 'responses';
-    responses.screen.node.hidden = tools.hidden = share.hidden = !showing;
+    responses.screen.node.hidden = tools.hidden = !showing;
     if (showing) {
       responseDetails();
       updateResponse();
     } else {
       responses.legend.hidden = true;
-      description.hidden = key === 'cohort';
+      description.hidden = false;
       description.textContent = pairText;
       source.hidden = false;
       source.textContent = pairCaption;
@@ -630,11 +578,9 @@ function mountNeighbors(root) {
     const hasSelection = views.some(([id]) => id === requested);
     const saved = Number(params.get('click'));
     const validCount = Number.isInteger(saved) && saved >= 1 && saved <= neighborClicks.length;
-    // Previously shared response links showed RGB and encoded a click count without a reference.
-    const ref = params.get('reference') ?? (requested === 'responses' && validCount ? 'rgb' : 'segment3d');
-    selectOption(reference.select, ref);
     setCount(hasSelection && validCount ? saved : 1);
     setMode(hasSelection ? requested : 'responses');
+    if (requested === 'cohort') cohort.open = true;
   });
   function reveal() {
     nearby = true;
@@ -691,9 +637,7 @@ function mountGallery(root) {
       button.setAttribute('aria-label', d.name+', '+label);
     });
   }
-  const viewState = recordedView('rooms', state => ({
-    view: 'gallery', sample: dataSets[state.ds].key + '-' + (state.row + 1), feature: galleryModes[state.mode].key
-  }), state => {
+  const viewState = recordedView(state => {
     ({ds, row, mode} = state);
     const d = dataSets[ds], m = galleryModes[mode];
     if (displayedDataset !== ds) drawRows();
@@ -720,7 +664,7 @@ function mountGallery(root) {
     button.append(img,el('span'));thumbnails.append(button);
   }
   simLegend.hidden = true;
-  root.append(toolbar,thumbnails,choices,compare.node,readout,simLegend,note,source,viewState.share);
+  root.append(toolbar,thumbnails,choices,compare.node,readout,simLegend,note,source);
   followExample('rooms', 'sample', params => {
     const sample = /^(scannet|scannetpp|s3dis)-([1-5])$/.exec(params.get('sample'));
     ds = sample ? dataSets.findIndex(d => d.key === sample[1]) : 0;
@@ -751,24 +695,17 @@ function studyToolbar(root, screen, fields) {
   return toolbar;
 }
 
-// Keep the controls and share link tied to the last pair of images that actually loaded.
-function recordedView(anchor, parameters, reflect) {
+// Keep the controls tied to the last pair of images that loaded.
+function recordedView(reflect) {
   let shown, latest;
-  const share = exampleLink(anchor, () => parameters(shown));
-  const button = share.querySelector('button');
-  button.disabled = true;
   async function update(pending, selection) {
     latest = pending;
-    button.disabled = true;
-    share.querySelector('input').hidden = true;
-    share.querySelector('[role="status"]').textContent = '';
     const ready = await pending;
     if (pending !== latest) return;
     if (ready) shown = selection;
     if (shown) reflect(shown);
-    button.disabled = !shown;
   }
-  return {share, update};
+  return {update};
 }
 
 function mountInstances(root) {
@@ -790,12 +727,7 @@ function mountInstances(root) {
   const timeline = el('div', 'ft-timeline');
   timeline.append(el('strong', '', 'Fine-tuning'), buttons);
   const note = status();
-  const viewState = recordedView('finetuned-instances', state => {
-    const params = {instance: state.id, compare: state.compare};
-    if (state.compare !== 'epochs') params.epoch = state.epoch;
-    if (state.camera === 'opposite') params.camera = state.camera;
-    return params;
-  }, state => {
+  const viewState = recordedView(state => {
     scene.select.value = state.id;
     reference.select.value = state.compare;
     camera.select.value = state.camera;
@@ -831,7 +763,7 @@ function mountInstances(root) {
   details.append(el('summary', '', 'How the masks are displayed'),
     el('p', '', 'These visualization replays use per-scene batch normalization. Masks with scores of at least 0.25 and at least 100 vertices are filtered by greedy non-maximum suppression at IoU 0.5. Up to 20 masks are shown, with the highest-scoring mask visible where predictions overlap.'));
   root.append(studyToolbar(root, screen, [scene.label, camera.label, reference.label]), screen.node,
-    timeline, note, caption('Each color identifies a predicted instance. Colors are matched to annotated instances for display. Uncovered surfaces retain their input RGB.'), details, viewState.share);
+    timeline, note, caption('Each color identifies a predicted instance. Colors are matched to annotated instances for display. Uncovered surfaces retain their input RGB.'), details);
   followExample('finetuned-instances', 'instance', params => {
     selectOption(scene.select, params.get('instance'));
     selectOption(reference.select, params.get('compare'));
@@ -858,10 +790,7 @@ async function mountTunedClicks(root) {
   timeline.append(el('strong', '', 'Recorded clicks'), buttons);
   const note = status();
   const clickLabel = n => n + (n === 1 ? ' click' : ' clicks');
-  const viewState = recordedView('finetuned-interactive', state => ({
-    target: state.item.id, click: state.item.steps[state.step].clicks,
-    ...(state.before ? {prior: '1'} : {})
-  }), state => {
+  const viewState = recordedView(state => {
     target.select.value = state.item.id;
     reference.select.value = state.before ? 'previous' : 'rgb';
     step = state.step;
@@ -908,7 +837,7 @@ async function mountTunedClicks(root) {
     });
     viewState.update(pending, {item, step, before});
   }
-  root.append(studyToolbar(root, screen, [target.label, reference.label]), screen.node, timeline, note, caption(protocol), viewState.share);
+  root.append(studyToolbar(root, screen, [target.label, reference.label]), screen.node, timeline, note, caption(protocol));
   followExample('finetuned-interactive', 'target', params => {
     selectOption(target.select, params.get('target'));
     reference.select.value = params.get('prior') === '1' ? 'previous' : 'rgb';

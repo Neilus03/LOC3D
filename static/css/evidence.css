@@ -17,10 +17,6 @@ html[data-theme="dark"] :is(.ev-unit,.ev-method,.ev-method-steps) {
 .ev-header h3,.ev-method-head h3{font-family:inherit;font-size:clamp(1.18rem,1.65vw,1.55rem);font-weight:650;line-height:1.21;letter-spacing:-.037em;margin:0;text-wrap:balance}
 .ev-unit .ev-header p{color:var(--ev-sub);font:inherit;font-size:.94rem;line-height:1.52;margin:.55rem 0 0;text-wrap:pretty}
 .ev-controls{display:flex;gap:.65rem 1.1rem;flex-wrap:wrap;align-items:end}
-.ev-share{min-height:42px;padding:.55rem .72rem;border:1px solid var(--ev-rule);border-radius:7px;background:var(--ev-surface);color:var(--ev-ink);font:inherit;font-size:.84rem;font-weight:620;cursor:pointer}
-.ev-share:hover{border-color:var(--ev-ink)}
-.ev-share-status{align-self:center;color:var(--ev-sub);font-size:.78rem;white-space:nowrap}
-.ev-share-field{flex:1 1 100%;min-width:0;padding:.48rem .55rem;border:1px solid var(--ev-rule);border-radius:6px;background:var(--ev-surface);color:var(--ev-ink);font:inherit;font-size:.78rem}
 .ev-control{position:relative;display:flex;align-items:flex-start;flex-direction:column;gap:.27rem}
 .ev-control>span{color:var(--ev-sub);font-size:.8rem;font-weight:500}
 .ev-control select {
@@ -52,9 +48,6 @@ html[data-theme="dark"] :is(.ev-unit,.ev-method,.ev-method-steps) {
 .ev-training{margin-top:clamp(1.5rem,3vw,2.5rem);padding-top:clamp(1.3rem,2.5vw,2rem);border-top:1px solid var(--line);color:var(--ink);text-align:left}
 .ev-training h3{margin:0;font-size:clamp(1.18rem,1.65vw,1.55rem);font-weight:650;letter-spacing:-.035em;line-height:1.22}
 .ev-training>p{max-width:76ch;margin:.5rem 0 1rem;font-size:.95rem;line-height:1.55;color:var(--muted)}
-.ev-training details{border:1px solid var(--line);border-radius:10px}
-.ev-training summary{padding:.83rem 1rem;cursor:pointer;font-size:.95rem;font-weight:650;line-height:1.4}
-.ev-training summary span{float:right;color:var(--muted);font-size:.8rem;font-weight:500;line-height:1.65}
 .ev-training figure{margin:0;padding:clamp(.65rem,2vw,1.5rem);border-top:1px solid var(--line)}
 .ev-training-plots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(1rem,2vw,2rem)}
 .ev-training h4{margin:0 0 .55rem;font-size:.95rem;font-weight:650;line-height:1.45}
@@ -140,7 +133,7 @@ html[data-theme="dark"] :is(.ev-unit,.ev-method,.ev-method-steps) {
 @media(max-width:790px){
  .ev-unit{grid-template-columns:minmax(0,1fr);gap:.75rem}.ev-unit .ev-header{gap:.7rem}
  .ev-panel,.ev-unit>.ev-figure,.ev-details{grid-column:1}.ev-unit .ev-header h3{font-size:1.18rem}
- .ev-controls{gap:.5rem .8rem}.ev-control{flex-direction:row;align-items:center;gap:.4rem}.ev-control select,.ev-share{min-height:44px}
+ .ev-controls{gap:.5rem .8rem}.ev-control{flex-direction:row;align-items:center;gap:.4rem}.ev-control select{min-height:44px}
  .ev-control select{font-size:.83rem}
 }
 @media(max-width:540px){

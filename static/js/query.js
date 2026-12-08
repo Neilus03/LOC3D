@@ -8,14 +8,6 @@ if (root) {
   const status = root.querySelector('.q-status');
   const sceneSelect = root.querySelector('.q-scene');
   const modeSelect = root.querySelector('.q-mode');
-  const share = root.querySelector('.q-share');
-  const shareStatus = root.querySelector('.q-share-status');
-  const shareField = document.createElement('input');
-  shareField.readOnly = true;
-  shareField.hidden = true;
-  shareField.setAttribute('aria-label', 'Link to this query view');
-  shareStatus.after(shareField);
-  share.disabled = true;
   const cursor = [...root.querySelectorAll('.q-pin')];
   const cache = new Map();
   let active, selected, ctx, pixels, scores, generation = 0;
@@ -131,24 +123,6 @@ if (root) {
     root.querySelector('.q-output-label').textContent = similarity ? 'Cosine similarity' : 'Feature PCA';
   }
 
-  function shareURL() {
-    const url = new URL(location.pathname, location.href);
-    url.hash = 'rooms';
-    url.searchParams.set('view', 'image');
-    url.searchParams.set('qscene', sceneSelect.value);
-    url.searchParams.set('qmode', modeSelect.value);
-    if (selected && active) {
-      url.searchParams.set('qx', String(selected.x));
-      url.searchParams.set('qy', String(selected.y));
-    }
-    return url;
-  }
-
-  function clearShare() {
-    shareStatus.textContent = '';
-    shareField.hidden = true;
-  }
-
   function choosePoint(x, y) {
     if (!active) return;
     const {m, indices} = active;
@@ -156,7 +130,6 @@ if (root) {
       status.textContent = 'Choose a visible surface inside the room.';
       return;
     }
-    clearShare();
     selected = {x, y};
     modeSelect.value = 'similarity';
     drawQuery();
@@ -187,8 +160,6 @@ if (root) {
   async function changeScene() {
     const id = sceneSelect.value, version = ++generation;
     active = null;
-    clearShare();
-    share.disabled = true;
     root.setAttribute('aria-busy', 'true');
     status.textContent = 'Loading room features…';
     // Keep the current and most recently used room decoded for quick comparisons.
@@ -221,7 +192,6 @@ if (root) {
       savedPoint = null;
       drawQuery();
       showMode();
-      share.disabled = false;
       status.textContent = 'Click a surface in either view. Arrow keys move the query.';
     } catch {
       if (cache.get(id) === request) cache.delete(id);
@@ -234,22 +204,7 @@ if (root) {
     savedPoint = null;
     changeScene();
   });
-  modeSelect.addEventListener('change', () => { clearShare(); showMode(); });
-  share.addEventListener('click', async () => {
-    const href = shareURL().href;
-    clearShare();
-    try {
-      await navigator.clipboard.writeText(href);
-      if (active && shareURL().href === href) shareStatus.textContent = 'Link copied';
-    } catch {
-      if (!active || shareURL().href !== href) return;
-      shareField.value = href;
-      shareField.hidden = false;
-      shareField.focus();
-      shareField.select();
-      shareStatus.textContent = 'Copy the selected link.';
-    }
-  });
+  modeSelect.addEventListener('change', showMode);
   root.querySelector('.q-reset').addEventListener('click', () => {
     savedPoint = null;
     if (active) choosePoint(...active.m.query_pixel);
