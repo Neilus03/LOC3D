@@ -652,7 +652,9 @@ export class NativeViewer {
     const m = this.manifest, cam = m.camera || {};
     const lo = [-1e9, -1e9, -1e9], hi = [1e9, 1e9, 1e9];
     if (cam.zmax != null) hi[2] = cam.zmax;
-    if (cam.crop) for (let k = 0; k < 3; k++) { lo[k] = Math.max(lo[k], cam.crop[0][k]); hi[k] = Math.min(hi[k], cam.crop[1][k]); }
+    // The paper crop is stored per axis ([[xlo, xhi], [ylo, yhi], [zlo, zhi]]); the parts crop is [lo, hi] vectors.
+    const crop = cam.crop && (cam.crop.length === 3 ? [cam.crop.map(r => r[0]), cam.crop.map(r => r[1])] : cam.crop);
+    if (crop) for (let k = 0; k < 3; k++) { lo[k] = Math.max(lo[k], crop[0][k]); hi[k] = Math.min(hi[k], crop[1][k]); }
     if (this.mode === 'parts' && m.parts) return {lo: m.parts.crop[0], hi: m.parts.crop[1]};
     return {lo, hi};
   }
