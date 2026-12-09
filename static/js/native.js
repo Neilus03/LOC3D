@@ -128,7 +128,7 @@ varying vec3 v_col; uniform float u_pick;
 void main() {
   vec2 d = gl_PointCoord - 0.5; float r = dot(d, d);
   if (r > 0.25) discard;
-  gl_FragColor = vec4(u_pick > 0.5 ? v_col : v_col * (1.0 - 0.5 * r), 1.0);
+  gl_FragColor = vec4(v_col, 1.0);
 }`;
 const MARK_VS = `
 attribute vec3 a_pos; attribute vec3 a_col; attribute float a_size;
@@ -836,7 +836,8 @@ export class NativeViewer {
       const aspect = p.w / p.h;
       return {...p, mvp: this.camera.matrix(aspect), focal: p.h / (2 * Math.tan(this.camera.fov / 2))};
     });
-    const size = (m.spacing_m || m.display_voxel_m || m.grid_m || 0.02) * 1.7;
+    // Splats overlap their neighbours (3.2x the median point spacing) so surfaces read as solid, not as scattered dots.
+    const size = (m.spacing_m || m.display_voxel_m || m.grid_m || 0.02) * 3.2;
     return {panes, lo, span, clipLo, clipHi, size, background: dark ? [0.09, 0.09, 0.09] : [1, 1, 1], marks: this.marks()};
   }
 
