@@ -1043,7 +1043,7 @@ function stepLabels(viewer) {
   return [];
 }
 
-const SIM_FLOOR = 0.75;
+const SIM_FLOOR = 0.5;
 
 function legend(viewer) {
   const node = el('span', 'nx-legend');
