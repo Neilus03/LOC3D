@@ -174,7 +174,7 @@ if (root) {
       if (version !== generation) return;
       active = data;
       for (const scene of scenes) scene.setAttribute('aria-pressed', String(id === scene.dataset.queryRoom));
-      orbitLink.href = '?view=orbit&orbit=' + encodeURIComponent(id) + '&readout=query#rooms';
+      orbitLink.href = '?scene=' + encodeURIComponent(id) + '&mode=similarity#rooms';
       const {m} = data;
       canvas.width = m.width;
       canvas.height = m.height;

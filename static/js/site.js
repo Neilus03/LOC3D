@@ -9,13 +9,13 @@ function showRoom(id) {
 }
 function restoreRoomTab() {
   const search = new URLSearchParams(location.search);
-  const view = search.get('view');
-  const fallback = search.has('scene') ? 'orbit' : modes.dataset.default;
+  const view = search.get('view') === 'orbit' ? 'native' : search.get('view');
+  const fallback = search.has('scene') || search.has('orbit') ? 'native' : modes.dataset.default;
   showRoom(rooms.some(button => button.dataset.room === view) ? view : fallback);
 }
 restoreRoomTab();
 const roomLink = new URL(location.href);
-if (!roomLink.hash && (roomLink.searchParams.get('scene') ||
+if (!roomLink.hash && (roomLink.searchParams.get('scene') || roomLink.searchParams.get('orbit') ||
     rooms.some(button => button.dataset.room === roomLink.searchParams.get('view')))) {
   roomLink.hash = 'rooms';
   history.replaceState(null, '', roomLink);
@@ -31,6 +31,7 @@ document.addEventListener('click', event => {
   link.closest('.is-expanded')?.querySelector('[data-expand]')?.click();
   history.pushState(null, '', link.href);
   restoreRoomTab();
+  window.dispatchEvent(new Event('loc3d:navigate'));
   const roomsHeading = document.getElementById('rooms');
   roomsHeading.setAttribute('tabindex', '-1');
   roomsHeading.focus({preventScroll: true});
@@ -89,7 +90,7 @@ heroModes.forEach(button => button.addEventListener('click', () => {
   for (const option of heroModes) option.setAttribute('aria-pressed', String(option === button));
   const [label, description] = representations[mode];
   const orbit = wipe.closest('figure').querySelector('[data-orbit-link]');
-  orbit.href = '?view=orbit&orbit=scene0616_00&readout=' + (mode === 'similarity' ? 'query' : mode) + '#rooms';
+  orbit.href = '?scene=scene0616_00&mode=' + (mode === 'clusters' ? 'kmeans' : mode) + '#rooms';
   readout.textContent = label;
   note.textContent = description;
   moveDivider();

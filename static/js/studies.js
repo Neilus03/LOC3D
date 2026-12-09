@@ -222,7 +222,7 @@ function mountParts(root) {
   const exampleBar = group('Object examples', 'ls-object-list');
   const screen = comparison('Segment3D and LOC3D predictions from identical clicks');
   const toolbar = el('div', 'ls-toolbar');
-  const orbit = rotateLink('Rotate this example');
+  const orbit = rotateLink('Explore this example in 3D');
   const partScenes = ['scene0378_00', 'scene0278_00', 'scene0316_00'];
   const inputToggle = action('Show input', () => {
     inputShown = inputToggle.getAttribute('aria-pressed') !== 'true';
@@ -418,8 +418,8 @@ function mountNeighbors(root) {
   const responses = neighborResponses();
   const tabs = group('Neighboring chair views', 'ls-segment');
   const toolbar = el('div', 'ls-toolbar');
-  const roomLink = rotateLink('Rotate the full room');
-  setOrbit(roomLink, 'scene0575_01', 'query');
+  const roomLink = rotateLink('Explore the full room in 3D');
+  setOrbit(roomLink, 'scene0575_01', 'neighbor', 5);
   const actions = el('div', 'ls-inline');
   actions.append(roomLink, expandControl(root));
   toolbar.append(tabs, actions);
@@ -438,78 +438,13 @@ function mountNeighbors(root) {
     const item=el('span');item.append(el('i','ls-key-'+key),document.createTextNode(text));legend.append(item);
   }
   stage.append(pair, legend);
-  const camera = group('Rotate the pair', 'ls-camera');
-  const angle = el('input');
-  angle.type = 'range'; angle.min = '-18'; angle.max = '17'; angle.value = '0';
-  angle.setAttribute('aria-label', 'Angle from the paper camera');
-  const angleLabel = el('span', '', '0°');
-  const reset = action('Paper view', () => rotate(0), 'ls-button');
-  camera.append(el('strong', '', 'Rotate'), angle, angleLabel, reset);
-  camera.hidden = true;
-  let positions, desired = 0;
-  const frameURL = n => asset(studiesURL, n ? 'neighbors-' + String(n).padStart(2, '0') + '.webp' : 'neighbors.webp');
-  const frames = new Map();
-  function preload(n) {
-    if (!frames.has(n)) {
-      const frame = new Image();
-      frame.src = frameURL(n);
-      frames.set(n, frame);
-    }
-    return frames.get(n);
-  }
-  function rotate(value) {
-    if (!positions) return;
-    const idx = (value % 36 + 36) % 36;
-    const signed = idx < 18 ? idx : idx - 36;
-    desired = idx;
-    angle.value = String(signed);
-    angle.setAttribute('aria-valuetext', signed * 10 + ' degrees from the paper camera');
-    angleLabel.textContent = signed * 10 + '°';
-    const next = preload(idx);
-    next.decode().then(() => {
-      if (idx !== desired) return;
-      pairImage.src = next.src;
-      positions[idx].forEach(([x,y], j) => {
-        markers[j].style.left = x * 100 + '%';
-        markers[j].style.top = y * 100 + '%';
-      });
-      preload((idx + 1) % 36);
-      preload((idx + 35) % 36);
-    }).catch(() => { if (idx === desired && idx !== 0) rotate(0); });
-  }
-  angle.addEventListener('input', () => rotate(Number(angle.value)));
-  let drag;
-  pair.addEventListener('pointerdown', (event) => {
-    if (!positions || event.button !== 0) return;
-    drag = {id:event.pointerId, x:event.clientX, from:desired};
-    pair.setPointerCapture(event.pointerId);
-  });
-  pair.addEventListener('pointermove', (event) => {
-    if (!drag || drag.id !== event.pointerId) return;
-    const step = Math.round(36 * (event.clientX - drag.x) / pair.clientWidth);
-    if (desired !== ((drag.from + step) % 36 + 36) % 36) rotate(drag.from + step);
-  });
-  pair.addEventListener('lostpointercapture', () => { drag = null; });
-  let cameraRequested = false;
-  function loadCamera() {
-    if (cameraRequested) return;
-    cameraRequested = true;
-    fetch(asset(studiesURL, 'neighbor-orbit.json')).then(res => {
-      if (!res.ok) throw Error('Turntable projection unavailable');
-      return res.json();
-    }).then(data => {
-      positions = data;
-      camera.hidden = mode !== 'pair';
-      pair.classList.add('ls-rotatable');
-      angle.setAttribute('aria-valuetext', '0 degrees from the paper camera');
-    }).catch(() => { cameraRequested = false; camera.hidden = true; });
-  }
   const player = group('Replay positive point queries', 'ls-replay');
   const playerLabel = el('strong', '', 'Positive clicks');
   const clickBar = group('Number of positive clicks', 'ls-segment ls-counts');
   let count = 1, mode = 'responses', nearby = false;
   function setCount(i) {
     count = i;
+    setOrbit(roomLink, 'scene0575_01', 'neighbor', count);
     markers.forEach((dot,j) => {dot.hidden = j >= count; dot.classList.toggle('ls-most-recent', j === count - 1);});
     if (mode === 'responses' && nearby) updateResponse();
     else choose(clickBar, count-1);
@@ -526,7 +461,7 @@ function mountNeighbors(root) {
   const responseCaption = 'ScanNet-v2 validation · scene0575_01 · Chair pair from Supplementary Fig. 1a. Saved scores use full-dimensional, normalized features on the 2 cm evaluation grid. Clicked vertices are excluded from the retrieval ranking.';
   const source = caption(pairCaption);
   const controls = el('div', 'ls-pair-controls');
-  controls.append(player, camera);
+  controls.append(player);
   const views = [['responses', 'LOC3D response'], ['pair', 'Pair and clicks']];
   for (const [key, label] of views) tabs.append(action(label, () => { nearby = true; setMode(key); }));
   const tools = el('div', 'ls-response-tools');
@@ -567,7 +502,6 @@ function mountNeighbors(root) {
     mode = key;
     choose(tabs, views.findIndex(([id]) => id === key));
     stage.hidden = key !== 'pair';
-    camera.hidden = key !== 'pair' || !positions;
     const showing = key === 'responses';
     responses.screen.node.hidden = tools.hidden = !showing;
     if (showing) {
@@ -579,7 +513,7 @@ function mountNeighbors(root) {
       description.textContent = pairText;
       source.hidden = false;
       source.textContent = pairCaption;
-      if (key === 'pair') { setCount(count); loadCamera(); }
+      if (key === 'pair') setCount(count);
     }
   }
   const address = new URL(location.href);
@@ -694,16 +628,16 @@ function mountGallery(root) {
   });
 }
 
-function rotateLink(label = 'Rotate this scene') {
+function rotateLink(label = 'Explore this scene in 3D') {
   const link = el('a', 'orbit-link', label);
   link.dataset.orbitLink = '';
   link.hidden = true;
   return link;
 }
 
-function setOrbit(link, scene, readout, step) {
-  const params = new URLSearchParams({view: 'orbit', orbit: scene});
-  if (readout) params.set('readout', readout);
+// Opens the native 3D explorer on this exact scan, experiment and step.
+function setOrbit(link, scene, mode, step) {
+  const params = new URLSearchParams({scene, mode: {query: 'similarity', clusters: 'kmeans', mask3d: 'compare'}[mode] || mode});
   if (step) params.set('step', step);
   link.href = '?' + params + '#rooms';
   link.hidden = false;
@@ -825,11 +759,11 @@ async function mountTunedClicks(root) {
   const timeline = el('div', 'ft-timeline');
   timeline.append(el('strong', '', 'Recorded clicks'), buttons);
   const note = status();
-  const rotate = rotateLink('Rotate the five-click prediction');
+  const rotate = rotateLink('Explore these clicks in 3D');
   const clickLabel = n => n + (n === 1 ? ' click' : ' clicks');
   const viewState = recordedView(state => {
     target.select.value = state.item.id;
-    setOrbit(rotate, state.item.scene, 'agile3d');
+    setOrbit(rotate, state.item.scene, 'agile3d', state.step + 1);
     reference.select.value = state.before ? 'previous' : 'rgb';
     step = state.step;
     const frame = state.item.steps[step];

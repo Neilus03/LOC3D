@@ -1,0 +1,308 @@
+{
+ "scans": [
+  {
+   "scan": "scene0616_00",
+   "name": "Living room",
+   "groups": [
+    "teaser"
+   ],
+   "source": "Teaser \u00b7 Fig. 1",
+   "mode": "pca",
+   "tags": [
+    "Fig. 1"
+   ],
+   "thumb": "static/native/thumbs/scene0616_00.webp"
+  },
+  {
+   "scan": "lobby_1",
+   "name": "Lobby",
+   "groups": [
+    "query"
+   ],
+   "source": "Point queries \u00b7 Supplementary Fig. 5",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/lobby_1.webp"
+  },
+  {
+   "scan": "office_25",
+   "name": "Office 25",
+   "groups": [
+    "query"
+   ],
+   "source": "Point queries \u00b7 Supplementary Fig. 5",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/office_25.webp"
+  },
+  {
+   "scan": "21d970d8de",
+   "name": "Tiered seating",
+   "groups": [
+    "query"
+   ],
+   "source": "Point queries \u00b7 Supplementary Fig. 4",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/21d970d8de.webp"
+  },
+  {
+   "scan": "5ee7c22ba0",
+   "name": "Copy room",
+   "groups": [
+    "query"
+   ],
+   "source": "Point queries \u00b7 Supplementary Fig. 4",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/5ee7c22ba0.webp"
+  },
+  {
+   "scan": "scene0187_01",
+   "name": "Armchairs",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 3",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/scene0187_01.webp"
+  },
+  {
+   "scan": "scene0217_00",
+   "name": "Dining chairs",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 3",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/scene0217_00.webp"
+  },
+  {
+   "scan": "scene0355_00",
+   "name": "Adjacent chairs",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 3",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/scene0355_00.webp"
+  },
+  {
+   "scan": "scene0549_01",
+   "name": "Table and chairs",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 3",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/scene0549_01.webp"
+  },
+  {
+   "scan": "scene0575_01",
+   "name": "Neighboring chairs",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 3 and Fig. 1a",
+   "mode": null,
+   "tags": [
+    "Chair pair"
+   ],
+   "thumb": "static/native/thumbs/scene0575_01.webp"
+  },
+  {
+   "scan": "09c1414f1b",
+   "name": "Office and lounge",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 4",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/09c1414f1b.webp"
+  },
+  {
+   "scan": "13c3e046d7",
+   "name": "Workshop",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 4",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/13c3e046d7.webp"
+  },
+  {
+   "scan": "fb5a96b1a2",
+   "name": "Meeting room",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 4",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/fb5a96b1a2.webp"
+  },
+  {
+   "scan": "office_4",
+   "name": "Office 4",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 5",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/office_4.webp"
+  },
+  {
+   "scan": "office_36",
+   "name": "Office 36",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 5",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/office_36.webp"
+  },
+  {
+   "scan": "office_41",
+   "name": "Office 41",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 5",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/office_41.webp"
+  },
+  {
+   "scan": "scene0329_01",
+   "name": "Facing sofas",
+   "groups": [
+    "mask3d"
+   ],
+   "source": "ScanNet-v2 validation \u00b7 fine-tuned Mask3D",
+   "mode": "compare",
+   "tags": [],
+   "thumb": "static/native/thumbs/scene0329_01.webp"
+  },
+  {
+   "scan": "scene0552_00",
+   "name": "Adjacent tables and chairs",
+   "groups": [
+    "mask3d"
+   ],
+   "source": "ScanNet-v2 validation \u00b7 fine-tuned Mask3D",
+   "mode": "compare",
+   "tags": [],
+   "thumb": "static/native/thumbs/scene0552_00.webp"
+  },
+  {
+   "scan": "scene0651_02",
+   "name": "Chair",
+   "groups": [
+    "agile3d"
+   ],
+   "source": "ScanNet-v2 validation \u00b7 AGILE3D clicks",
+   "mode": "agile3d",
+   "tags": [
+    "AGILE3D"
+   ],
+   "thumb": "static/native/thumbs/scene0651_02.webp"
+  },
+  {
+   "scan": "scene0704_00",
+   "name": "Table",
+   "groups": [
+    "agile3d"
+   ],
+   "source": "ScanNet-v2 validation \u00b7 AGILE3D clicks",
+   "mode": "agile3d",
+   "tags": [
+    "AGILE3D"
+   ],
+   "thumb": "static/native/thumbs/scene0704_00.webp"
+  },
+  {
+   "scan": "scene0488_01",
+   "name": "Kitchen cabinets",
+   "groups": [
+    "agile3d"
+   ],
+   "source": "ScanNet-v2 validation \u00b7 AGILE3D clicks",
+   "mode": "agile3d",
+   "tags": [
+    "AGILE3D"
+   ],
+   "thumb": "static/native/thumbs/scene0488_01.webp"
+  },
+  {
+   "scan": "scene0549_00",
+   "name": "Sofa",
+   "groups": [
+    "agile3d"
+   ],
+   "source": "ScanNet-v2 validation \u00b7 AGILE3D clicks",
+   "mode": "agile3d",
+   "tags": [
+    "AGILE3D"
+   ],
+   "thumb": "static/native/thumbs/scene0549_00.webp"
+  },
+  {
+   "scan": "scene0378_00",
+   "name": "Office chair",
+   "groups": [
+    "parts"
+   ],
+   "source": "Supplementary Fig. 2 \u00b7 objects to parts",
+   "mode": "parts",
+   "tags": [
+    "Parts"
+   ],
+   "thumb": "static/native/thumbs/scene0378_00.webp"
+  },
+  {
+   "scan": "scene0278_00",
+   "name": "Molded chairs",
+   "groups": [
+    "parts"
+   ],
+   "source": "Supplementary Fig. 2 \u00b7 objects to parts",
+   "mode": "parts",
+   "tags": [
+    "Parts"
+   ],
+   "thumb": "static/native/thumbs/scene0278_00.webp"
+  },
+  {
+   "scan": "scene0316_00",
+   "name": "Pedestal table",
+   "groups": [
+    "parts"
+   ],
+   "source": "Supplementary Fig. 2 \u00b7 objects to parts",
+   "mode": "parts",
+   "tags": [
+    "Parts"
+   ],
+   "thumb": "static/native/thumbs/scene0316_00.webp"
+  },
+  {
+   "scan": "frl_apartment_1",
+   "name": "Apartment",
+   "groups": [
+    "replica"
+   ],
+   "source": "Supplementary video \u00b7 Replica",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/frl_apartment_1.webp"
+  }
+ ]
+}
