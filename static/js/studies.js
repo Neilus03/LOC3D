@@ -222,12 +222,14 @@ function mountParts(root) {
   const exampleBar = group('Object examples', 'ls-object-list');
   const screen = comparison('Segment3D and LOC3D predictions from identical clicks');
   const toolbar = el('div', 'ls-toolbar');
+  const orbit = rotateLink('Rotate this example');
+  const partScenes = ['scene0378_00', 'scene0278_00', 'scene0316_00'];
   const inputToggle = action('Show input', () => {
     inputShown = inputToggle.getAttribute('aria-pressed') !== 'true';
     render();
   }, 'ls-button');
   const options = el('div', 'ls-inline');
-  options.append(inputToggle, screen.layouts);
+  options.append(inputToggle, screen.layouts, orbit);
   toolbar.append(options, expandControl(root));
   const timeline = group('Recorded click states', 'ls-steps');
   const legend = el('div', 'ls-legend');
@@ -263,6 +265,7 @@ function mountParts(root) {
       return;
     }
     shown = selection;
+    setOrbit(orbit, partScenes[current], 'parts', step + 1);
     labelSteps(current);
     choose(exampleBar, current);
     choose(timeline, step);
@@ -415,7 +418,11 @@ function mountNeighbors(root) {
   const responses = neighborResponses();
   const tabs = group('Neighboring chair views', 'ls-segment');
   const toolbar = el('div', 'ls-toolbar');
-  toolbar.append(tabs, expandControl(root));
+  const roomLink = rotateLink('Rotate the full room');
+  setOrbit(roomLink, 'scene0575_01', 'query');
+  const actions = el('div', 'ls-inline');
+  actions.append(roomLink, expandControl(root));
+  toolbar.append(tabs, actions);
   const stage = el('div', 'ls-pair-stage');
   const pair = el('div', 'ls-original-pair');
   const pairImage = photo(asset(studiesURL, 'neighbors.webp'), 'ScanNet chair pair with the target in teal and its nearest same-category neighbor in orange.');
@@ -620,7 +627,10 @@ function mountGallery(root) {
   root.classList.add('ls-study', 'ls-gallery');
   const datasetBar = group('Gallery dataset','ls-segment ls-datasets');
   const toolbar = el('div','ls-toolbar');
-  toolbar.append(datasetBar,expandControl(root));
+  const rotate = rotateLink();
+  const actions = el('div', 'ls-inline');
+  actions.append(rotate, expandControl(root));
+  toolbar.append(datasetBar, actions);
   const thumbnails = group('Gallery scenes','ls-filmstrip');
   const compare = comparison('Aligned input and feature renders');
   const readout = el('div','ls-readout');
@@ -651,6 +661,7 @@ function mountGallery(root) {
     if (displayedDataset !== ds) drawRows();
     choose(datasetBar,ds);choose(modeBar,mode);choose(thumbnails,row);
     readout.textContent=d.name+' · '+d.scenes[row];
+    setOrbit(rotate, d.scenes[row], m.key === 'similarity' ? 'query' : m.key);
     note.textContent=m.about;
     simLegend.hidden=m.key!=='similarity';
     source.textContent='Supplementary Fig. '+d.figure+', row '+(row+1)+' · '+d.split+'. Frozen LOC3D features at 5 cm. Spherical k-means is fitted only on the annotated '+d.foreground+' foreground.';
@@ -681,6 +692,21 @@ function mountGallery(root) {
     if (displayedDataset === undefined) drawRows();
     draw();
   });
+}
+
+function rotateLink(label = 'Rotate this scene') {
+  const link = el('a', 'orbit-link', label);
+  link.dataset.orbitLink = '';
+  link.hidden = true;
+  return link;
+}
+
+function setOrbit(link, scene, readout, step) {
+  const params = new URLSearchParams({view: 'orbit', orbit: scene});
+  if (readout) params.set('readout', readout);
+  if (step) params.set('step', step);
+  link.href = '?' + params + '#rooms';
+  link.hidden = false;
 }
 
 function selectField(text, options, onChange) {
@@ -735,12 +761,14 @@ function mountInstances(root) {
   const timeline = el('div', 'ft-timeline');
   timeline.append(el('strong', '', 'Fine-tuning'), buttons);
   const note = status();
+  const rotate = rotateLink('Compare k-means and Mask3D in 3D');
   const viewState = recordedView(state => {
     scene.select.value = state.id;
     reference.select.value = state.compare;
     camera.select.value = state.camera;
     camera.label.hidden = state.id !== 'scene0329_01';
     epoch = state.epoch;
+    setOrbit(rotate, state.id, 'mask3d');
     timeline.hidden = state.compare === 'epochs';
     choose(buttons, checkpoints.indexOf(epoch));
     const training = timeline.hidden ? 'LOC3D + Mask3D at 50 and 600 epochs' : epoch + ' epochs';
@@ -771,7 +799,7 @@ function mountInstances(root) {
   details.append(el('summary', '', 'How the masks are displayed'),
     el('p', '', 'These visualization replays use per-scene batch normalization. Masks with scores of at least 0.25 and at least 100 vertices are filtered by greedy non-maximum suppression at IoU 0.5. Up to 20 masks are shown, with the highest-scoring mask visible where predictions overlap.'));
   root.append(studyToolbar(root, screen, [scene.label, camera.label, reference.label]), screen.node,
-    timeline, note, caption('Each color identifies a predicted instance. Colors are matched to annotated instances for display. Uncovered surfaces retain their input RGB.'), details);
+    timeline, rotate, note, caption('Each color identifies a predicted instance. Colors are matched to annotated instances for display. Uncovered surfaces retain their input RGB.'), details);
   followExample('finetuned-instances', 'instance', params => {
     selectOption(scene.select, params.get('instance'));
     selectOption(reference.select, params.get('compare'));
@@ -797,9 +825,11 @@ async function mountTunedClicks(root) {
   const timeline = el('div', 'ft-timeline');
   timeline.append(el('strong', '', 'Recorded clicks'), buttons);
   const note = status();
+  const rotate = rotateLink('Rotate the five-click prediction');
   const clickLabel = n => n + (n === 1 ? ' click' : ' clicks');
   const viewState = recordedView(state => {
     target.select.value = state.item.id;
+    setOrbit(rotate, state.item.scene, 'agile3d');
     reference.select.value = state.before ? 'previous' : 'rgb';
     step = state.step;
     const frame = state.item.steps[step];
@@ -845,7 +875,7 @@ async function mountTunedClicks(root) {
     });
     viewState.update(pending, {item, step, before});
   }
-  root.append(studyToolbar(root, screen, [target.label, reference.label]), screen.node, timeline, note, caption(protocol));
+  root.append(studyToolbar(root, screen, [target.label, reference.label]), screen.node, timeline, rotate, note, caption(protocol));
   followExample('finetuned-interactive', 'target', params => {
     selectOption(target.select, params.get('target'));
     reference.select.value = params.get('prior') === '1' ? 'previous' : 'rgb';

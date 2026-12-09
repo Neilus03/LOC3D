@@ -6,7 +6,8 @@ if (root) {
   const output = root.querySelector('.q-result');
   const pca = root.querySelector('.q-pca');
   const status = root.querySelector('.q-status');
-  const sceneSelect = root.querySelector('.q-scene');
+  const scenes = [...root.parentElement.querySelectorAll('[data-query-room]')];
+  const orbitLink = root.querySelector('[data-query-orbit]');
   const modeSelect = root.querySelector('.q-mode');
   const cursor = [...root.querySelectorAll('.q-pin')];
   const cache = new Map();
@@ -14,7 +15,8 @@ if (root) {
   const initial = new URLSearchParams(location.search);
   const requestedScene = initial.get('qscene');
   const requestedMode = initial.get('qmode');
-  if ([...sceneSelect.options].some(option => option.value === requestedScene)) sceneSelect.value = requestedScene;
+  const startScene = scenes.some(scene => scene.dataset.queryRoom === requestedScene)
+    ? requestedScene : scenes[0].dataset.queryRoom;
   if ([...modeSelect.options].some(option => option.value === requestedMode)) modeSelect.value = requestedMode;
   const coordinates = [initial.get('qx'), initial.get('qy')];
   let savedPoint = coordinates.every(v => v !== null && /^\d+$/.test(v))
@@ -157,8 +159,8 @@ if (root) {
     });
   }
 
-  async function changeScene() {
-    const id = sceneSelect.value, version = ++generation;
+  async function changeScene(id) {
+    const version = ++generation;
     active = null;
     root.setAttribute('aria-busy', 'true');
     status.textContent = 'Loading room features…';
@@ -171,6 +173,8 @@ if (root) {
       const data = await request;
       if (version !== generation) return;
       active = data;
+      for (const scene of scenes) scene.setAttribute('aria-pressed', String(id === scene.dataset.queryRoom));
+      orbitLink.href = '?view=orbit&orbit=' + encodeURIComponent(id) + '&readout=query#rooms';
       const {m} = data;
       canvas.width = m.width;
       canvas.height = m.height;
@@ -200,9 +204,9 @@ if (root) {
       if (version === generation) root.setAttribute('aria-busy','false');
     }
   }
-  sceneSelect.addEventListener('change', () => {
+  for (const scene of scenes) scene.addEventListener('click', () => {
     savedPoint = null;
-    changeScene();
+    changeScene(scene.dataset.queryRoom);
   });
   modeSelect.addEventListener('change', showMode);
   root.querySelector('.q-reset').addEventListener('click', () => {
@@ -211,7 +215,7 @@ if (root) {
     else { modeSelect.value = 'similarity'; showMode(); }
   });
   // Only the initial load may use coordinates from the address.
-  const start = () => { if (generation === 0) changeScene(); };
+  const start = () => { if (generation === 0) changeScene(startScene); };
   // Fetch feature data on first use, including when this is a secondary room tab.
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(entries => {

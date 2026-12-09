@@ -22,6 +22,19 @@ if (!roomLink.hash && (roomLink.searchParams.get('scene') ||
   document.getElementById('rooms').scrollIntoView();
 }
 window.addEventListener('popstate', restoreRoomTab);
+document.addEventListener('click', event => {
+  const link = event.target.closest('a[data-orbit-link]');
+  if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+  event.preventDefault();
+  if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  history.pushState(null, '', link.href);
+  restoreRoomTab();
+  const roomsHeading = document.getElementById('rooms');
+  roomsHeading.setAttribute('tabindex', '-1');
+  roomsHeading.focus({preventScroll: true});
+  roomsHeading.scrollIntoView();
+});
+
 rooms.forEach(button => button.addEventListener('click', () => {
   if (button.getAttribute('aria-pressed') === 'true') return;
   const url = new URL(location.href);
@@ -73,6 +86,8 @@ heroModes.forEach(button => button.addEventListener('click', () => {
   for (const output of outputs) output.hidden = output.dataset.teaserOutput !== mode;
   for (const option of heroModes) option.setAttribute('aria-pressed', String(option === button));
   const [label, description] = representations[mode];
+  const orbit = wipe.closest('figure').querySelector('[data-orbit-link]');
+  orbit.href = '?view=orbit&orbit=scene0616_00&readout=' + (mode === 'similarity' ? 'query' : mode) + '#rooms';
   readout.textContent = label;
   note.textContent = description;
   moveDivider();

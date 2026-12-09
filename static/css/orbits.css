@@ -1,0 +1,77 @@
+.scene-cards {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(154px, 1fr);
+  gap: .65rem;
+  overflow-x: auto;
+  padding: 3px 3px .75rem;
+  margin: 0 -3px .55rem;
+  scroll-snap-type: inline proximity;
+}
+.scene-card {
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-width: 0;
+  text-align: left;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  cursor: pointer;
+  overflow: hidden;
+  padding: 0;
+  scroll-snap-align: start;
+}
+.scene-card:hover { border-color: var(--ink); }
+.scene-card[aria-pressed="true"] { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.scene-card img { display: block; width: 100%; height: 110px; object-fit: contain; background: #fff; }
+.scene-card-text { display: flex; flex-direction: column; gap: .15rem; padding: .6rem .7rem; overflow-wrap: anywhere; }
+.scene-card-text strong { font-size: .88rem; line-height: 1.25; }
+.scene-card-text small { color: var(--muted); font-size: .72rem; line-height: 1.35; }
+.orbit-controls, .orbit-filters, .orbit-tools { display: flex; align-items: center; flex-wrap: wrap; gap: .4rem; }
+.orbit-filters { margin-bottom: .75rem; }
+.orbit-controls button, .orbit-filters button, .orbit-tools button, .orbit-link {
+  padding: .53rem .75rem;
+  min-height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  color: var(--ink);
+  background: var(--surface);
+  font: inherit;
+  font-size: .83rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.orbit-link { display: inline-flex; align-items: center; text-decoration: none; }
+.orbit-link:hover, .orbit-controls button:hover, .orbit-filters button:hover, .orbit-tools button:hover { border-color: var(--ink); }
+.orbit-controls button[aria-pressed="true"], .orbit-filters button[aria-pressed="true"], .orbit-tools button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.orbit-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: .55rem; padding: .85rem 1rem .6rem; }
+.orbit-heading h3 { margin: 0; font-size: 1.2rem; letter-spacing: -.02em; }
+.orbit-heading p { margin: .25rem 0 0; font-size: .83rem; color: var(--muted); }
+.orbit-tools, .orbit-controls { padding: .6rem 1rem; }
+.orbit-controls button { min-height: 44px; }
+.orbit-angle { min-width: 3ch; text-align: center; font-size: .82rem; }
+.orbit-viewer { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+.orbit-stage { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); border-block: 1px solid var(--line); cursor: grab; touch-action: pan-y; }
+.orbit-stage:active { cursor: grabbing; }
+.orbit-stage[aria-busy="true"] canvas { opacity: .5; }
+.orbit-stage figure { min-width: 0; margin: 0; position: relative; }
+.orbit-stage figure + figure { border-left: 1px solid var(--line); }
+.orbit-stage canvas { display: block; width: 100%; height: auto; aspect-ratio: 9 / 7; background: #fff; }
+.orbit-stage figcaption { position: absolute; top: .55rem; left: .55rem; border-radius: 4px; padding: .3rem .45rem; background: #fff; color: #222; box-shadow: 0 0 0 1px #ddd; font-size: .78rem; font-weight: 650; }
+.orbit-stage figcaption:empty, .orbit-status:empty { display: none; }
+.orbit-status { margin: 0; padding: 0 1rem .8rem; color: var(--muted); font-size: .82rem; }
+.q-toolbar .orbit-link { margin-inline-start: auto; }
+@media (max-width: 580px) {
+  .scene-cards { grid-auto-columns: 8.45rem; }
+  .scene-card img { height: 85px; }
+  .orbit-controls button, .orbit-filters button, .orbit-tools button, .orbit-link { min-height: 44px; }
+  .orbit-stage { grid-template-columns: minmax(0,1fr); }
+  .orbit-stage figure + figure { border-left: 0; border-top: 1px solid var(--line); }
+  .orbit-stage figcaption { font-size: .72rem; }
+  .orbit-tools, .orbit-controls { padding-inline: .55rem; }
+}

@@ -2,6 +2,17 @@
 
 The public gallery displays the paper’s rendered examples. The public free-camera viewer uses the Replica apartment from the supplementary film. The private preview also opens real 3D rooms with point descriptors. The private room catalog and coordinates are Git-ignored.
 
+## Rebuild the benchmark camera views
+
+The public turntables contain rendered raster images of 12 azimuths at two elevations for each verified scene. They keep scan coordinates and cross-view point maps on the cluster. RGB and all available readouts are projected using the same visibility buffer per angle. ScanNet gallery and teaser colors come from the saved foreground fits and their archived feature exports. For the two Mask3D scenes, the code checks the 600-epoch receipts and confirms the prediction vertices match the frozen-feature geometry before rendering side by side. Parts use the published mask arrays and click sequences. Pass the archived single-object replays to include the published AGILE3D five-click states.
+
+```bash
+module load stack/2024-06 gcc/12.2.0 python/3.12.8
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+/cluster/work/igp_psr/nedela/litept-env/bin/python -B tools/export_orbits.py ../loc3d-orbit-renders \
+  --agile-dir /cluster/scratch/nedela/loc3d-web-ft-clicks-y1s9htbo/cpu/agile3d
+```
+
 ## Rebuild the Replica apartment
 
 Run in the site directory with the Euler CPU environment. This reads the archived film inputs and checks their digests. It exports only measured display samples and PCA-reduced LOC3D features. Spherical k-means fits the native features of cells touching the film’s archived annotated foreground. The manifest records the foreground count, retained instance labels, frozen checkpoint and feature counts. Geometry and RGB are derived from the real scan under the [Replica Dataset Research Terms](https://github.com/facebookresearch/Replica-Dataset/blob/main/LICENSE).
