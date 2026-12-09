@@ -46,6 +46,8 @@ REPLICA = WORK / "loc3d_vino_replica_20261110"
 SITE = Path(os.environ.get("LOC3D_SITE", Path(__file__).resolve().parents[1]))
 DIMS = 32
 MAX_POINTS = 240_000
+# Scans shown with every vertex; splats keep the size of the MAX_POINTS display, so the surface reads denser.
+DENSE = {"scene0616_00"}
 GRAY = (150, 154, 160)
 
 GALLERY = ["scene0187_01", "scene0217_00", "scene0355_00", "scene0549_01", "scene0575_01"]
@@ -598,9 +600,9 @@ def neighbor(base):
 
 # ---------------------------------------------------------------- packing
 
-def display_points(xyz, must, eligible=None):
+def display_points(xyz, must, eligible=None, max_points=MAX_POINTS):
     candidates = np.flatnonzero(eligible) if eligible is not None else np.arange(len(xyz))
-    if len(candidates) <= MAX_POINTS:
+    if len(candidates) <= max_points:
         chosen = candidates
         size = 0.0
     else:
@@ -613,7 +615,7 @@ def display_points(xyz, must, eligible=None):
         lo, hi = 0.002, 0.2
         for _ in range(20):
             size = (lo + hi) / 2
-            lo, hi = (size, hi) if len(np.unique(keys(size)[1])) > MAX_POINTS else (lo, size)
+            lo, hi = (size, hi) if len(np.unique(keys(size)[1])) > max_points else (lo, size)
         size = hi
         voxels, key = keys(size)
         grid = pts / size
@@ -677,14 +679,18 @@ def pack(scan, base, out, layers):
             for step in meta.get("steps", []) + meta.get("states", []):
                 must += [v for v, _ in step["clicks"]]
             must += [v for v, _ in meta.get("clicks", [])]
-    disp, voxel = display_points(xyz, np.asarray(sorted(set(must)), dtype=np.int64), base.get("eligible"))
+    must = np.asarray(sorted(set(must)), dtype=np.int64)
+    disp, voxel = display_points(xyz, must, base.get("eligible"))
+    spacing_disp = disp
+    if scan in DENSE:
+        disp, voxel = display_points(xyz, must, base.get("eligible"), max_points=len(xyz))
     index = {int(v): i for i, v in enumerate(disp)}
     used, cellmap = np.unique(cell[disp], return_inverse=True)
     codes, scale, fidelity = reduce(base["feats"], used)
     lo, hi = xyz[disp].min(0).astype("f8"), xyz[disp].max(0).astype("f8")
     from scipy.spatial import cKDTree
-    sample = np.random.default_rng(1).choice(len(disp), min(20000, len(disp)), replace=False)
-    spacing = float(np.median(cKDTree(xyz[disp]).query(xyz[disp][sample], k=2)[0][:, 1]))
+    sample = np.random.default_rng(1).choice(len(spacing_disp), min(20000, len(spacing_disp)), replace=False)
+    spacing = float(np.median(cKDTree(xyz[spacing_disp]).query(xyz[spacing_disp][sample], k=2)[0][:, 1]))
     quant = np.rint((xyz[disp] - lo) / np.maximum(hi - lo, 1e-9) * 65535).astype(np.uint16)
     lic = LICENSES[base["dataset"]]
     files = {

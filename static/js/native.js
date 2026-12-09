@@ -720,8 +720,10 @@ export class NativeViewer {
     else if (content === 'kmeans') paint(L.kmeansPalette, L.kmeans);
     else if (content === 'mask3d') paint(L.maskPalette, L.mask3d);
     else if (content === 'similarity') {
-      const scores = this.scores();
-      heat(i => scores[L.cells[i]]);
+      // Point similarity spans cosine SIM_FLOOR..1: everything at or below the floor takes the bottom (blue) color.
+      const scores = this.scores(), ramp = new Uint8Array(256), lo = SIM_FLOOR * 255;
+      for (let s = 0; s < 256; s++) ramp[s] = Math.round(255 * Math.max(0, Math.min(1, (s - lo) / (255 - lo))));
+      heat(i => ramp[scores[L.cells[i]]]);
     } else if (content === 'agile3d') highlight(i => (L.agile3d[i] >> this.step) & 1);
     else if (content === 'segment3d') highlight(i => (L.parts[i] >> this.step) & 1);
     else if (content === 'loc3dpart') highlight(i => (L.parts[i] >> (3 + this.step)) & 1);
@@ -1040,13 +1042,15 @@ function stepLabels(viewer) {
   return [];
 }
 
+const SIM_FLOOR = 0.75;
+
 function legend(viewer) {
   const node = el('span', 'nx-legend');
   const mode = viewer.mode, m = viewer.layer.m;
   if (mode === 'similarity' || mode === 'neighbor') {
     const bar = el('i', 'nx-ramp');
     bar.style.background = 'linear-gradient(90deg,' + [0, 64, 128, 191, 255].map((s, i) => 'rgb(' + LUT[3 * s] + ',' + LUT[3 * s + 1] + ',' + LUT[3 * s + 2] + ') ' + (i * 25) + '%').join(',') + ')';
-    node.append(el('span', '', 'Cosine ≤ 0'), bar, el('span', '', '1'));
+    node.append(el('span', '', 'Cosine ≤ ' + (mode === 'similarity' ? SIM_FLOOR : 0)), bar, el('span', '', '1'));
   } else if (mode === 'kmeans' || mode === 'compare' || mode === 'mask3d') {
     const sw = el('span', 'nx-swatches');
     const palette = mode === 'mask3d' ? m.mask3d.palette : m.kmeans.palette;

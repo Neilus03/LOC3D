@@ -15,7 +15,7 @@
    ],
    "thumb": "static/native/thumbs/scene0616_00.webp",
    "dataset": "ScanNet",
-   "points": 239975,
+   "points": 310248,
    "public": false,
    "geometry": true,
    "layers": [
