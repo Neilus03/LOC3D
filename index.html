@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#ffffff"><script src="static/js/theme.js"></script><link rel="icon" href="static/mark.svg" type="image/svg+xml">
 <link rel="preload" as="font" href="static/fonts/inter-latin.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="static/css/site.css">
-<link rel="stylesheet" href="static/css/studies.css"><link rel="stylesheet" href="static/css/evidence.css"><link rel="stylesheet" href="static/css/method.css"><link rel="stylesheet" href="static/css/native.css?v=20261209-sim05">
-<script src="static/js/site.js" defer></script><script type="module" src="static/js/query.js"></script>
-<script type="module" src="static/js/studies.js"></script><script src="static/js/evidence.js" defer></script><script src="static/js/method.js" defer></script><script type="module" src="static/js/native.js?v=20261209-sim05"></script></head>
+<link rel="stylesheet" href="static/css/studies.css"><link rel="stylesheet" href="static/css/evidence.css"><link rel="stylesheet" href="static/css/method.css"><link rel="stylesheet" href="static/css/native.css?v=20261209-sim05b">
+<script src="static/js/site.js" defer></script>
+<script type="module" src="static/js/studies.js?v=20261209-sim05b"></script><script src="static/js/evidence.js" defer></script><script src="static/js/method.js" defer></script><script type="module" src="static/js/native.js?v=20261209-sim05b"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wide mast-inner">
 <a class="brand" href="#main" aria-label="LOC3D home"><img width="32" height="32" src="static/mark.svg" alt="">LOC3D</a>
@@ -113,7 +113,7 @@
 <div class="lm-nav"><button type="button" id="lm-prev" aria-label="Previous step">‹</button><button type="button" id="lm-play" aria-pressed="false">Play</button><button type="button" id="lm-next" aria-label="Next step">›</button></div></div>
 <div class="lm-canvas" id="lm-canvas" tabindex="0" role="region" aria-label="Animated method figure. Use the left and right arrow keys to step through it.">
 <svg id="lm-svg" viewBox="0 0 1340 560" role="img" aria-labelledby="lm-svg-title">
-<title id="lm-svg-title">Overview of LOC3D pretraining. (a) Frozen SAM 2 proposes overlapping masks on a rendered view, and a depth check lifts them to 3D groups. (b) LitePT and an MLP head embed every point; a selected proposal defines positive and negative pairs. (c) A symmetric InfoNCE loss pulls positives together and pushes negatives apart; measured on this scene, the similarity of the seat point A to B on the same seat rises from 0.45 to 0.88, while the backrest C ends at 0.53 and the other chair D at 0.28. (d) The head is discarded and the encoder is reused.</title>
+<desc id="lm-svg-title">Overview of LOC3D pretraining. (a) Frozen SAM 2 proposes overlapping masks on a rendered view, and a depth check lifts them to 3D groups. (b) LitePT and an MLP head embed every point; a selected proposal defines positive and negative pairs. (c) A symmetric InfoNCE loss pulls positives together and pushes negatives apart; measured on this scene, the similarity of the seat point A to B on the same seat rises from 0.45 to 0.88, while the backrest C ends at 0.53 and the other chair D at 0.28. (d) The head is discarded and the encoder is reused.</desc>
 <defs>
 <marker id="lm-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 9 5 0 9z" style="fill:var(--lm-arrow)"/></marker>
 <marker id="lm-arrow-on" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 9 5 0 9z" style="fill:var(--lm-ink)"/></marker>
@@ -286,25 +286,9 @@
 
 <section class="chapter"><div class="wide">
 <div class="chapter-intro" id="rooms"><h2>Explore a room</h2><p>Orbit the measured points of each scan and click any surface to see where else the frozen LOC3D features respond.</p></div>
-<div class="room-switch" role="group" aria-label="Room exploration mode" data-default="native"><button type="button" data-room="native">Explore in 3D</button><button type="button" data-room="image">Fixed-view query</button><button type="button" data-room="gallery">Paper gallery <span>15</span></button></div>
+<div class="room-switch" role="group" aria-label="Room exploration mode" data-default="native"><button type="button" data-room="native">Explore in 3D</button><button type="button" data-room="gallery">Paper gallery <span>15</span></button></div>
 <div data-room-panel="native"><div data-native-explorer aria-label="Native 3D scene explorer"><p role="status">Loading the 3D explorer…</p></div>
-<p class="media-caption">Points are the measured scan vertices (downsampled to at most 240,000 for large rooms), drawn with WebGL. Replica scans follow the <a href="https://github.com/facebookresearch/Replica-Dataset/blob/main/LICENSE">Replica Dataset Research Terms</a> (Straub et al., 2019). ScanNet, ScanNet++ and S3DIS terms do not allow this page to redistribute their scans; their LOC3D layers are published here and draw on a licensed copy that you load locally.</p></div>
-<div data-room-panel="image" hidden><div class="scene-cards q-scene-cards" role="group" aria-label="Choose a room for point queries">
-  <button class="scene-card" type="button" data-query-room="lobby_1" aria-pressed="true"><img src="static/gallery/s3dis-1-thumb.webp" width="192" height="140" loading="lazy" alt=""><span class="scene-card-text"><strong>Lobby</strong><small>S3DIS</small></span></button>
-  <button class="scene-card" type="button" data-query-room="office_25" aria-pressed="false"><img src="static/gallery/s3dis-3-thumb.webp" width="192" height="140" loading="lazy" alt=""><span class="scene-card-text"><strong>Office 25</strong><small>S3DIS</small></span></button>
-  <button class="scene-card" type="button" data-query-room="21d970d8de" aria-pressed="false"><img src="static/gallery/scannetpp-1-thumb.webp" width="192" height="140" loading="lazy" alt=""><span class="scene-card-text"><strong>Tiered seating</strong><small>ScanNet++</small></span></button>
-  <button class="scene-card" type="button" data-query-room="5ee7c22ba0" aria-pressed="false"><img src="static/gallery/scannetpp-4-thumb.webp" width="192" height="140" loading="lazy" alt=""><span class="scene-card-text"><strong>Copy room</strong><small>ScanNet++</small></span></button>
-</div>
-<div class="query-card" data-query-view aria-busy="true">
- <div class="q-toolbar"><label>Readout <select class="q-mode"><option value="similarity">Point similarity</option><option value="pca">Feature PCA</option></select></label><button class="q-reset" type="button">Reset query</button><a class="orbit-link" data-query-orbit data-orbit-link href="?scene=lobby_1&amp;mode=similarity#rooms">Explore this room in 3D</a><button class="expand-tool" data-expand=".query-card" type="button" aria-label="Expand query views">Expand</button></div>
- <div class="q-pair">
-  <div class="q-pane"><strong>Input RGB</strong><div class="q-source q-picture" tabindex="0" role="group" aria-label="Input view. Click a surface or use arrow keys to move the query."><img loading="lazy" decoding="async" src="static/query/lobby_1/rgb.webp" alt="Overhead color view of an indoor room"><i class="q-pin" aria-hidden="true" hidden></i></div></div>
-  <div class="q-pane"><strong><span class="model-dot"></span>LOC3D <span class="q-output-label">Cosine similarity</span></strong><div class="q-result q-picture" tabindex="0" role="group" aria-label="LOC3D feature map. Click a surface or use arrow keys to move the query."><canvas aria-label="Cosine similarity to the marked point"></canvas><img class="q-pca" alt="Frozen LOC3D features, colored by PCA" hidden><i class="q-pin" aria-hidden="true" hidden></i></div></div>
- </div>
- <div class="q-footer"><span class="q-status" role="status">Loading room features…</span><span class="q-legend">Cosine <span>≤0</span><i></i><span>1</span></span></div>
-</div>
-<p class="media-caption">Both images use the same fixed camera. The browser computes cosine similarity on 24-dimensional PCA-reduced LOC3D features from the 5 cm grid. The marked point is the query.</p>
-</div>
+<p class="media-caption">Points are the measured scan vertices (downsampled to at most 240,000 for large rooms; the teaser room shows all 310,248), drawn with WebGL. Replica scans follow the <a href="https://github.com/facebookresearch/Replica-Dataset/blob/main/LICENSE">Replica Dataset Research Terms</a> (Straub et al., 2019). ScanNet, ScanNet++ and S3DIS scans remain subject to their own terms of use.</p></div>
 <div data-room-panel="gallery" hidden><div id="scene-gallery"></div></div>
 <noscript><p>Enable JavaScript to query the scene or switch views. The figures, paper text and numerical tables are available below.</p></noscript>
 </div></section>

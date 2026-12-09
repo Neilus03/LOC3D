@@ -394,7 +394,7 @@ function neighborResponses() {
   const scale = el('div', 'ls-response-scale');
   const ramp = el('i');
   ramp.setAttribute('aria-hidden', 'true');
-  scale.append(ramp, el('span', '', '≤ 0'), el('span', '', '0.5'), el('span', '', '1'));
+  scale.append(ramp, el('span', '', '≤ 0.5'), el('span', '', '0.75'), el('span', '', '1'));
   const pointKey = el('span', 'ls-response-key', 'Positive click');
   legend.append(el('span', '', 'Maximum cosine similarity'), scale, pointKey);
   async function update(count) {
@@ -574,8 +574,8 @@ function mountGallery(root) {
   let ds = 0, row = 0, mode = 0;
   const note = status();
   const simLegend = el('div','ls-sim-legend');
-  simLegend.setAttribute('aria-label','Cosine similarity color scale from zero or lower to one');
-  simLegend.append(el('span','','≤ 0'),el('i'),el('span','','1'));
+  simLegend.setAttribute('aria-label','Cosine similarity color scale from 0.5 or lower to one');
+  simLegend.append(el('span','','≤ 0.5'),el('i'),el('span','','1'));
   const source=caption('');
   let displayedDataset;
   function drawRows() {
