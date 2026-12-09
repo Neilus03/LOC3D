@@ -1,0 +1,397 @@
+{
+ "format": "loc3d-native-1",
+ "scan": "scene0488_01",
+ "name": "Kitchen cabinets",
+ "dataset": "ScanNet",
+ "split": "ScanNet-v2 validation",
+ "points": 109452,
+ "original_points": 109452,
+ "display_voxel_m": 0.0,
+ "spacing_m": 0.01284,
+ "bounds": [
+  [
+   0.19639292359352112,
+   0.8707966208457947,
+   -0.004438724834471941
+  ],
+  [
+   4.619800090789795,
+   7.279112339019775,
+   2.539721727371216
+  ]
+ ],
+ "files": {
+  "vertices": {
+   "file": "vertices.u32",
+   "sha256": "ee7731ad1a9db24c7e9504dcc322daacffefa000be0b76d7155739af30a3b630",
+   "bytes": 437808
+  },
+  "cells": {
+   "file": "cells.u32",
+   "sha256": "1d12534b49681e74638d3054495f6666c122fdf242e2015cca9e6625dcf6f4ef",
+   "bytes": 437808
+  },
+  "features": {
+   "file": "features.i8",
+   "sha256": "198d55be89259d98c203cb5cf914f8c0f92a3009532b57959c980732a3d865e5",
+   "bytes": 2491200
+  },
+  "pca": {
+   "file": "pca.u8",
+   "sha256": "dda31e3d92ba4dc10aca854713af93935ca25057eced95b376f369cba459132a",
+   "bytes": 233550
+  },
+  "kmeans": {
+   "file": "kmeans.u16",
+   "sha256": "bfde66e157c52ef2fe2028a6efedbdb2392073a6f65a9ea73838622978779558",
+   "bytes": 218904
+  }
+ },
+ "cells": 77850,
+ "grid_m": 0.02,
+ "geometry": {
+  "public": false,
+  "license": {
+   "terms": "ScanNet Terms of Use",
+   "url": "https://kaldir.vc.in.tum.de/scannet/ScanNet_TOS.pdf",
+   "public": false,
+   "restriction": "Clause 4: access only for research associates and colleagues who first agree to the terms.",
+   "route": "Written permission from the ScanNet team (scannet@googlegroups.com), or load your own licensed copy."
+  },
+  "source": "archive:delimit3d_feature_clustering_scannet200_20261022_v1/inputs/scene0488_01/scene.npz",
+  "source_xyz_sha256": "38696907f8ce25a86d33e7179c3aeffc0633840c376fb1b2ceb6bc4ec46d58d1",
+  "official_file": {
+   "file": "scene0488_01_vh_clean_2.ply",
+   "relative_path": "scans/scene0488_01/scene0488_01_vh_clean_2.ply",
+   "vertices": 109452,
+   "properties": [
+    "x",
+    "y",
+    "z",
+    "red",
+    "green",
+    "blue",
+    "alpha"
+   ],
+   "xyz_equal": true,
+   "rgb_equal": true,
+   "sha256": "1bc17361b77391c14fbfc8b3d3f11fb05046897e27b3ec22d7750a6689e4d9fd"
+  },
+  "delivery": "licensed copy loaded by the visitor and verified in the browser"
+ },
+ "features": {
+  "model": "LOC3D (frozen, pretrained 150 epochs on Structured3D)",
+  "checkpoint_sha256": "bd11b9c19e21b4c220bd23bff0402fb73ad9a86197ef4ee5c3e4ee81229a447c",
+  "readout": "finest decoder stage (dec0), 72-D, L2-normalized per native cell",
+  "native_dimensions": 72,
+  "dimensions": 32,
+  "encoding": "int8 x per-dimension scale",
+  "scale": [
+   0.006412989843286438,
+   0.007175408638540195,
+   0.006766824006656537,
+   0.006185170986759455,
+   0.00564859297303519,
+   0.007002243376506369,
+   0.0057197345126267585,
+   0.005619533134697042,
+   0.0034502073725213396,
+   0.0039753701681526895,
+   0.003880412771214896,
+   0.0033504444302558346,
+   0.0034537936795297234,
+   0.003410571568081939,
+   0.0035539259482206625,
+   0.0028098521158635144,
+   0.002828809391175526,
+   0.0037709004244501775,
+   0.0024201506446727018,
+   0.0020556313134958235,
+   0.0019583010278871912,
+   0.00224852337113476,
+   0.0020558809492513225,
+   0.0019320256045445132,
+   0.0020526437371222346,
+   0.001738352449807723,
+   0.0016299646156837785,
+   0.00181144404286996,
+   0.0016596252592002004,
+   0.0024552122079571515,
+   0.0016647528414391417,
+   0.001236700303029786
+  ],
+  "reduction": "uncentered projection onto the top 32 eigenvectors of the scan's second-moment matrix; the browser renormalizes before cosine",
+  "fidelity": {
+   "queries": 200,
+   "pearson": 0.999895933115869,
+   "mean_abs_error_clamped": 0.0036308655980974436,
+   "top5_percent_overlap": 0.9892535971223021,
+   "second_moment_kept": 0.9836498703637119
+  },
+  "source": {
+   "file": "archive:loc3d_teaser_pca_2cm_20261029_v1/data/scene0488_01_litept_sam2_selected_proposal_100k_e0150_normalized_2cm.npy",
+   "sha256": "bbadaa4870df231d3c73a04e3f9f1e7502cd03fe02532a4aae6cf168bf706ed6"
+  }
+ },
+ "pca": {
+  "protocol": "centered top-3 PCA of all native cells, 99th-percentile radius"
+ },
+ "kmeans": {
+  "k": 18,
+  "palette": [
+   [
+    150,
+    154,
+    160
+   ],
+   [
+    66,
+    169,
+    235
+   ],
+   [
+    218,
+    235,
+    66
+   ],
+   [
+    202,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    153
+   ],
+   [
+    235,
+    103,
+    66
+   ],
+   [
+    66,
+    77,
+    235
+   ],
+   [
+    127,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    176
+   ],
+   [
+    66,
+    225,
+    235
+   ],
+   [
+    235,
+    195,
+    66
+   ],
+   [
+    145,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    96
+   ],
+   [
+    235,
+    66,
+    85
+   ],
+   [
+    66,
+    134,
+    235
+   ],
+   [
+    183,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    232
+   ],
+   [
+    66,
+    235,
+    188
+   ],
+   [
+    235,
+    138,
+    66
+   ]
+  ],
+  "protocol": "Spherical k-means on L2-normalized native 2 cm LOC3D descriptors of cells containing an annotated ScanNet200 foreground vertex (K = annotated instances, five restarts, feature-only selection); colors aligned to instances by Hungarian matching after fitting.",
+  "source": {
+   "state": "archive:loc3d_kmeans_fullval_2cm_5cm_20261030_v1/results/scene0488_01/litept_sam2_selected_proposal_100k_e0150/scannet200_fg_native2.npz",
+   "state_sha256": "24e724feb197aba3ca5019ff8bf38b4f2e6c41d87f64dbdfffcca5a6a6bc55b9",
+   "selected_seed": 20261010,
+   "fixed_point_agreement": 0.9998324053555799
+  },
+  "names": {
+   "1": "ceiling",
+   "2": "cabinet",
+   "3": "kitchen cabinet",
+   "4": "kitchen counter",
+   "5": "kitchen cabinet",
+   "6": "refrigerator",
+   "7": "refrigerator",
+   "8": "stove",
+   "9": "kitchen cabinet",
+   "10": "sink",
+   "11": "kitchen cabinet",
+   "12": "kitchen counter",
+   "13": "kitchen cabinet",
+   "14": "kitchen cabinet",
+   "15": "kitchen cabinet",
+   "16": "kitchen cabinet",
+   "17": "kitchen cabinet",
+   "18": "microwave"
+  },
+  "background": "gray: points outside the annotated foreground are excluded from the fit"
+ },
+ "queries": [
+  {
+   "label": "Saved query (largest object)",
+   "point": 73631,
+   "vertex": 73631,
+   "scores": {
+    "file": "query-0.u8",
+    "sha256": "d493afc809cda38db013b76f0aa11ac629fc66ed545450aa7f63ea2854c3dbea",
+    "bytes": 77850
+   }
+  }
+ ],
+ "camera": {
+  "yaw": 135,
+  "elevation": 55,
+  "zmax": 2.01556134223938
+ },
+ "agile3d": {
+  "label": "Kitchen cabinets",
+  "object_id": 19,
+  "steps": [
+   {
+    "label": "1 click",
+    "clicks": [
+     [
+      102428,
+      "positive"
+     ]
+    ]
+   },
+   {
+    "label": "2 clicks",
+    "clicks": [
+     [
+      102428,
+      "positive"
+     ],
+     [
+      31523,
+      "positive"
+     ]
+    ]
+   },
+   {
+    "label": "3 clicks",
+    "clicks": [
+     [
+      102428,
+      "positive"
+     ],
+     [
+      31523,
+      "positive"
+     ],
+     [
+      98545,
+      "positive"
+     ]
+    ]
+   },
+   {
+    "label": "4 clicks",
+    "clicks": [
+     [
+      102428,
+      "positive"
+     ],
+     [
+      31523,
+      "positive"
+     ],
+     [
+      98545,
+      "positive"
+     ],
+     [
+      27799,
+      "positive"
+     ]
+    ]
+   },
+   {
+    "label": "5 clicks",
+    "clicks": [
+     [
+      102428,
+      "positive"
+     ],
+     [
+      31523,
+      "positive"
+     ],
+     [
+      98545,
+      "positive"
+     ],
+     [
+      27799,
+      "positive"
+     ],
+     [
+      85491,
+      "positive"
+     ]
+    ]
+   }
+  ],
+  "focus": [
+   [
+    2.084345579147339,
+    5.07132625579834,
+    1.3551506996154785
+   ],
+   [
+    4.2502617835998535,
+    6.265384674072266,
+    2.503077745437622
+   ]
+  ],
+  "model": "LOC3D + AGILE3D, fine-tuned for 1,100 epochs on 1,200 ScanNet-v2 training scenes",
+  "checkpoint_sha256": "b4bdd76f59a0383a7ecd201aa8dfc7a76efc3196efef20b1cc3c6baa8efc1b13",
+  "simulator": "released AGILE3D adaptive error-region clicks",
+  "replay": "All full-scene vertex IoUs at displayed click counts match the saved single-object benchmark trace within 1e-6.",
+  "vertex_order_verified": true,
+  "file": {
+   "file": "agile3d.u8",
+   "sha256": "65b0e63d1cefe3be9a59f08603f28683b8f6e7ccb60c7937857a85a054efdc52",
+   "bytes": 109452
+  }
+ }
+}

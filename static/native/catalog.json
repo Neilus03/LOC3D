@@ -1,0 +1,764 @@
+{
+ "format": "loc3d-native-1",
+ "private": false,
+ "scans": [
+  {
+   "scan": "scene0616_00",
+   "name": "Living room",
+   "groups": [
+    "teaser"
+   ],
+   "source": "Teaser \u00b7 Fig. 1",
+   "mode": "pca",
+   "tags": [
+    "Fig. 1"
+   ],
+   "thumb": "static/native/thumbs/scene0616_00.webp",
+   "dataset": "ScanNet",
+   "points": 239975,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "72ccf15f3f5f2739d6157b97338e82cff76c9b06a2ee90884a5b5d1e20befda5",
+   "official": {
+    "file": "scene0616_00_vh_clean_2.ply",
+    "relative_path": "scans/scene0616_00/scene0616_00_vh_clean_2.ply",
+    "vertices": 310248
+   },
+   "license": "ScanNet Terms of Use"
+  },
+  {
+   "scan": "lobby_1",
+   "name": "Lobby",
+   "groups": [
+    "query"
+   ],
+   "source": "Point queries \u00b7 Supplementary Fig. 5",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/lobby_1.webp",
+   "dataset": "S3DIS",
+   "points": 238417,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "6309b40e671503e70e3427b8f877ef36a71f15a01078ae208dbb6ea67d1daa3b",
+   "official": null,
+   "license": "S3DIS / Stanford 2D-3D-S data sharing terms"
+  },
+  {
+   "scan": "office_25",
+   "name": "Office 25",
+   "groups": [
+    "query"
+   ],
+   "source": "Point queries \u00b7 Supplementary Fig. 5",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/office_25.webp",
+   "dataset": "S3DIS",
+   "points": 239989,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "c8637d95f7bc47713641a091e5dfd87c8c6eeb669a1b24b20bb9c15babfe2a8e",
+   "official": null,
+   "license": "S3DIS / Stanford 2D-3D-S data sharing terms"
+  },
+  {
+   "scan": "21d970d8de",
+   "name": "Tiered seating",
+   "groups": [
+    "query"
+   ],
+   "source": "Point queries \u00b7 Supplementary Fig. 4",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/21d970d8de.webp",
+   "dataset": "ScanNet++",
+   "points": 239998,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "84b80a8e536e38e071719bc6b3d5a262256106474f74abeed386a1604f034d53",
+   "official": {
+    "file": "mesh_aligned_0.05.ply",
+    "relative_path": "data/21d970d8de/scans/mesh_aligned_0.05.ply",
+    "vertices": 2814833
+   },
+   "license": "ScanNet++ Terms of Use"
+  },
+  {
+   "scan": "5ee7c22ba0",
+   "name": "Copy room",
+   "groups": [
+    "query"
+   ],
+   "source": "Point queries \u00b7 Supplementary Fig. 4",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/5ee7c22ba0.webp",
+   "dataset": "ScanNet++",
+   "points": 239983,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "15b6ae3cecce8b0d0aedbd542685f3cd277fc2f635c5efeac5424d1c89a952b5",
+   "official": {
+    "file": "mesh_aligned_0.05.ply",
+    "relative_path": "data/5ee7c22ba0/scans/mesh_aligned_0.05.ply",
+    "vertices": 503740
+   },
+   "license": "ScanNet++ Terms of Use"
+  },
+  {
+   "scan": "scene0187_01",
+   "name": "Armchairs",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 3",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/scene0187_01.webp",
+   "dataset": "ScanNet",
+   "points": 144163,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "0d8c1ccf8d61052afa1874b67074b193369dc0a61e454f40a6e7e9ba9f2eb5ce",
+   "official": {
+    "file": "scene0187_01_vh_clean_2.ply",
+    "relative_path": "scans/scene0187_01/scene0187_01_vh_clean_2.ply",
+    "vertices": 144163
+   },
+   "license": "ScanNet Terms of Use"
+  },
+  {
+   "scan": "scene0217_00",
+   "name": "Dining chairs",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 3",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/scene0217_00.webp",
+   "dataset": "ScanNet",
+   "points": 126385,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "a17e66402a1dd576a3198cac9db0c250ba57950804f682461411ffeb28ae239c",
+   "official": {
+    "file": "scene0217_00_vh_clean_2.ply",
+    "relative_path": "scans/scene0217_00/scene0217_00_vh_clean_2.ply",
+    "vertices": 126385
+   },
+   "license": "ScanNet Terms of Use"
+  },
+  {
+   "scan": "scene0355_00",
+   "name": "Adjacent chairs",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 3",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/scene0355_00.webp",
+   "dataset": "ScanNet",
+   "points": 136135,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "95c20b97c10cb3a1f0bbe094754ddd31b5c0479668fe3a9ae142723d9dd2e902",
+   "official": {
+    "file": "scene0355_00_vh_clean_2.ply",
+    "relative_path": "scans/scene0355_00/scene0355_00_vh_clean_2.ply",
+    "vertices": 136135
+   },
+   "license": "ScanNet Terms of Use"
+  },
+  {
+   "scan": "scene0549_01",
+   "name": "Table and chairs",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 3",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/scene0549_01.webp",
+   "dataset": "ScanNet",
+   "points": 200947,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "7802a5a84f938a625c3e793d112fb81a28547256e93b79a245b2ba808f192261",
+   "official": {
+    "file": "scene0549_01_vh_clean_2.ply",
+    "relative_path": "scans/scene0549_01/scene0549_01_vh_clean_2.ply",
+    "vertices": 200947
+   },
+   "license": "ScanNet Terms of Use"
+  },
+  {
+   "scan": "scene0575_01",
+   "name": "Neighboring chairs",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 3 and Fig. 1a",
+   "mode": null,
+   "tags": [
+    "Chair pair"
+   ],
+   "thumb": "static/native/thumbs/scene0575_01.webp",
+   "dataset": "ScanNet",
+   "points": 201935,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "neighbor",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "b0d1610426263d3ca7a89b528579b0ba1ec43a860a45188942da05e2af1c39d8",
+   "official": {
+    "file": "scene0575_01_vh_clean_2.ply",
+    "relative_path": "scans/scene0575_01/scene0575_01_vh_clean_2.ply",
+    "vertices": 201935
+   },
+   "license": "ScanNet Terms of Use"
+  },
+  {
+   "scan": "09c1414f1b",
+   "name": "Office and lounge",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 4",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/09c1414f1b.webp",
+   "dataset": "ScanNet++",
+   "points": 239993,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "38b336dabada035b990fb2662af96c15c2883116546d7b69b04c3f22101a268c",
+   "official": {
+    "file": "mesh_aligned_0.05.ply",
+    "relative_path": "data/09c1414f1b/scans/mesh_aligned_0.05.ply",
+    "vertices": 3383834
+   },
+   "license": "ScanNet++ Terms of Use"
+  },
+  {
+   "scan": "13c3e046d7",
+   "name": "Workshop",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 4",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/13c3e046d7.webp",
+   "dataset": "ScanNet++",
+   "points": 239957,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "a3a9a3d52ca27a0d757bfc15781ee8d5e8cb8c31e7c6657a248a2355ecf87a7e",
+   "official": {
+    "file": "mesh_aligned_0.05.ply",
+    "relative_path": "data/13c3e046d7/scans/mesh_aligned_0.05.ply",
+    "vertices": 1670693
+   },
+   "license": "ScanNet++ Terms of Use"
+  },
+  {
+   "scan": "fb5a96b1a2",
+   "name": "Meeting room",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 4",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/fb5a96b1a2.webp",
+   "dataset": "ScanNet++",
+   "points": 239987,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "82eb2d34013bd484df68b19e5c84b5e90975b24933e53f91b7d40580efd17a5c",
+   "official": {
+    "file": "mesh_aligned_0.05.ply",
+    "relative_path": "data/fb5a96b1a2/scans/mesh_aligned_0.05.ply",
+    "vertices": 1893903
+   },
+   "license": "ScanNet++ Terms of Use"
+  },
+  {
+   "scan": "office_4",
+   "name": "Office 4",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 5",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/office_4.webp",
+   "dataset": "S3DIS",
+   "points": 239911,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "f4ccb73aa7dba31e772aca260bcb2a0c5541c023d0375a0e4c70079ebe1d4b6d",
+   "official": null,
+   "license": "S3DIS / Stanford 2D-3D-S data sharing terms"
+  },
+  {
+   "scan": "office_36",
+   "name": "Office 36",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 5",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/office_36.webp",
+   "dataset": "S3DIS",
+   "points": 239981,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "dd359d51dec84c42a715c78aac1d87a94882cfb10dbcb964bf502b93a94de921",
+   "official": null,
+   "license": "S3DIS / Stanford 2D-3D-S data sharing terms"
+  },
+  {
+   "scan": "office_41",
+   "name": "Office 41",
+   "groups": [
+    "gallery"
+   ],
+   "source": "Supplementary scene gallery \u00b7 Fig. 5",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/office_41.webp",
+   "dataset": "S3DIS",
+   "points": 239953,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "31e2cc9853c49542d9aa520ecdc00f96c62216f304c60f36122bf4a31f10a384",
+   "official": null,
+   "license": "S3DIS / Stanford 2D-3D-S data sharing terms"
+  },
+  {
+   "scan": "scene0329_01",
+   "name": "Facing sofas",
+   "groups": [
+    "mask3d"
+   ],
+   "source": "ScanNet-v2 validation \u00b7 fine-tuned Mask3D",
+   "mode": "compare",
+   "tags": [],
+   "thumb": "static/native/thumbs/scene0329_01.webp",
+   "dataset": "ScanNet",
+   "points": 239977,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "mask3d",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": "in-domain (ScanNet-v2 validation scene)",
+   "xyz_sha256": "1de56bde0aef3e0c6dcea604d7ee4ca5ec925cc353aba8f3169efab9c6c9f032",
+   "official": {
+    "file": "scene0329_01_vh_clean_2.ply",
+    "relative_path": "scans/scene0329_01/scene0329_01_vh_clean_2.ply",
+    "vertices": 368473
+   },
+   "license": "ScanNet Terms of Use"
+  },
+  {
+   "scan": "scene0552_00",
+   "name": "Adjacent tables and chairs",
+   "groups": [
+    "mask3d"
+   ],
+   "source": "ScanNet-v2 validation \u00b7 fine-tuned Mask3D",
+   "mode": "compare",
+   "tags": [],
+   "thumb": "static/native/thumbs/scene0552_00.webp",
+   "dataset": "ScanNet",
+   "points": 123103,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "mask3d",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": "in-domain (ScanNet-v2 validation scene)",
+   "xyz_sha256": "0349e373f61b3d95518062a6b1b22743c93371dd8344f3c25009aa7313064a21",
+   "official": {
+    "file": "scene0552_00_vh_clean_2.ply",
+    "relative_path": "scans/scene0552_00/scene0552_00_vh_clean_2.ply",
+    "vertices": 123103
+   },
+   "license": "ScanNet Terms of Use"
+  },
+  {
+   "scan": "scene0651_02",
+   "name": "Chair",
+   "groups": [
+    "agile3d"
+   ],
+   "source": "ScanNet-v2 validation \u00b7 AGILE3D clicks",
+   "mode": "agile3d",
+   "tags": [
+    "AGILE3D"
+   ],
+   "thumb": "static/native/thumbs/scene0651_02.webp",
+   "dataset": "ScanNet",
+   "points": 124048,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "agile3d",
+    "kmeans",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "7ab96f0fe1f2bd31cf2b64a5e04ee14cefd0162d5240c246b4771c8d1fa0b6a9",
+   "official": {
+    "file": "scene0651_02_vh_clean_2.ply",
+    "relative_path": "scans/scene0651_02/scene0651_02_vh_clean_2.ply",
+    "vertices": 124048
+   },
+   "license": "ScanNet Terms of Use"
+  },
+  {
+   "scan": "scene0704_00",
+   "name": "Table",
+   "groups": [
+    "agile3d"
+   ],
+   "source": "ScanNet-v2 validation \u00b7 AGILE3D clicks",
+   "mode": "agile3d",
+   "tags": [
+    "AGILE3D"
+   ],
+   "thumb": "static/native/thumbs/scene0704_00.webp",
+   "dataset": "ScanNet",
+   "points": 183029,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "agile3d",
+    "kmeans",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "027845b7fcb7e0c53f4e44d79f5c512b3535ff67b4e519beea72a0e872dc0086",
+   "official": {
+    "file": "scene0704_00_vh_clean_2.ply",
+    "relative_path": "scans/scene0704_00/scene0704_00_vh_clean_2.ply",
+    "vertices": 183029
+   },
+   "license": "ScanNet Terms of Use"
+  },
+  {
+   "scan": "scene0488_01",
+   "name": "Kitchen cabinets",
+   "groups": [
+    "agile3d"
+   ],
+   "source": "ScanNet-v2 validation \u00b7 AGILE3D clicks",
+   "mode": "agile3d",
+   "tags": [
+    "AGILE3D"
+   ],
+   "thumb": "static/native/thumbs/scene0488_01.webp",
+   "dataset": "ScanNet",
+   "points": 109452,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "agile3d",
+    "kmeans",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "38696907f8ce25a86d33e7179c3aeffc0633840c376fb1b2ceb6bc4ec46d58d1",
+   "official": {
+    "file": "scene0488_01_vh_clean_2.ply",
+    "relative_path": "scans/scene0488_01/scene0488_01_vh_clean_2.ply",
+    "vertices": 109452
+   },
+   "license": "ScanNet Terms of Use"
+  },
+  {
+   "scan": "scene0549_00",
+   "name": "Sofa",
+   "groups": [
+    "agile3d"
+   ],
+   "source": "ScanNet-v2 validation \u00b7 AGILE3D clicks",
+   "mode": "agile3d",
+   "tags": [
+    "AGILE3D"
+   ],
+   "thumb": "static/native/thumbs/scene0549_00.webp",
+   "dataset": "ScanNet",
+   "points": 161973,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "agile3d",
+    "kmeans",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "0bd361d7c67285c5f43fe22aeed2fca80f595dd7c78f51107bc9f83da54f6d92",
+   "official": {
+    "file": "scene0549_00_vh_clean_2.ply",
+    "relative_path": "scans/scene0549_00/scene0549_00_vh_clean_2.ply",
+    "vertices": 161973
+   },
+   "license": "ScanNet Terms of Use"
+  },
+  {
+   "scan": "scene0378_00",
+   "name": "Office chair",
+   "groups": [
+    "parts"
+   ],
+   "source": "Supplementary Fig. 2 \u00b7 objects to parts",
+   "mode": "parts",
+   "tags": [
+    "Parts"
+   ],
+   "thumb": "static/native/thumbs/scene0378_00.webp",
+   "dataset": "ScanNet",
+   "points": 156298,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "parts",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "9cec60e56f8b2a9539d5e5e926ea49f77d2a7c549c69e3d80228fa9b439c82c9",
+   "official": {
+    "file": "scene0378_00_vh_clean_2.ply",
+    "relative_path": "scans/scene0378_00/scene0378_00_vh_clean_2.ply",
+    "vertices": 156298
+   },
+   "license": "ScanNet Terms of Use"
+  },
+  {
+   "scan": "scene0278_00",
+   "name": "Molded chairs",
+   "groups": [
+    "parts"
+   ],
+   "source": "Supplementary Fig. 2 \u00b7 objects to parts",
+   "mode": "parts",
+   "tags": [
+    "Parts"
+   ],
+   "thumb": "static/native/thumbs/scene0278_00.webp",
+   "dataset": "ScanNet",
+   "points": 77020,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "parts",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "ce037131e8fecfba629e1aeebf720da65edab856b0a15e079d1e6e0e4a356965",
+   "official": {
+    "file": "scene0278_00_vh_clean_2.ply",
+    "relative_path": "scans/scene0278_00/scene0278_00_vh_clean_2.ply",
+    "vertices": 77020
+   },
+   "license": "ScanNet Terms of Use"
+  },
+  {
+   "scan": "scene0316_00",
+   "name": "Pedestal table",
+   "groups": [
+    "parts"
+   ],
+   "source": "Supplementary Fig. 2 \u00b7 objects to parts",
+   "mode": "parts",
+   "tags": [
+    "Parts"
+   ],
+   "thumb": "static/native/thumbs/scene0316_00.webp",
+   "dataset": "ScanNet",
+   "points": 78769,
+   "public": false,
+   "geometry": false,
+   "layers": [
+    "kmeans",
+    "parts",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "5c6851ac39222d222d733eb3be4250888af777bef01fba533b21762f098ccc3f",
+   "official": {
+    "file": "scene0316_00_vh_clean_2.ply",
+    "relative_path": "scans/scene0316_00/scene0316_00_vh_clean_2.ply",
+    "vertices": 78769
+   },
+   "license": "ScanNet Terms of Use"
+  },
+  {
+   "scan": "frl_apartment_1",
+   "name": "Apartment",
+   "groups": [
+    "replica"
+   ],
+   "source": "Supplementary video \u00b7 Replica",
+   "mode": null,
+   "tags": [],
+   "thumb": "static/native/thumbs/frl_apartment_1.webp",
+   "dataset": "Replica",
+   "points": 239992,
+   "public": true,
+   "geometry": true,
+   "layers": [
+    "kmeans",
+    "pca",
+    "rgb",
+    "similarity"
+   ],
+   "mask3d": null,
+   "xyz_sha256": "ce552a9613a43a84359a850e9205e5e49bdc977b2188c4d13b2da8fa2a3efaac",
+   "official": null,
+   "license": "Replica Dataset Research Terms"
+  }
+ ]
+}

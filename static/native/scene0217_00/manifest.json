@@ -1,0 +1,327 @@
+{
+ "format": "loc3d-native-1",
+ "scan": "scene0217_00",
+ "name": "Dining chairs",
+ "dataset": "ScanNet",
+ "split": "ScanNet-v2 validation",
+ "points": 126385,
+ "original_points": 126385,
+ "display_voxel_m": 0.0,
+ "spacing_m": 0.0125,
+ "bounds": [
+  [
+   -0.037424203008413315,
+   -0.06070854514837265,
+   -0.004918803460896015
+  ],
+  [
+   5.394002437591553,
+   3.975761890411377,
+   2.022434949874878
+  ]
+ ],
+ "files": {
+  "vertices": {
+   "file": "vertices.u32",
+   "sha256": "a0abeffde1507ff06805373b4d017ac883fd75c6a8f7eb0814da39e419a5dadd",
+   "bytes": 505540
+  },
+  "cells": {
+   "file": "cells.u32",
+   "sha256": "0970d25067c22d80da5142bc0af504be2f15bd0052324e74512328104471ffc3",
+   "bytes": 505540
+  },
+  "features": {
+   "file": "features.i8",
+   "sha256": "12fa701a623bbf5634d64d7b3715a2f2ea94812cb33c6c3127cc400f2455bdca",
+   "bytes": 2835744
+  },
+  "pca": {
+   "file": "pca.u8",
+   "sha256": "aa0c853871c65315f596b35f9ae39a76a5b29caae35d7aa40d398c31f8982af8",
+   "bytes": 265851
+  },
+  "kmeans": {
+   "file": "kmeans.u16",
+   "sha256": "35e4b9c0e8b5f25196261327d392fe108d2672c069b1869fb31cd1a65d461248",
+   "bytes": 252770
+  }
+ },
+ "cells": 88617,
+ "grid_m": 0.02,
+ "geometry": {
+  "public": false,
+  "license": {
+   "terms": "ScanNet Terms of Use",
+   "url": "https://kaldir.vc.in.tum.de/scannet/ScanNet_TOS.pdf",
+   "public": false,
+   "restriction": "Clause 4: access only for research associates and colleagues who first agree to the terms.",
+   "route": "Written permission from the ScanNet team (scannet@googlegroups.com), or load your own licensed copy."
+  },
+  "source": "archive:delimit3d_feature_clustering_scannet200_20261022_v1/inputs/scene0217_00/scene.npz",
+  "source_xyz_sha256": "a17e66402a1dd576a3198cac9db0c250ba57950804f682461411ffeb28ae239c",
+  "official_file": {
+   "file": "scene0217_00_vh_clean_2.ply",
+   "relative_path": "scans/scene0217_00/scene0217_00_vh_clean_2.ply",
+   "vertices": 126385,
+   "properties": [
+    "x",
+    "y",
+    "z",
+    "red",
+    "green",
+    "blue",
+    "alpha"
+   ],
+   "xyz_equal": true,
+   "rgb_equal": true,
+   "sha256": "6f716855237ff18377db7657026199c7b4844974225c8b92e517beea11978330"
+  },
+  "delivery": "licensed copy loaded by the visitor and verified in the browser"
+ },
+ "features": {
+  "model": "LOC3D (frozen, pretrained 150 epochs on Structured3D)",
+  "checkpoint_sha256": "bd11b9c19e21b4c220bd23bff0402fb73ad9a86197ef4ee5c3e4ee81229a447c",
+  "readout": "finest decoder stage (dec0), 72-D, L2-normalized per native cell",
+  "native_dimensions": 72,
+  "dimensions": 32,
+  "encoding": "int8 x per-dimension scale",
+  "scale": [
+   0.006823132022974681,
+   0.0068513916377159634,
+   0.006729433281332443,
+   0.006401056915099249,
+   0.005853742506187061,
+   0.006800410276788032,
+   0.006266341768519877,
+   0.004517183689826666,
+   0.003404883789273015,
+   0.003967155614360551,
+   0.003518347508978719,
+   0.003914642855285354,
+   0.0033761611773103313,
+   0.003511049281868818,
+   0.003160109112001218,
+   0.0031457568161641454,
+   0.0023948536733910484,
+   0.0026191302560889837,
+   0.0033304662827213036,
+   0.002752149932244725,
+   0.0032441745727230463,
+   0.0027125360312874906,
+   0.0017423620590498936,
+   0.002320579639600944,
+   0.0017619759306712742,
+   0.0015330804507148767,
+   0.002048279336680455,
+   0.0017883484541671485,
+   0.0014321619984587702,
+   0.0013958768037426205,
+   0.0020688306945680916,
+   0.0010659702285179926
+  ],
+  "reduction": "uncentered projection onto the top 32 eigenvectors of the scan's second-moment matrix; the browser renormalizes before cosine",
+  "fidelity": {
+   "queries": 200,
+   "pearson": 0.999910852214506,
+   "mean_abs_error_clamped": 0.003616165369749069,
+   "top5_percent_overlap": 0.9890011286681716,
+   "second_moment_kept": 0.9850775603744315
+  },
+  "source": {
+   "file": "archive:loc3d_kmeans_fullval_2cm_5cm_20261030_v1/data/scene0217_00/litept_sam2_selected_proposal_100k_e0150/features_2cm.npy",
+   "sha256": "a43f1fdf773cf7121142be304e2c120c508df4e4023115d7cae5cd4a02cb42e9"
+  }
+ },
+ "pca": {
+  "protocol": "paper gallery PCA: top-3 components of all native 2 cm cells, fixed shared paper radius"
+ },
+ "kmeans": {
+  "k": 22,
+  "palette": [
+   [
+    150,
+    154,
+    160
+   ],
+   [
+    49,
+    120,
+    224
+   ],
+   [
+    53,
+    242,
+    190
+   ],
+   [
+    72,
+    184,
+    224
+   ],
+   [
+    72,
+    224,
+    150
+   ],
+   [
+    76,
+    224,
+    49
+   ],
+   [
+    78,
+    178,
+    242
+   ],
+   [
+    92,
+    101,
+    224
+   ],
+   [
+    92,
+    224,
+    116
+   ],
+   [
+    99,
+    234,
+    242
+   ],
+   [
+    100,
+    78,
+    242
+   ],
+   [
+    137,
+    242,
+    78
+   ],
+   [
+    142,
+    53,
+    242
+   ],
+   [
+    199,
+    242,
+    99
+   ],
+   [
+    207,
+    224,
+    49
+   ],
+   [
+    215,
+    99,
+    242
+   ],
+   [
+    224,
+    49,
+    164
+   ],
+   [
+    224,
+    72,
+    222
+   ],
+   [
+    224,
+    149,
+    92
+   ],
+   [
+    224,
+    188,
+    72
+   ],
+   [
+    242,
+    78,
+    96
+   ],
+   [
+    242,
+    95,
+    53
+   ],
+   [
+    242,
+    99,
+    163
+   ]
+  ],
+  "protocol": "Paper gallery fit: spherical k-means on L2-normalized native 2 cm LOC3D descriptors of cells with a retained ScanNet200 instance (K = retained instances, five random initializations, highest mean cosine); colors from the paper's Hungarian match after fitting.",
+  "source": {
+   "state": "archive:loc3d_fig8to10_films_085_20261123/scannet/2_scene0217_00/scene.npz",
+   "clustering": {
+    "source": "fresh retained-foreground spherical k-means; five random initializations, up to 60 iterations, highest mean cosine retained; exact original-vertex Hungarian IoU once after fit for display colors",
+    "seed": 20261013,
+    "iterations": 60,
+    "objective": 0.8783187866210938,
+    "fit_cells": 45310
+   },
+   "fixed_point_agreement": 0.9999337894504524
+  },
+  "names": {
+   "1": "bed",
+   "2": "shelf",
+   "3": "shelf",
+   "4": "dresser",
+   "5": "desk",
+   "6": "shelf",
+   "7": "bed",
+   "8": "wardrobe",
+   "9": "shelf",
+   "10": "chair",
+   "11": "window",
+   "12": "trash can",
+   "13": "recycling bin",
+   "14": "bed",
+   "15": "desk",
+   "16": "door",
+   "17": "wardrobe",
+   "18": "dresser",
+   "19": "shelf",
+   "20": "bed",
+   "21": "chair",
+   "22": "bed"
+  },
+  "background": "gray: points outside the annotated foreground are excluded from the fit"
+ },
+ "queries": [
+  {
+   "label": "Paper query (bed)",
+   "point": 86737,
+   "vertex": 86737,
+   "scores": {
+    "file": "query-0.u8",
+    "sha256": "38fd83703af4f49b75644f839c275616dee97fd6bf034b0f81823d66a67fabe1",
+    "bytes": 88617
+   }
+  }
+ ],
+ "camera": {
+  "yaw": 225,
+  "elevation": 55,
+  "zmax": 1.6200599152594806,
+  "crop": [
+   [
+    -0.19532878076657653,
+    5.559763164520263
+   ],
+   [
+    -0.02079220414161681,
+    4.0926031136512755
+   ],
+   [
+    -0.17994008474051953,
+    1.6200599152594806
+   ]
+  ]
+ }
+}

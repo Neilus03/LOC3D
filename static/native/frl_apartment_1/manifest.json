@@ -1,0 +1,605 @@
+{
+ "format": "loc3d-native-1",
+ "scan": "frl_apartment_1",
+ "name": "Replica apartment",
+ "dataset": "Replica",
+ "split": "Supplementary video example",
+ "points": 239992,
+ "original_points": 790362,
+ "display_voxel_m": 0.03618,
+ "spacing_m": 0.02611,
+ "bounds": [
+  [
+   -3.6004462242126465,
+   -0.997461199760437,
+   -1.5123062133789062
+  ],
+  [
+   9.156110763549805,
+   6.295150279998779,
+   1.6059592962265015
+  ]
+ ],
+ "files": {
+  "positions": {
+   "file": "geometry/positions.u16",
+   "sha256": "c40ebf933cd5bf91995363ccf66c3d3807c5c156395259414ec2a908609f27c2",
+   "bytes": 1439952
+  },
+  "rgb": {
+   "file": "geometry/rgb.u8",
+   "sha256": "48e92dd9969ab0d252bf0614e2342f1483f3135200fd32db961e74f09b7083e1",
+   "bytes": 719976
+  },
+  "vertices": {
+   "file": "vertices.u32",
+   "sha256": "fc10edc971e45c17ca92ef2efe1a297477f7de522bdcfe5974688a48ab8f3e6b",
+   "bytes": 959968
+  },
+  "cells": {
+   "file": "cells.u32",
+   "sha256": "063d24bc211e641deafab11e7a9615dfad1460a6b1174101c1df71fd4928f5ad",
+   "bytes": 959968
+  },
+  "features": {
+   "file": "features.i8",
+   "sha256": "f2c45814ed2e6bdd30722a1abdfdb22f45397806e443c29f456cd0ea4adeab74",
+   "bytes": 3838592
+  },
+  "pca": {
+   "file": "pca.u8",
+   "sha256": "446ed1e2225249a733da1f5ac6d08357a0988509ba6694c0d723839cc4784393",
+   "bytes": 359868
+  },
+  "kmeans": {
+   "file": "kmeans.u16",
+   "sha256": "b35a47b6664d61ca3dc763958fbebd4b6213c97b0d7f0b36a64330560d1da767",
+   "bytes": 479984
+  }
+ },
+ "cells": 119956,
+ "grid_m": 0.05,
+ "geometry": {
+  "public": true,
+  "license": {
+   "terms": "Replica Dataset Research Terms",
+   "url": "https://github.com/facebookresearch/Replica-Dataset/blob/main/LICENSE",
+   "public": true,
+   "restriction": "Clause 1 permits publishing for non-commercial research or education.",
+   "route": null
+  },
+  "source": "archive:loc3d_vino_replica_20261110/scene_points_2cm.npz",
+  "source_xyz_sha256": "ce552a9613a43a84359a850e9205e5e49bdc977b2188c4d13b2da8fa2a3efaac",
+  "official_file": null
+ },
+ "features": {
+  "model": "LOC3D (frozen, pretrained 150 epochs on Structured3D)",
+  "checkpoint_sha256": "bd11b9c19e21b4c220bd23bff0402fb73ad9a86197ef4ee5c3e4ee81229a447c",
+  "readout": "finest decoder stage (dec0), 72-D, L2-normalized per native cell",
+  "native_dimensions": 72,
+  "dimensions": 32,
+  "encoding": "int8 x per-dimension scale",
+  "scale": [
+   0.007273232564207466,
+   0.006734276051594427,
+   0.006083195358429673,
+   0.005830909486161511,
+   0.0064544482334980575,
+   0.005591600908737636,
+   0.006292114035213025,
+   0.0038779766785230637,
+   0.005016450634678948,
+   0.0034591804147187893,
+   0.0036496144650440196,
+   0.003236243728298402,
+   0.00466463573631474,
+   0.0028488087862110836,
+   0.0031933873625479793,
+   0.002573297243643278,
+   0.0022736040464948477,
+   0.002323032524812226,
+   0.002288963534772006,
+   0.001802428912496748,
+   0.001860275347924951,
+   0.0022850079316480295,
+   0.001573480104574392,
+   0.0012796781429731778,
+   0.0014136445503794826,
+   0.0015603127707008336,
+   0.0013533027574556585,
+   0.0016581573401785634,
+   0.0013145282950905602,
+   0.0010060674135853665,
+   0.001230574064426698,
+   0.0010256972824699367
+  ],
+  "reduction": "uncentered projection onto the top 32 eigenvectors of the scan's second-moment matrix; the browser renormalizes before cosine",
+  "fidelity": {
+   "queries": 200,
+   "pearson": 0.9999345575575707,
+   "mean_abs_error_clamped": 0.0035618345718830824,
+   "top5_percent_overlap": 0.9879064532266133,
+   "second_moment_kept": 0.9895577520065431
+  },
+  "source": {
+   "file": "archive:loc3d_vino_replica_20261110/instance_utonia_kmeans/loc3d_common_5cm_normalized.npy",
+   "sha256": "d33c4fc89afed08f850e79faa79796df7f1162493ad72097c01fd80311bf6729"
+  }
+ },
+ "pca": {
+  "protocol": "centered top-3 PCA of all native 5 cm cells, 99th-percentile radius"
+ },
+ "kmeans": {
+  "k": 73,
+  "palette": [
+   [
+    150,
+    154,
+    160
+   ],
+   [
+    66,
+    169,
+    235
+   ],
+   [
+    218,
+    235,
+    66
+   ],
+   [
+    202,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    153
+   ],
+   [
+    235,
+    103,
+    66
+   ],
+   [
+    66,
+    77,
+    235
+   ],
+   [
+    127,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    176
+   ],
+   [
+    66,
+    225,
+    235
+   ],
+   [
+    235,
+    195,
+    66
+   ],
+   [
+    145,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    96
+   ],
+   [
+    235,
+    66,
+    85
+   ],
+   [
+    66,
+    134,
+    235
+   ],
+   [
+    183,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    232
+   ],
+   [
+    66,
+    235,
+    188
+   ],
+   [
+    235,
+    138,
+    66
+   ],
+   [
+    89,
+    66,
+    235
+   ],
+   [
+    92,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    141
+   ],
+   [
+    66,
+    190,
+    235
+   ],
+   [
+    235,
+    230,
+    66
+   ],
+   [
+    180,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    131
+   ],
+   [
+    235,
+    82,
+    66
+   ],
+   [
+    66,
+    99,
+    235
+   ],
+   [
+    148,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    197
+   ],
+   [
+    66,
+    235,
+    222
+   ],
+   [
+    235,
+    173,
+    66
+   ],
+   [
+    124,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    75
+   ],
+   [
+    235,
+    66,
+    106
+   ],
+   [
+    66,
+    155,
+    235
+   ],
+   [
+    205,
+    235,
+    66
+   ],
+   [
+    215,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    166
+   ],
+   [
+    235,
+    117,
+    66
+   ],
+   [
+    67,
+    66,
+    235
+   ],
+   [
+    113,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    163
+   ],
+   [
+    66,
+    212,
+    235
+   ],
+   [
+    235,
+    208,
+    66
+   ],
+   [
+    159,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    109
+   ],
+   [
+    235,
+    66,
+    71
+   ],
+   [
+    66,
+    120,
+    235
+   ],
+   [
+    170,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    219
+   ],
+   [
+    66,
+    235,
+    201
+   ],
+   [
+    235,
+    152,
+    66
+   ],
+   [
+    102,
+    66,
+    235
+   ],
+   [
+    78,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    128
+   ],
+   [
+    66,
+    177,
+    235
+   ],
+   [
+    226,
+    235,
+    66
+   ],
+   [
+    194,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    144
+   ],
+   [
+    235,
+    95,
+    66
+   ],
+   [
+    66,
+    86,
+    235
+   ],
+   [
+    135,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    184
+   ],
+   [
+    66,
+    233,
+    235
+   ],
+   [
+    235,
+    186,
+    66
+   ],
+   [
+    137,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    88
+   ],
+   [
+    235,
+    66,
+    93
+   ],
+   [
+    66,
+    142,
+    235
+   ],
+   [
+    191,
+    235,
+    66
+   ],
+   [
+    229,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    179
+   ],
+   [
+    235,
+    130,
+    66
+   ]
+  ],
+  "protocol": "Spherical k-means on L2-normalized native 5 cm LOC3D descriptors of cells touching the film's annotated large-object foreground (K = instances, five k-means++ restarts); colors aligned by Hungarian matching after fitting.",
+  "source": {
+   "fit": "tools/export_scene.py aligned_clusters (deterministic seeds 0-4)",
+   "fixed_point_agreement": 1.0
+  },
+  "names": {
+   "1": "wall-cabinet",
+   "2": "cabinet",
+   "3": "table",
+   "4": "shelf",
+   "5": "bin",
+   "6": "shelf",
+   "7": "tv-screen",
+   "8": "indoor-plant",
+   "9": "countertop",
+   "10": "blinds",
+   "11": "shelf",
+   "12": "tv-stand",
+   "13": "indoor-plant",
+   "14": "blinds",
+   "15": "door",
+   "16": "blinds",
+   "17": "chair",
+   "18": "mat",
+   "19": "bike",
+   "20": "handrail",
+   "21": "bike",
+   "22": "handrail",
+   "23": "small-appliance",
+   "24": "refrigerator",
+   "25": "basket",
+   "26": "cushion",
+   "27": "table",
+   "28": "chair",
+   "29": "table",
+   "30": "cabinet",
+   "31": "chair",
+   "32": "beanbag",
+   "33": "mat",
+   "34": "cushion",
+   "35": "blanket",
+   "36": "handrail",
+   "37": "basket",
+   "38": "table",
+   "39": "chair",
+   "40": "plant-stand",
+   "41": "blinds",
+   "42": "sofa",
+   "43": "cabinet",
+   "44": "door",
+   "45": "handrail",
+   "46": "blinds",
+   "47": "door",
+   "48": "curtain",
+   "49": "rug",
+   "50": "door",
+   "51": "cabinet",
+   "52": "table",
+   "53": "panel",
+   "54": "cushion",
+   "55": "beanbag",
+   "56": "tv-screen",
+   "57": "cushion",
+   "58": "lamp",
+   "59": "rack",
+   "60": "plant-stand",
+   "61": "plant-stand",
+   "62": "table",
+   "63": "rack",
+   "64": "small-appliance",
+   "65": "chair",
+   "66": "indoor-plant",
+   "67": "lamp",
+   "68": "sink",
+   "69": "door",
+   "70": "lamp",
+   "71": "chair",
+   "72": "bin",
+   "73": "rug"
+  },
+  "background": "gray: points outside the annotated foreground are excluded from the fit"
+ },
+ "queries": [
+  {
+   "label": "Film query (bicycle)",
+   "point": 153370,
+   "vertex": 502559,
+   "scores": {
+    "file": "query-0.u8",
+    "sha256": "0ed9c2c052b993daec96bc3f7fd90ddb4645f2d690b53bac14dff8d1ded3661f",
+    "bytes": 119956
+   }
+  }
+ ],
+ "camera": {
+  "yaw": 300,
+  "elevation": 54,
+  "zmax": null
+ }
+}

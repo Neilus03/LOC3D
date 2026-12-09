@@ -1,0 +1,459 @@
+{
+ "format": "loc3d-native-1",
+ "scan": "13c3e046d7",
+ "name": "Meeting room",
+ "dataset": "ScanNet++",
+ "split": "ScanNet++ validation",
+ "points": 239957,
+ "original_points": 1670693,
+ "display_voxel_m": 0.0264,
+ "spacing_m": 0.01822,
+ "bounds": [
+  [
+   0.04226064682006836,
+   0.07456991076469421,
+   0.009352927096188068
+  ],
+  [
+   7.281944274902344,
+   4.038315773010254,
+   2.833165168762207
+  ]
+ ],
+ "files": {
+  "vertices": {
+   "file": "vertices.u32",
+   "sha256": "7ee7fa5bc26c6a8230983306d63b0ee9a9c6d4ce53c6ce240dab6d1ce25d0a49",
+   "bytes": 959828
+  },
+  "cells": {
+   "file": "cells.u32",
+   "sha256": "ecde47d0c9711f9311f1a6bcb8f493c6fc7d5ca699ec01db355f4410f015c4e8",
+   "bytes": 959828
+  },
+  "features": {
+   "file": "features.i8",
+   "sha256": "48c28c8e2c18ddeb24adef7e1b5974a4aee3fe7f3ce165712698e9ca4ba7eff6",
+   "bytes": 2138464
+  },
+  "pca": {
+   "file": "pca.u8",
+   "sha256": "36729867ab7acc072708b7730b6426041eed202c32a7c099a51e01f353babeb5",
+   "bytes": 200481
+  },
+  "kmeans": {
+   "file": "kmeans.u16",
+   "sha256": "56758c22327c3bdf4dc96defbe06cf4ac0f3af4238680f42abf20397682e51ce",
+   "bytes": 479914
+  }
+ },
+ "cells": 66827,
+ "grid_m": 0.05,
+ "geometry": {
+  "public": false,
+  "license": {
+   "terms": "ScanNet++ Terms of Use",
+   "url": "https://kaldir.vc.in.tum.de/scannetpp/static/scannetpp-terms-of-use.pdf",
+   "public": false,
+   "restriction": "Clause 4: sharing other than with signed associates is strictly prohibited (GDPR clause 5).",
+   "route": "Written permission from the ScanNet++ team (contact page of the ScanNet++ website), or load your own licensed copy."
+  },
+  "source": "archive:loc3d_100_scene_gallery_20261118_v1/scannetpp/13c3e046d7/geometry.npz",
+  "source_xyz_sha256": "a3a9a3d52ca27a0d757bfc15781ee8d5e8cb8c31e7c6657a248a2355ecf87a7e",
+  "official_file": {
+   "file": "mesh_aligned_0.05.ply",
+   "relative_path": "data/13c3e046d7/scans/mesh_aligned_0.05.ply",
+   "vertices": 1670693,
+   "properties": [
+    "x",
+    "y",
+    "z",
+    "red",
+    "green",
+    "blue"
+   ],
+   "xyz_equal": true,
+   "rgb_equal": true,
+   "sha256": "5a7d73c6fc0acf1e61e078601464a800267d70cac25dee8705e861bf907fc8bf"
+  },
+  "delivery": "licensed copy loaded by the visitor and verified in the browser"
+ },
+ "features": {
+  "model": "LOC3D (frozen, pretrained 150 epochs on Structured3D)",
+  "checkpoint_sha256": "bd11b9c19e21b4c220bd23bff0402fb73ad9a86197ef4ee5c3e4ee81229a447c",
+  "readout": "finest decoder stage (dec0), 72-D, L2-normalized per native cell",
+  "native_dimensions": 72,
+  "dimensions": 32,
+  "encoding": "int8 x per-dimension scale",
+  "scale": [
+   0.0068242674009587525,
+   0.0058509068576033125,
+   0.0057411017373168475,
+   0.00627805562815049,
+   0.006522409029851128,
+   0.006593639745603184,
+   0.0066315157450896655,
+   0.004743822995800866,
+   0.00390419278750238,
+   0.003562741789415536,
+   0.0034118998989928983,
+   0.0033614529006548415,
+   0.0028571727142292455,
+   0.002915349342201748,
+   0.0031117100840038036,
+   0.003012642044990025,
+   0.001986314566634778,
+   0.0025939675058456444,
+   0.0020517910719823605,
+   0.0019972762961872085,
+   0.0017592019440777695,
+   0.0016718187651691436,
+   0.001415280768889096,
+   0.0016612134007213636,
+   0.0016591708244226564,
+   0.0016091379990590899,
+   0.0017210696458139975,
+   0.0016258449312169887,
+   0.00132926089200758,
+   0.0018622368463443745,
+   0.0013917275015779872,
+   0.0014088826768913684
+  ],
+  "reduction": "uncentered projection onto the top 32 eigenvectors of the scan's second-moment matrix; the browser renormalizes before cosine",
+  "fidelity": {
+   "queries": 200,
+   "pearson": 0.9999280762096996,
+   "mean_abs_error_clamped": 0.0033402484841644764,
+   "top5_percent_overlap": 0.9893070936845255,
+   "second_moment_kept": 0.9868407676216348
+  },
+  "source": {
+   "file": "archive:loc3d_100_scene_gallery_20261118_v1/scannetpp/13c3e046d7/loc3d_features.npy",
+   "sha256": "b25115a6e55af5e9fbd924fede5c71414a07e6a4e781c33db25457aabb784d31"
+  }
+ },
+ "pca": {
+  "protocol": "centered top-3 PCA of all native 5 cm cells, 99th-percentile radius"
+ },
+ "kmeans": {
+  "k": 57,
+  "palette": [
+   [
+    150,
+    154,
+    160
+   ],
+   [
+    66,
+    169,
+    235
+   ],
+   [
+    218,
+    235,
+    66
+   ],
+   [
+    202,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    153
+   ],
+   [
+    235,
+    103,
+    66
+   ],
+   [
+    66,
+    77,
+    235
+   ],
+   [
+    127,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    176
+   ],
+   [
+    66,
+    225,
+    235
+   ],
+   [
+    235,
+    195,
+    66
+   ],
+   [
+    145,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    96
+   ],
+   [
+    235,
+    66,
+    85
+   ],
+   [
+    66,
+    134,
+    235
+   ],
+   [
+    183,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    232
+   ],
+   [
+    66,
+    235,
+    188
+   ],
+   [
+    235,
+    138,
+    66
+   ],
+   [
+    89,
+    66,
+    235
+   ],
+   [
+    92,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    141
+   ],
+   [
+    66,
+    190,
+    235
+   ],
+   [
+    235,
+    230,
+    66
+   ],
+   [
+    180,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    131
+   ],
+   [
+    235,
+    82,
+    66
+   ],
+   [
+    66,
+    99,
+    235
+   ],
+   [
+    148,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    197
+   ],
+   [
+    66,
+    235,
+    222
+   ],
+   [
+    235,
+    173,
+    66
+   ],
+   [
+    124,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    75
+   ],
+   [
+    235,
+    66,
+    106
+   ],
+   [
+    66,
+    155,
+    235
+   ],
+   [
+    205,
+    235,
+    66
+   ],
+   [
+    215,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    166
+   ],
+   [
+    235,
+    117,
+    66
+   ],
+   [
+    67,
+    66,
+    235
+   ],
+   [
+    113,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    163
+   ],
+   [
+    66,
+    212,
+    235
+   ],
+   [
+    235,
+    208,
+    66
+   ],
+   [
+    159,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    109
+   ],
+   [
+    235,
+    66,
+    71
+   ],
+   [
+    66,
+    120,
+    235
+   ],
+   [
+    170,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    219
+   ],
+   [
+    66,
+    235,
+    201
+   ],
+   [
+    235,
+    152,
+    66
+   ],
+   [
+    102,
+    66,
+    235
+   ],
+   [
+    78,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    128
+   ],
+   [
+    66,
+    177,
+    235
+   ],
+   [
+    226,
+    235,
+    66
+   ]
+  ],
+  "protocol": "Spherical k-means on L2-normalized native 5 cm LOC3D descriptors of cells touching the annotated non-wall/floor/ceiling objects (K = objects); colors aligned to objects by Hungarian matching after fitting.",
+  "source": {
+   "state": "archive:loc3d_100_scene_gallery_20261118_v1/scannetpp/13c3e046d7/loc3d_foreground_clusters.npz",
+   "state_sha256": "33fa968784a0a8d723f41961a87dafea3582523fbfd57b6e0d630d9156047f38",
+   "fixed_point_agreement": 0.999887114071231
+  },
+  "names": {},
+  "background": "gray: points outside the annotated foreground are excluded from the fit"
+ },
+ "queries": [
+  {
+   "label": "Paper query",
+   "point": 1885,
+   "vertex": 15979,
+   "scores": {
+    "file": "query-0.u8",
+    "sha256": "1794aa0bcf61dca5bdb905644a50df171d03f3c70c050db7868c885f65dc6367",
+    "bytes": 66827
+   }
+  }
+ ],
+ "camera": {
+  "yaw": 135,
+  "elevation": 68,
+  "zmax": 1.7385687932147267,
+  "crop": null
+ }
+}

@@ -1,0 +1,284 @@
+{
+ "format": "loc3d-native-1",
+ "scan": "office_25",
+ "name": "Office 25",
+ "dataset": "S3DIS",
+ "split": "S3DIS Area 5",
+ "points": 239989,
+ "original_points": 633286,
+ "display_voxel_m": 0.01508,
+ "spacing_m": 0.01,
+ "bounds": [
+  [
+   5.679999828338623,
+   -21.639999389648438,
+   -0.03999999910593033
+  ],
+  [
+   10.270000457763672,
+   -18.969999313354492,
+   3.1700000762939453
+  ]
+ ],
+ "files": {
+  "vertices": {
+   "file": "vertices.u32",
+   "sha256": "f78a17c9e0e366985b33cf5b549b0f0a9c1599744fa4dcd59c4d83d7cbcec4dd",
+   "bytes": 959956
+  },
+  "cells": {
+   "file": "cells.u32",
+   "sha256": "7dd3e19e0cf804e5d74528ffdfe9b9afcedfc8a18778006f87c8fda827047830",
+   "bytes": 959956
+  },
+  "features": {
+   "file": "features.i8",
+   "sha256": "a79fe3b724908c0d61e9e5c666da574b954fa7dfb0ad691d15202faeb9746bb8",
+   "bytes": 900256
+  },
+  "pca": {
+   "file": "pca.u8",
+   "sha256": "62e977305029a7944797626f3f89de298ccaa055bbacf4f5cfaf56ac4d2fbc68",
+   "bytes": 84399
+  },
+  "kmeans": {
+   "file": "kmeans.u16",
+   "sha256": "91fe7e362b57396c249db0845dca053e7aaa8ca1e9fdee5ee33a3771bf9c2707",
+   "bytes": 479978
+  }
+ },
+ "cells": 28133,
+ "grid_m": 0.05,
+ "geometry": {
+  "public": false,
+  "license": {
+   "terms": "S3DIS / Stanford 2D-3D-S data sharing terms",
+   "url": "http://buildingparser.stanford.edu/dataset.html",
+   "public": false,
+   "restriction": "\u201cI will not redistribute the dataset in any way and in any format.\u201d",
+   "route": "Written permission from the dataset authors (iarmeni@ethz.ch)."
+  },
+  "source": "archive:loc3d_100_scene_gallery_20261118_v1/s3dis/office_25/geometry.npz",
+  "source_xyz_sha256": "c8637d95f7bc47713641a091e5dfd87c8c6eeb669a1b24b20bb9c15babfe2a8e",
+  "official_file": null,
+  "delivery": "not available"
+ },
+ "features": {
+  "model": "LOC3D (frozen, pretrained 150 epochs on Structured3D)",
+  "checkpoint_sha256": "bd11b9c19e21b4c220bd23bff0402fb73ad9a86197ef4ee5c3e4ee81229a447c",
+  "readout": "finest decoder stage (dec0), 72-D, L2-normalized per native cell",
+  "native_dimensions": 72,
+  "dimensions": 32,
+  "encoding": "int8 x per-dimension scale",
+  "scale": [
+   0.007003399537215216,
+   0.006530778539595341,
+   0.006854116764209826,
+   0.006923433974065858,
+   0.006051630634510222,
+   0.004819971660960028,
+   0.005988601080835943,
+   0.004996027474498629,
+   0.003843227334385979,
+   0.003290059225495863,
+   0.003567800459807137,
+   0.004126663583718586,
+   0.0033137308863283137,
+   0.003566136286452224,
+   0.003457495945808715,
+   0.0027961606486688155,
+   0.0024753244684289047,
+   0.0024509510894466175,
+   0.0022378546067456768,
+   0.001748011991029784,
+   0.001996522534500276,
+   0.0020133078944045177,
+   0.0022057694747753503,
+   0.0016915009909809712,
+   0.0012957775426718663,
+   0.0014761615370605682,
+   0.0013585111110586104,
+   0.0012413175388531882,
+   0.0010991658858911007,
+   0.0010452959850523107,
+   0.00106393219165666,
+   0.0012884993235173967
+  ],
+  "reduction": "uncentered projection onto the top 32 eigenvectors of the scan's second-moment matrix; the browser renormalizes before cosine",
+  "fidelity": {
+   "queries": 200,
+   "pearson": 0.9999256406228935,
+   "mean_abs_error_clamped": 0.002998089650645852,
+   "top5_percent_overlap": 0.9913584637268847,
+   "second_moment_kept": 0.9871629454182109
+  },
+  "source": {
+   "file": "archive:loc3d_100_scene_gallery_20261118_v1/s3dis/office_25/loc3d_features.npy",
+   "sha256": "e59ca41fbbfa86e981e0579f24ef9d6d1290e6d07675484c5c6792b05d4fc1aa"
+  }
+ },
+ "pca": {
+  "protocol": "centered top-3 PCA of all native 5 cm cells, 99th-percentile radius"
+ },
+ "kmeans": {
+  "k": 25,
+  "palette": [
+   [
+    150,
+    154,
+    160
+   ],
+   [
+    66,
+    169,
+    235
+   ],
+   [
+    218,
+    235,
+    66
+   ],
+   [
+    202,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    153
+   ],
+   [
+    235,
+    103,
+    66
+   ],
+   [
+    66,
+    77,
+    235
+   ],
+   [
+    127,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    176
+   ],
+   [
+    66,
+    225,
+    235
+   ],
+   [
+    235,
+    195,
+    66
+   ],
+   [
+    145,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    96
+   ],
+   [
+    235,
+    66,
+    85
+   ],
+   [
+    66,
+    134,
+    235
+   ],
+   [
+    183,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    232
+   ],
+   [
+    66,
+    235,
+    188
+   ],
+   [
+    235,
+    138,
+    66
+   ],
+   [
+    89,
+    66,
+    235
+   ],
+   [
+    92,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    141
+   ],
+   [
+    66,
+    190,
+    235
+   ],
+   [
+    235,
+    230,
+    66
+   ],
+   [
+    180,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    131
+   ]
+  ],
+  "protocol": "Spherical k-means on L2-normalized native 5 cm LOC3D descriptors of cells touching the annotated non-wall/floor/ceiling objects (K = objects); colors aligned to objects by Hungarian matching after fitting.",
+  "source": {
+   "state": "archive:loc3d_100_scene_gallery_20261118_v1/s3dis/office_25/loc3d_foreground_clusters.npz",
+   "state_sha256": "e35a51130879daee5e9976586068ad9d8c9af5ead9379b9548dedd6c0ba4fb77",
+   "fixed_point_agreement": 1.0
+  },
+  "names": {},
+  "background": "gray: points outside the annotated foreground are excluded from the fit"
+ },
+ "queries": [
+  {
+   "label": "Paper query",
+   "point": 20500,
+   "vertex": 52276,
+   "scores": {
+    "file": "query-0.u8",
+    "sha256": "78892dbba0f34db3c267d7f11f943329c53e8d200ed6e45215d20ef721c50e79",
+    "bytes": 28133
+   }
+  }
+ ],
+ "camera": {
+  "yaw": 135,
+  "elevation": 68,
+  "zmax": 1.9254000481963158,
+  "crop": null
+ }
+}

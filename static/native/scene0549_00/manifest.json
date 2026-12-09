@@ -1,0 +1,415 @@
+{
+ "format": "loc3d-native-1",
+ "scan": "scene0549_00",
+ "name": "Sofa",
+ "dataset": "ScanNet",
+ "split": "ScanNet-v2 validation",
+ "points": 161973,
+ "original_points": 161973,
+ "display_voxel_m": 0.0,
+ "spacing_m": 0.01253,
+ "bounds": [
+  [
+   0.5764269828796387,
+   -0.020613593980669975,
+   -0.055712804198265076
+  ],
+  [
+   7.075456142425537,
+   7.753818988800049,
+   1.394295334815979
+  ]
+ ],
+ "files": {
+  "vertices": {
+   "file": "vertices.u32",
+   "sha256": "237110da83f4aac6ef8d86ebced8dc55a8156c5bc5cd6d2bc8d4e47d56b4f39e",
+   "bytes": 647892
+  },
+  "cells": {
+   "file": "cells.u32",
+   "sha256": "037196113bfa19d27ba537a3b4c604f51464d094ef344785ed206a3493ce78d9",
+   "bytes": 647892
+  },
+  "features": {
+   "file": "features.i8",
+   "sha256": "a0e792ad1aef795e11bbb52abd7ee1c811cd564a842604738c7dd812e4059f92",
+   "bytes": 3616256
+  },
+  "pca": {
+   "file": "pca.u8",
+   "sha256": "822bad79dd10a24316ff93392af09318c9b60ca2ac4d73f66099e83b28585be2",
+   "bytes": 339024
+  },
+  "kmeans": {
+   "file": "kmeans.u16",
+   "sha256": "3fd29df9603b8f55c8236fa5432c592619e2c10b477429dddd0d42e712290f25",
+   "bytes": 323946
+  }
+ },
+ "cells": 113008,
+ "grid_m": 0.02,
+ "geometry": {
+  "public": false,
+  "license": {
+   "terms": "ScanNet Terms of Use",
+   "url": "https://kaldir.vc.in.tum.de/scannet/ScanNet_TOS.pdf",
+   "public": false,
+   "restriction": "Clause 4: access only for research associates and colleagues who first agree to the terms.",
+   "route": "Written permission from the ScanNet team (scannet@googlegroups.com), or load your own licensed copy."
+  },
+  "source": "archive:delimit3d_feature_clustering_scannet200_20261022_v1/inputs/scene0549_00/scene.npz",
+  "source_xyz_sha256": "0bd361d7c67285c5f43fe22aeed2fca80f595dd7c78f51107bc9f83da54f6d92",
+  "official_file": {
+   "file": "scene0549_00_vh_clean_2.ply",
+   "relative_path": "scans/scene0549_00/scene0549_00_vh_clean_2.ply",
+   "vertices": 161973,
+   "properties": [
+    "x",
+    "y",
+    "z",
+    "red",
+    "green",
+    "blue",
+    "alpha"
+   ],
+   "xyz_equal": true,
+   "rgb_equal": true,
+   "sha256": "b239df5862f40348bcb4c7374499750fec936dacc7bbc152dfa5eb36f998cbb3"
+  },
+  "delivery": "licensed copy loaded by the visitor and verified in the browser"
+ },
+ "features": {
+  "model": "LOC3D (frozen, pretrained 150 epochs on Structured3D)",
+  "checkpoint_sha256": "bd11b9c19e21b4c220bd23bff0402fb73ad9a86197ef4ee5c3e4ee81229a447c",
+  "readout": "finest decoder stage (dec0), 72-D, L2-normalized per native cell",
+  "native_dimensions": 72,
+  "dimensions": 32,
+  "encoding": "int8 x per-dimension scale",
+  "scale": [
+   0.006870623422250653,
+   0.007098173659313408,
+   0.006318925091455297,
+   0.005499180946960926,
+   0.0063620697880814175,
+   0.006768346603562856,
+   0.005105748243500292,
+   0.004410794619020864,
+   0.0040578535477762126,
+   0.0032578242315446236,
+   0.0035697360561456645,
+   0.003479105760896929,
+   0.003210383558834476,
+   0.003274473992602979,
+   0.0024259979545506326,
+   0.0022009084849556114,
+   0.0023158364122286093,
+   0.0023473523044323453,
+   0.0025236825216837385,
+   0.0019434255868658404,
+   0.0021702503657650696,
+   0.002233111788634036,
+   0.001785169488282869,
+   0.0017622371687284319,
+   0.0017388471334454348,
+   0.0019181444504520351,
+   0.0015774722846034566,
+   0.0015888812577975519,
+   0.0013976710454168563,
+   0.0013775659257368143,
+   0.001857421039355547,
+   0.0016490669608107136
+  ],
+  "reduction": "uncentered projection onto the top 32 eigenvectors of the scan's second-moment matrix; the browser renormalizes before cosine",
+  "fidelity": {
+   "queries": 200,
+   "pearson": 0.9999216908493267,
+   "mean_abs_error_clamped": 0.003878312883898616,
+   "top5_percent_overlap": 0.988212389380531,
+   "second_moment_kept": 0.9874478309519101
+  },
+  "source": {
+   "file": "archive:loc3d_kmeans_fullval_2cm_5cm_20261030_v1/data/scene0549_00/litept_sam2_selected_proposal_100k_e0150/features_2cm.npy",
+   "sha256": "03087a5ca11bb900aa1162c5358ce51add9ae7f2ed28d4428bfee58663424408"
+  }
+ },
+ "pca": {
+  "protocol": "centered top-3 PCA of all native cells, 99th-percentile radius"
+ },
+ "kmeans": {
+  "k": 21,
+  "palette": [
+   [
+    150,
+    154,
+    160
+   ],
+   [
+    66,
+    169,
+    235
+   ],
+   [
+    218,
+    235,
+    66
+   ],
+   [
+    202,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    153
+   ],
+   [
+    235,
+    103,
+    66
+   ],
+   [
+    66,
+    77,
+    235
+   ],
+   [
+    127,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    176
+   ],
+   [
+    66,
+    225,
+    235
+   ],
+   [
+    235,
+    195,
+    66
+   ],
+   [
+    145,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    96
+   ],
+   [
+    235,
+    66,
+    85
+   ],
+   [
+    66,
+    134,
+    235
+   ],
+   [
+    183,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    232
+   ],
+   [
+    66,
+    235,
+    188
+   ],
+   [
+    235,
+    138,
+    66
+   ],
+   [
+    89,
+    66,
+    235
+   ],
+   [
+    92,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    141
+   ]
+  ],
+  "protocol": "Spherical k-means on L2-normalized native 2 cm LOC3D descriptors of cells containing an annotated ScanNet200 foreground vertex (K = annotated instances, five restarts, feature-only selection); colors aligned to instances by Hungarian matching after fitting.",
+  "source": {
+   "state": "archive:loc3d_kmeans_fullval_2cm_5cm_20261030_v1/results/scene0549_00/litept_sam2_selected_proposal_100k_e0150/scannet200_fg_native2.npz",
+   "state_sha256": "6953fa451d33a4934a07462a28c6fa5615e22291bebf1ef49e13bdb068d9dd32",
+   "selected_seed": 20261011,
+   "fixed_point_agreement": 0.9999587577844682
+  },
+  "names": {
+   "1": "couch",
+   "2": "couch",
+   "3": "coffee table",
+   "4": "coffee table",
+   "5": "end table",
+   "6": "end table",
+   "7": "end table",
+   "8": "end table",
+   "9": "armchair",
+   "10": "armchair",
+   "11": "armchair",
+   "12": "shelf",
+   "13": "table",
+   "14": "doorframe",
+   "15": "plant",
+   "16": "armchair",
+   "17": "object",
+   "18": "door",
+   "19": "doorframe",
+   "20": "window",
+   "21": "window"
+  },
+  "background": "gray: points outside the annotated foreground are excluded from the fit"
+ },
+ "queries": [
+  {
+   "label": "Saved query (largest object)",
+   "point": 107732,
+   "vertex": 107732,
+   "scores": {
+    "file": "query-0.u8",
+    "sha256": "6ba90a181710290c9e19e906069e3a44a6a6690170c5f5b1f82427bc56c4896f",
+    "bytes": 113008
+   }
+  }
+ ],
+ "camera": {
+  "yaw": 135,
+  "elevation": 55,
+  "zmax": 1.9642871618270874
+ },
+ "agile3d": {
+  "label": "Sofa",
+  "object_id": 2,
+  "steps": [
+   {
+    "label": "1 click",
+    "clicks": [
+     [
+      105331,
+      "positive"
+     ]
+    ]
+   },
+   {
+    "label": "2 clicks",
+    "clicks": [
+     [
+      105331,
+      "positive"
+     ],
+     [
+      75969,
+      "negative"
+     ]
+    ]
+   },
+   {
+    "label": "3 clicks",
+    "clicks": [
+     [
+      105331,
+      "positive"
+     ],
+     [
+      75969,
+      "negative"
+     ],
+     [
+      78442,
+      "negative"
+     ]
+    ]
+   },
+   {
+    "label": "4 clicks",
+    "clicks": [
+     [
+      105331,
+      "positive"
+     ],
+     [
+      75969,
+      "negative"
+     ],
+     [
+      78442,
+      "negative"
+     ],
+     [
+      80117,
+      "positive"
+     ]
+    ]
+   },
+   {
+    "label": "5 clicks",
+    "clicks": [
+     [
+      105331,
+      "positive"
+     ],
+     [
+      75969,
+      "negative"
+     ],
+     [
+      78442,
+      "negative"
+     ],
+     [
+      80117,
+      "positive"
+     ],
+     [
+      79363,
+      "negative"
+     ]
+    ]
+   }
+  ],
+  "focus": [
+   [
+    2.733459234237671,
+    5.132938385009766,
+    0.05374111607670784
+   ],
+   [
+    4.540323734283447,
+    6.103370666503906,
+    0.9357311725616455
+   ]
+  ],
+  "model": "LOC3D + AGILE3D, fine-tuned for 1,100 epochs on 1,200 ScanNet-v2 training scenes",
+  "checkpoint_sha256": "b4bdd76f59a0383a7ecd201aa8dfc7a76efc3196efef20b1cc3c6baa8efc1b13",
+  "simulator": "released AGILE3D adaptive error-region clicks",
+  "replay": "All full-scene vertex IoUs at displayed click counts match the saved single-object benchmark trace within 1e-6.",
+  "vertex_order_verified": true,
+  "file": {
+   "file": "agile3d.u8",
+   "sha256": "c95aff7be9448f6cffb8a3fcc12d868803741c1090ac3fba7cf408c2ddb53878",
+   "bytes": 161973
+  }
+ }
+}

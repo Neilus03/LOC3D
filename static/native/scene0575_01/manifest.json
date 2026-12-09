@@ -1,0 +1,343 @@
+{
+ "format": "loc3d-native-1",
+ "scan": "scene0575_01",
+ "name": "Neighboring chairs",
+ "dataset": "ScanNet",
+ "split": "ScanNet-v2 validation",
+ "points": 201935,
+ "original_points": 201935,
+ "display_voxel_m": 0.0,
+ "spacing_m": 0.01251,
+ "bounds": [
+  [
+   0.0659857839345932,
+   -0.03530869260430336,
+   -0.018966691568493843
+  ],
+  [
+   6.376236915588379,
+   4.711148262023926,
+   2.2577974796295166
+  ]
+ ],
+ "files": {
+  "vertices": {
+   "file": "vertices.u32",
+   "sha256": "72a41fdfd87feb2a4fdbeb7c9afb0b6762ee49ea2172ca9542490a14ce0532bf",
+   "bytes": 807740
+  },
+  "cells": {
+   "file": "cells.u32",
+   "sha256": "b3ba06193f6ce7f599a1d99263b6744a5d2e50ff31af21896116b4d5c2aa8beb",
+   "bytes": 807740
+  },
+  "features": {
+   "file": "features.i8",
+   "sha256": "653fdcbc38790d3c1f2d596c6029999d338b783b8303eb820aeeea00f2fec52f",
+   "bytes": 4439680
+  },
+  "pca": {
+   "file": "pca.u8",
+   "sha256": "55ac931e9e1477635be5e551dc95328ee8ef08a3cf29eb07f392d5cf88a90be5",
+   "bytes": 416220
+  },
+  "kmeans": {
+   "file": "kmeans.u16",
+   "sha256": "dfa080c0abdf6e07103b49d03237c26055b3ec4a276a91a929468dbb4efc9978",
+   "bytes": 403870
+  }
+ },
+ "cells": 138740,
+ "grid_m": 0.02,
+ "geometry": {
+  "public": false,
+  "license": {
+   "terms": "ScanNet Terms of Use",
+   "url": "https://kaldir.vc.in.tum.de/scannet/ScanNet_TOS.pdf",
+   "public": false,
+   "restriction": "Clause 4: access only for research associates and colleagues who first agree to the terms.",
+   "route": "Written permission from the ScanNet team (scannet@googlegroups.com), or load your own licensed copy."
+  },
+  "source": "archive:delimit3d_feature_clustering_scannet200_20261022_v1/inputs/scene0575_01/scene.npz",
+  "source_xyz_sha256": "b0d1610426263d3ca7a89b528579b0ba1ec43a860a45188942da05e2af1c39d8",
+  "official_file": {
+   "file": "scene0575_01_vh_clean_2.ply",
+   "relative_path": "scans/scene0575_01/scene0575_01_vh_clean_2.ply",
+   "vertices": 201935,
+   "properties": [
+    "x",
+    "y",
+    "z",
+    "red",
+    "green",
+    "blue",
+    "alpha"
+   ],
+   "xyz_equal": true,
+   "rgb_equal": true,
+   "sha256": "61b8377a08394db3f556d0d09b3a785783abb992f9c6148db8f56e9f5e171319"
+  },
+  "delivery": "licensed copy loaded by the visitor and verified in the browser"
+ },
+ "features": {
+  "model": "LOC3D (frozen, pretrained 150 epochs on Structured3D)",
+  "checkpoint_sha256": "bd11b9c19e21b4c220bd23bff0402fb73ad9a86197ef4ee5c3e4ee81229a447c",
+  "readout": "finest decoder stage (dec0), 72-D, L2-normalized per native cell",
+  "native_dimensions": 72,
+  "dimensions": 32,
+  "encoding": "int8 x per-dimension scale",
+  "scale": [
+   0.0071539171239207965,
+   0.007146922500799527,
+   0.006326158961522003,
+   0.006452958384572924,
+   0.005271927012545147,
+   0.006425088768358244,
+   0.005670748419760265,
+   0.005961454226005934,
+   0.004170494677506348,
+   0.004034621142427898,
+   0.0035585838391223416,
+   0.003672692872793783,
+   0.003303770053374223,
+   0.003360922788902804,
+   0.00311134832105862,
+   0.003084111136448422,
+   0.0032830419028553833,
+   0.0024597874671070936,
+   0.0025162225496907376,
+   0.002042096597423389,
+   0.002203742240525848,
+   0.0021228316427773304,
+   0.001976145130649644,
+   0.0018043315959185458,
+   0.0017463399848450115,
+   0.0027701728036963395,
+   0.0020169126719730758,
+   0.001711429388435191,
+   0.0014606498364926532,
+   0.002040057334731063,
+   0.0012998308314454076,
+   0.0013865280836004234
+  ],
+  "reduction": "uncentered projection onto the top 32 eigenvectors of the scan's second-moment matrix; the browser renormalizes before cosine",
+  "fidelity": {
+   "queries": 200,
+   "pearson": 0.9999116765933962,
+   "mean_abs_error_clamped": 0.003475240431725979,
+   "top5_percent_overlap": 0.9881108548363846,
+   "second_moment_kept": 0.9852625099189349
+  },
+  "source": {
+   "file": "archive:loc3d_kmeans_fullval_2cm_5cm_20261030_v1/data/scene0575_01/litept_sam2_selected_proposal_100k_e0150/features_2cm.npy",
+   "sha256": "f94395f9fc3146bb7bbe721ccf0bb451c8371d38e5e8db17d52b7efeb2d48f3e"
+  }
+ },
+ "pca": {
+  "protocol": "paper gallery PCA: top-3 components of all native 2 cm cells, fixed shared paper radius"
+ },
+ "kmeans": {
+  "k": 16,
+  "palette": [
+   [
+    150,
+    154,
+    160
+   ],
+   [
+    49,
+    120,
+    224
+   ],
+   [
+    72,
+    224,
+    150
+   ],
+   [
+    78,
+    178,
+    242
+   ],
+   [
+    92,
+    101,
+    224
+   ],
+   [
+    92,
+    224,
+    116
+   ],
+   [
+    99,
+    234,
+    242
+   ],
+   [
+    137,
+    242,
+    78
+   ],
+   [
+    142,
+    53,
+    242
+   ],
+   [
+    199,
+    242,
+    99
+   ],
+   [
+    207,
+    224,
+    49
+   ],
+   [
+    215,
+    99,
+    242
+   ],
+   [
+    224,
+    49,
+    164
+   ],
+   [
+    224,
+    72,
+    222
+   ],
+   [
+    224,
+    188,
+    72
+   ],
+   [
+    242,
+    78,
+    96
+   ],
+   [
+    242,
+    95,
+    53
+   ]
+  ],
+  "protocol": "Paper gallery fit: spherical k-means on L2-normalized native 2 cm LOC3D descriptors of cells with a retained ScanNet200 instance (K = retained instances, five random initializations, highest mean cosine); colors from the paper's Hungarian match after fitting.",
+  "source": {
+   "state": "archive:loc3d_fig8to10_films_085_20261123/scannet/5_scene0575_01/scene.npz",
+   "clustering": {
+    "source": "archive:loc3d_kmeans_fullval_2cm_5cm_20261030_v1/results/scene0575_01/litept_sam2_selected_proposal_100k_e0150/scannet200_fg_native2.npz",
+    "state_sha256": "b6b994938b1086d2cf3a1c4327a584704052cc3598af051285744f501595734c",
+    "seed": 20261011,
+    "fit_cells": 50371
+   },
+   "fixed_point_agreement": 0.9999801473069821
+  },
+  "names": {
+   "1": "chair",
+   "2": "chair",
+   "3": "tv",
+   "4": "window",
+   "5": "window",
+   "6": "table",
+   "7": "chair",
+   "8": "chair",
+   "9": "door",
+   "10": "tv",
+   "11": "chair",
+   "12": "chair",
+   "13": "door",
+   "14": "table",
+   "15": "chair",
+   "16": "chair"
+  },
+  "background": "gray: points outside the annotated foreground are excluded from the fit"
+ },
+ "queries": [
+  {
+   "label": "Paper query (table)",
+   "point": 97756,
+   "vertex": 97756,
+   "scores": {
+    "file": "query-0.u8",
+    "sha256": "e69a246d8761a1bafe2da20ec9e6129c2708bc0e58d4c6272d625e9aa3346c87",
+    "bytes": 138740
+   }
+  }
+ ],
+ "camera": {
+  "yaw": 135,
+  "elevation": 55,
+  "zmax": 1.625651715695858,
+  "crop": [
+   [
+    0.833857033252716,
+    5.478957147598266
+   ],
+   [
+    0.38882188439369203,
+    4.337710437774659
+   ],
+   [
+    -0.174348284304142,
+    1.625651715695858
+   ]
+  ]
+ },
+ "neighbor": {
+  "clicks": [
+   [
+    105436,
+    "positive"
+   ],
+   [
+    104039,
+    "positive"
+   ],
+   [
+    106432,
+    "positive"
+   ],
+   [
+    100762,
+    "positive"
+   ],
+   [
+    99939,
+    "positive"
+   ]
+  ],
+  "target_instance": 5,
+  "distractor_instance": 6,
+  "camera": {
+   "projection": "orthographic",
+   "azimuth_deg": 95,
+   "elevation_deg": 24,
+   "viewport_coverage": 0.98,
+   "paper_bounds_padding": 1.07,
+   "width": 1000,
+   "height": 750
+  },
+  "focus": [
+   [
+    2.084223985671997,
+    2.752997398376465,
+    0.020344723016023636
+   ],
+   [
+    3.4666080474853516,
+    3.5110573768615723,
+    1.1056450605392456
+   ]
+  ],
+  "score": "maximum native 72-D cosine to the first N positive clicks, 2 cm cells (Supplementary Fig. 1a)",
+  "file": {
+   "file": "neighbor.u8",
+   "sha256": "26789cddca61a0fe64c7654311165abcd12f997261a0575c4ca986377f0ec680",
+   "bytes": 693700
+  }
+ }
+}
