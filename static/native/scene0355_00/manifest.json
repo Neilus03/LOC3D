@@ -21,6 +21,16 @@
   ]
  ],
  "files": {
+  "positions": {
+   "file": "geometry/positions.u16",
+   "sha256": "7e96dfe1e334259ac723174f0fee890f178a11184a6e3d68520b45b569824f15",
+   "bytes": 816810
+  },
+  "rgb": {
+   "file": "geometry/rgb.u8",
+   "sha256": "3a550ce347b8d092472d3a1259337e6987040c558ef6631d7b79d84239f55741",
+   "bytes": 408405
+  },
   "vertices": {
    "file": "vertices.u32",
    "sha256": "8cf968dad46d623d1fb1f2c8e94e6d6b0ac08f0f054c606dbf5b295a656a185d",
@@ -76,8 +86,7 @@
    "xyz_equal": true,
    "rgb_equal": true,
    "sha256": "f721a1233bd31871f17399593e96714571def9486fee135610a7bb0843c43810"
-  },
-  "delivery": "licensed copy loaded by the visitor and verified in the browser"
+  }
  },
  "features": {
   "model": "LOC3D (frozen, pretrained 150 epochs on Structured3D)",

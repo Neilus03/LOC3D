@@ -1,6 +1,6 @@
 {
  "format": "loc3d-native-1",
- "private": false,
+ "private": true,
  "scans": [
   {
    "scan": "scene0616_00",
@@ -17,7 +17,7 @@
    "dataset": "ScanNet",
    "points": 239975,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "pca",
@@ -46,7 +46,7 @@
    "dataset": "S3DIS",
    "points": 238417,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "pca",
@@ -71,7 +71,7 @@
    "dataset": "S3DIS",
    "points": 239989,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "pca",
@@ -96,7 +96,7 @@
    "dataset": "ScanNet++",
    "points": 239998,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "pca",
@@ -125,7 +125,7 @@
    "dataset": "ScanNet++",
    "points": 239983,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "pca",
@@ -154,7 +154,7 @@
    "dataset": "ScanNet",
    "points": 144163,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "pca",
@@ -183,7 +183,7 @@
    "dataset": "ScanNet",
    "points": 126385,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "pca",
@@ -212,7 +212,7 @@
    "dataset": "ScanNet",
    "points": 136135,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "pca",
@@ -241,7 +241,7 @@
    "dataset": "ScanNet",
    "points": 200947,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "pca",
@@ -272,7 +272,7 @@
    "dataset": "ScanNet",
    "points": 201935,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "neighbor",
@@ -302,7 +302,7 @@
    "dataset": "ScanNet++",
    "points": 239993,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "pca",
@@ -331,7 +331,7 @@
    "dataset": "ScanNet++",
    "points": 239957,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "pca",
@@ -360,7 +360,7 @@
    "dataset": "ScanNet++",
    "points": 239987,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "pca",
@@ -389,7 +389,7 @@
    "dataset": "S3DIS",
    "points": 239911,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "pca",
@@ -414,7 +414,7 @@
    "dataset": "S3DIS",
    "points": 239981,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "pca",
@@ -439,7 +439,7 @@
    "dataset": "S3DIS",
    "points": 239953,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "pca",
@@ -464,7 +464,7 @@
    "dataset": "ScanNet",
    "points": 239977,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "mask3d",
@@ -494,7 +494,7 @@
    "dataset": "ScanNet",
    "points": 123103,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "mask3d",
@@ -526,7 +526,7 @@
    "dataset": "ScanNet",
    "points": 124048,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "agile3d",
     "kmeans",
@@ -558,7 +558,7 @@
    "dataset": "ScanNet",
    "points": 183029,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "agile3d",
     "kmeans",
@@ -590,7 +590,7 @@
    "dataset": "ScanNet",
    "points": 109452,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "agile3d",
     "kmeans",
@@ -622,7 +622,7 @@
    "dataset": "ScanNet",
    "points": 161973,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "agile3d",
     "kmeans",
@@ -654,7 +654,7 @@
    "dataset": "ScanNet",
    "points": 156298,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "parts",
@@ -686,7 +686,7 @@
    "dataset": "ScanNet",
    "points": 77020,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "parts",
@@ -718,7 +718,7 @@
    "dataset": "ScanNet",
    "points": 78769,
    "public": false,
-   "geometry": false,
+   "geometry": true,
    "layers": [
     "kmeans",
     "parts",
