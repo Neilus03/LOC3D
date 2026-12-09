@@ -27,6 +27,8 @@ document.addEventListener('click', event => {
   if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
   event.preventDefault();
   if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  link.closest('dialog[open]')?.close();
+  link.closest('.is-expanded')?.querySelector('[data-expand]')?.click();
   history.pushState(null, '', link.href);
   restoreRoomTab();
   const roomsHeading = document.getElementById('rooms');
