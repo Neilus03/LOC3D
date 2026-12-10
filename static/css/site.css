@@ -60,15 +60,27 @@ h1,h2,h3{line-height:1.12}
   font-size:clamp(4.6rem,9vw,8.4rem); line-height:1;
   font-weight:820; letter-spacing:-.052em;
 }
-/* Sampled from the teaser room's Feature PCA export (scene0616_00). */
-.feature-letter:nth-child(1) { --feature-tone:#7458a6 }
-.feature-letter:nth-child(2) { --feature-tone:#4461a4 }
-.feature-letter:nth-child(3) { --feature-tone:#0f7f83 }
-.feature-letter:nth-child(4) { --feature-tone:#5c8031 }
-.feature-letter:nth-child(5) { --feature-tone:#b26e2b }
-.feature-letter { color:var(--feature-tone) }
-.mast .feature-letter { color:color-mix(in oklab,var(--feature-tone) 90%,black) }
-:root[data-theme="dark"] .feature-letter { color:color-mix(in oklab,var(--feature-tone) 72%,white) }
+/* Blend tones sampled from the teaser room's Feature PCA export (scene0616_00). */
+@supports ((background-clip:text) or (-webkit-background-clip:text)) and (color:color-mix(in oklab, black, white)) {
+  .feature-wordmark {
+    --feature-strength:100%;
+    --feature-tint:black;
+    background-image:linear-gradient(102deg,
+      color-mix(in oklab,#7458a6 var(--feature-strength),var(--feature-tint)),
+      color-mix(in oklab,#4461a4 var(--feature-strength),var(--feature-tint)),
+      color-mix(in oklab,#0f7f83 var(--feature-strength),var(--feature-tint)),
+      color-mix(in oklab,#5c8031 var(--feature-strength),var(--feature-tint)),
+      color-mix(in oklab,#b26e2b var(--feature-strength),var(--feature-tint)));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .mast .feature-wordmark { --feature-strength:90% }
+  :root[data-theme="dark"] .feature-wordmark { --feature-strength:72%; --feature-tint:white }
+}
+@media(forced-colors:active) {
+  .feature-wordmark { background-image:none; color:CanvasText }
+}
 .title-colon { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 .paper-title { display:block; max-width:36ch; margin:1.15rem auto 0; font-size:clamp(1.7rem,2.85vw,2.65rem); line-height:1.15; letter-spacing:-.041em }
 .tldr { max-width:60ch; margin:1rem auto 0; color:var(--muted); font-size:clamp(1rem,1.32vw,1.18rem); line-height:1.52; text-wrap:balance }
