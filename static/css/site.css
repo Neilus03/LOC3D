@@ -4,7 +4,8 @@
   --surface:#fff; --ink:#171717; --muted:#565656; --line:#d8d8d8; --tint:#f5f5f5;
   --wordmark-ink:#5842bd;
   --control-border:#b7b7b7; --hover:#ebebeb; --primary-hover:#383838; --accent:var(--ink);
-  --wide:1344px; font:16px/1.5 Inter,Arial,sans-serif; scroll-padding-top:70px;
+  --page-max-width:2048px; --page-gutter:clamp(16px,2.5vw,56px);
+  font:16px/1.5 Inter,Arial,sans-serif; scroll-padding-top:70px;
   background:var(--surface); color:var(--ink);
 }
 :root[data-theme="dark"] {
@@ -26,7 +27,7 @@ button:disabled{cursor:default}
 img,video{max-width:100%}
 h1,h2,h3,p,figure{margin:0}
 h1,h2,h3{line-height:1.12}
-.wide{width:min(var(--wide),calc(100% - clamp(42px,8vw,132px)));margin-inline:auto}
+.wide{width:min(var(--page-max-width),calc(100% - 2 * var(--page-gutter)));margin-inline:auto}
 .skip{position:fixed;top:-100px;left:16px;z-index:30;background:var(--surface);padding:.6rem 1rem}
 .skip:focus{top:6px}
 .mast {
@@ -81,7 +82,6 @@ h1,h2,h3{line-height:1.12}
 .resource svg { grid-row:span 2 }
 .resource small { grid-column:2; font-size:.66rem; font-weight:480; color:var(--muted) }
 .teaser-band { background:var(--surface) }
-.teaser-inner { max-width:clamp(740px,114svh,960px) }
 .hero-figure { min-width:0; overflow:hidden; background:var(--surface); border:1px solid var(--line); border-radius:12px }
 .hero-figure-meta,.hero-figure figcaption{justify-content:space-between;padding:.65rem 1rem;gap:.6rem}
 .hero-figure-meta>span{font-size:.78rem;font-weight:650;color:var(--ink)}
@@ -89,6 +89,7 @@ h1,h2,h3{line-height:1.12}
 .hero-modes button{color:var(--muted);font-size:.84rem;font-weight:590;letter-spacing:-.01em;background:transparent;border:0;border-radius:5px;min-height:36px;padding:.4rem .76rem}
 .hero-modes button[aria-pressed=true]{background:var(--surface);color:var(--ink);box-shadow:0 1px 4px #0002}
 .hero-wipe{--wipe:50%;position:relative;isolation:isolate;overflow:hidden;background:var(--surface)}
+.hero-figure:not(:fullscreen,.is-expanded) .hero-wipe > :is(.hero-art,.nx-hero){max-height:clamp(560px,72svh,900px)}
 .hero-art{width:100%;aspect-ratio:1080/778;position:relative}
 .hero-art img{display:block;width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
 /* Both halves use the same frame, including at the fully open endpoints. */
@@ -155,9 +156,7 @@ h1,h2,h3{line-height:1.12}
 .follow-on{margin-top:1.4rem;border-top:1px solid var(--line);padding-top:1.1rem}
 .follow-on>summary{font-size:.95rem;font-weight:610;color:var(--accent);width:fit-content}
 .abstract-section { padding:clamp(30px,3.2vw,48px) 0 clamp(40px,4.5vw,68px); border-bottom:1px solid var(--line) }
-.abstract-block { max-width:60rem }
 .abstract-block h2 { margin:0 0 1rem; text-align:center; font-size:clamp(1.7rem,2.4vw,2.2rem); font-weight:635; letter-spacing:-.045em }
-.video-block { max-width:880px }
 .video-block h2,.notes-grid h2{margin-bottom:1rem}
 .video-block video{width:100%;height:auto;display:block;background:#111;border-radius:9px}
 .film-chapters { min-width:0; margin:.85rem 0 0; padding:0; border:0 }
@@ -171,6 +170,7 @@ h1,h2,h3{line-height:1.12}
 .film-status:not(:empty) { margin-top:.4rem }
 @media(max-width:640px){.film-chapters > div{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .abstract-text{font-size:clamp(1rem,1.12vw,1.075rem);line-height:1.68;color:var(--ink)}
+@media(min-width:75em){.abstract-text{columns:2;column-gap:clamp(2rem,4vw,5rem)}}
 .notes-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:clamp(30px,5vw,85px)}
 .notes-grid h2{font-size:clamp(1.45rem,2vw,2rem)}
 .citation{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
@@ -201,7 +201,7 @@ dialog::backdrop{background:#000b}
  .chapter-intro{grid-template-columns:minmax(0,.9fr) minmax(0,1fr)}
 }
 @media(max-width:740px){
- :root{scroll-padding-top:62px}.wide{width:calc(100% - 32px)}
+ :root{scroll-padding-top:62px}
  .example-index ul{display:flex;flex-direction:column;gap:0;margin-top:.85rem}
  .example-index li+li{border-top:1px solid var(--line)}
  .example-index a{display:flex;align-items:center;gap:.85rem;padding:.42rem 0}
