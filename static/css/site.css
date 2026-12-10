@@ -98,14 +98,31 @@ h1,h2,h3{line-height:1.12}
     --feature-flare:color-mix(in oklab,var(--feature-tone) 58%,transparent);
   }
   @media(prefers-reduced-motion:no-preference) {
-    .project-name .feature-letter { animation:feature-shimmer 1.15s ease-in-out both }
-    .project-name .feature-letter:nth-child(2) { animation-delay:95ms }
-    .project-name .feature-letter:nth-child(3) { animation-delay:190ms }
-    .project-name .feature-letter:nth-child(4) { animation-delay:285ms }
-    .project-name .feature-letter:nth-child(5) { animation-delay:380ms }
-    @keyframes feature-shimmer {
-      0%,100% { filter:brightness(1) drop-shadow(0 0 .075em var(--feature-halo)) }
-      45% { filter:brightness(1.08) drop-shadow(0 0 .13em var(--feature-flare)) }
+    .project-name .feature-letter {
+      position:relative;
+      animation:feature-assemble 1s cubic-bezier(.36,.04,.46,1) both;
+    }
+    .project-name .feature-letter:nth-child(1) { --drop-x:-.26em; --drop-y:-.38em; animation-delay:115ms }
+    .project-name .feature-letter:nth-child(2) { --drop-x:-.11em; --drop-y:-.54em; animation-delay:45ms }
+    .project-name .feature-letter:nth-child(3) { --drop-x:.03em; --drop-y:-.42em }
+    .project-name .feature-letter:nth-child(4) { --drop-x:.13em; --drop-y:-.55em; animation-delay:70ms }
+    .project-name .feature-letter:nth-child(5) { --drop-x:.25em; --drop-y:-.36em; animation-delay:145ms }
+    @keyframes feature-assemble {
+      0% {
+        left:var(--drop-x); top:var(--drop-y);
+        opacity:.66;
+        filter:drop-shadow(0 0 .075em var(--feature-halo));
+      }
+      72% {
+        left:0; top:.034em;
+        opacity:1;
+        filter:drop-shadow(0 0 .12em var(--feature-flare));
+      }
+      100% {
+        left:0; top:0;
+        opacity:1;
+        filter:drop-shadow(0 0 .075em var(--feature-halo));
+      }
     }
   }
 }
