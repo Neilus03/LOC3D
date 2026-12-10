@@ -88,9 +88,30 @@ h1,h2,h3{line-height:1.12}
     background-clip:text;
     color:transparent;
   }
+  .project-name .feature-letter {
+    --feature-halo:color-mix(in oklab,var(--feature-tone) 23%,transparent);
+    --feature-flare:color-mix(in oklab,var(--feature-tone) 46%,transparent);
+    filter:drop-shadow(0 0 .075em var(--feature-halo));
+  }
+  :root[data-theme="dark"] .project-name .feature-letter {
+    --feature-halo:color-mix(in oklab,var(--feature-tone) 33%,transparent);
+    --feature-flare:color-mix(in oklab,var(--feature-tone) 58%,transparent);
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    .project-name .feature-letter { animation:feature-shimmer 1.15s ease-in-out both }
+    .project-name .feature-letter:nth-child(2) { animation-delay:95ms }
+    .project-name .feature-letter:nth-child(3) { animation-delay:190ms }
+    .project-name .feature-letter:nth-child(4) { animation-delay:285ms }
+    .project-name .feature-letter:nth-child(5) { animation-delay:380ms }
+    @keyframes feature-shimmer {
+      0%,100% { filter:brightness(1) drop-shadow(0 0 .075em var(--feature-halo)) }
+      45% { filter:brightness(1.08) drop-shadow(0 0 .13em var(--feature-flare)) }
+    }
+  }
 }
 @media(forced-colors:active) {
   .feature-letter { background-image:none; color:CanvasText }
+  .project-name .feature-letter { filter:none; animation:none }
 }
 .title-colon { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 .paper-title { display:block; max-width:36ch; margin:1.15rem auto 0; font-size:clamp(1.7rem,2.85vw,2.65rem); line-height:1.15; letter-spacing:-.041em }
