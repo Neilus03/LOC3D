@@ -5,6 +5,8 @@
 const ROOT = 'static/native/';
 const GRAY = [150, 154, 160];
 const MASK = [52, 140, 182];
+const CAMERA_HINT = 'Drag to orbit · right-drag to pan · scroll to zoom';
+const CAMERA_LABEL = 'Native 3D scene. Drag to orbit, right-drag or Shift-drag to pan, scroll or pinch to zoom. Arrow keys orbit, plus and minus zoom, 0 resets the view.';
 const LUT = (() => {
   const hex = '233a5e243c60243c60263e62273f632741642842652943662946682946682a486a2b496b2c4a6c2b4c6d2c4d6e2d4f702e51712f52722f5272315575315575335777325878335a79345b7a345d7b355f7c365f7d37617e36627f3864813865823a68843a69853b6a863b6b873b6d883c6e893e708b3e708b3f728d40738e3f758f417790427890437991447a92467c94477d95487e96497f974b81974c83984d86994e879a50879b518a9d518a9d548c9d548d9e568fa05790a15891a25992a35b95a35c96a45d97a55f99a75f99a7619ba7629ca8649eaa659fab66a0ac67a1ac68a2ad6aa4af6aa4af6ca7b26ca8b26eaab46fabb471adb572aeb673afb674b1b676b2b679b4b879b4b87bb6b97db7b981b9ba82baba84baba88bbba8abcbb8ebdbd91bfbc92c0bc94c1bd95c2bd9ac3bf9cc4bf9dc5bda1c6bea3c7bfa5c8c1a7c8c0aacbc2aaccc2accdc0aecec1b0cec2b3d0c4b5d1c3b7d3c4b9d3c4bdd5c5bed5c4c0d7c5c2d8c5c5d9c6c7dac6c8dbc6caddc7cbdec8cfdfc9d0dfc8d3dfc7d4e0c6d6e0c5d6dfc1d6dfbfd8dfbedae0bfdae0bddae0bbdae0b8dbe0b8dddfb7dddfb6dedfb3dfdfb2e0dfb1e1dfafe1dfade4dfade5dface5e0a9e7dfa9e8dea8e8dfa4e9dfa4e9dfa3e9dfa2eddfa0eedf9eeedf9cf0df9aefdf9af1df97f4de93f4de93f4de92f4de92f5de8ef7de8ef9de8df8de8bf8de89f9dd87f9dc86f8d984f9d783fad581f8d480f7d17cf7d07bf7cf7af8cc79f7ca77f7c876f5c773f5c470f7c370f4c16ef6be6df5bc6bf4ba69f3b967f4b666f4b565f4b363f3b261f4ae5ef4ad5df2ab5bf2a95af0a758f2a557f1a456efa153efa051f09d4df09c4cef9a4aee9949f09648ef9547ed9345ef9043ef8f42ed8c3fec8b3eec883deb873de9843ee8833ee5803ce47d3be37c3ae1793be0783bde7539db7038d96e37d76c38d56a39d46839d46538d36438d06136cf6036cd5c36cc5a35ca5834c95733c95433c75233c65034c34d33c34c33c04931c04830be4532bc4332ba4031b93e30b83c30b63a2fb5392fb2372eb2352eb1312eb0302ead2d2c';
   return Uint8Array.from(hex.match(/../g), h => parseInt(h, 16));
@@ -342,7 +344,7 @@ async function loadCatalog() {
 
 async function loadManifest(scan) {
   if (!store.manifests.has(scan)) {
-    store.manifests.set(scan, fetch(ROOT + scan + '/manifest.json').then(r => {
+    store.manifests.set(scan, fetch(ROOT + scan + '/manifest.json', {cache: 'no-cache'}).then(r => {
       if (!r.ok) throw new Error(scan + ' manifest: HTTP ' + r.status);
       return r.json();
     }).then(m => {
@@ -533,7 +535,7 @@ export class NativeViewer {
     this.canvas = el('canvas', 'nx-canvas');
     this.canvas.tabIndex = 0;
     this.canvas.setAttribute('role', 'application');
-    this.canvas.setAttribute('aria-label', 'Native 3D scene. Drag to orbit, right-drag or Shift-drag to pan, scroll or pinch to zoom, click or tap a surface to query it. Arrow keys orbit, plus and minus zoom, Enter queries the center, 0 resets the view.');
+    this.canvas.setAttribute('aria-label', CAMERA_LABEL + ' Click or tap a surface to query it, or press Enter to query the center.');
     this.labels = [el('span', 'nx-label'), el('span', 'nx-label')];
     const labels = el('div', 'nx-labels');
     labels.append(...this.labels);
@@ -545,7 +547,7 @@ export class NativeViewer {
     this.divider.hidden = this.range.hidden = this.layout !== 'wipe';
     this.overlay = el('div', 'nx-overlay');
     this.overlay.hidden = true;
-    this.hint = el('div', 'nx-hint', 'Drag to orbit · right-drag to pan · scroll to zoom · click a surface to query');
+    this.hint = el('div', 'nx-hint', CAMERA_HINT + ' · click a surface to query');
     stage.append(this.canvas, labels, this.divider, this.range, this.overlay, this.hint);
     this.host.append(stage);
     try {
@@ -636,26 +638,27 @@ export class NativeViewer {
     return 1;
   }
 
-  setMode(mode) {
+  setMode(mode, startAtFirstStep = false) {
     if (!this.available(mode) || mode === this.mode) return;
     const before = this.mode;
     this.mode = mode;
-    this.step = this.stepCount() - 1;
+    this.step = startAtFirstStep ? 0 : this.stepCount() - 1;
     if (['parts', 'neighbor', 'agile3d'].includes(mode) || ['parts', 'neighbor', 'agile3d'].includes(before)) this.frameFor();
     this.refresh();
   }
 
   setStep(step) { this.step = Math.max(0, Math.min(this.stepCount() - 1, step)); this.refresh(); }
 
-  // The clip box of the current experiment: the paper's height cut and crop, or the parts figure crop.
+  // Use an experiment's display crop when supplied, otherwise use the scene crop.
   clip() {
     const m = this.manifest, cam = m.camera || {};
+    if (this.mode === 'parts' && m.parts) return {lo: m.parts.crop[0], hi: m.parts.crop[1]};
+    if (this.mode === 'agile3d' && m.agile3d?.crop) return {lo: m.agile3d.crop[0], hi: m.agile3d.crop[1]};
     const lo = [-1e9, -1e9, -1e9], hi = [1e9, 1e9, 1e9];
     if (cam.zmax != null) hi[2] = cam.zmax;
-    // The paper crop is stored per axis ([[xlo, xhi], [ylo, yhi], [zlo, zhi]]); the parts crop is [lo, hi] vectors.
+    // The paper crop can be stored per axis ([[xlo, xhi], [ylo, yhi], [zlo, zhi]]).
     const crop = cam.crop && (cam.crop.length === 3 ? [cam.crop.map(r => r[0]), cam.crop.map(r => r[1])] : cam.crop);
     if (crop) for (let k = 0; k < 3; k++) { lo[k] = Math.max(lo[k], crop[0][k]); hi[k] = Math.min(hi[k], crop[1][k]); }
-    if (this.mode === 'parts' && m.parts) return {lo: m.parts.crop[0], hi: m.parts.crop[1]};
     return {lo, hi};
   }
 
@@ -682,6 +685,10 @@ export class NativeViewer {
     if (this.mode === 'neighbor' && m.neighbor) {
       bounds = m.neighbor.focus || bounds;
       yaw = m.neighbor.camera.azimuth_deg; elevation = m.neighbor.camera.elevation_deg;
+    } else if (this.mode === 'agile3d' && m.agile3d?.crop) {
+      bounds = m.agile3d.crop;
+      yaw = m.agile3d.camera?.yaw ?? yaw;
+      elevation = m.agile3d.camera?.elevation ?? elevation;
     } else if (this.mode === 'agile3d' && m.agile3d && m.agile3d.focus) {
       const f = m.agile3d.focus, pad = f[1].map((v, i) => Math.max(0.6, (v - f[0][i]) * 0.9));
       bounds = [f[0].map((v, i) => v - pad[i]), f[1].map((v, i) => v + pad[i])];
@@ -761,8 +768,8 @@ export class NativeViewer {
 
   marks() {
     const m = this.layer.m, dpr = this.dpr, out = [];
-    const click = (point, sign) => out.push({p: this.pointXYZ(point), color: sign === 'negative' ? [224, 49, 49] : [47, 158, 68], size: 15 * dpr});
-    if (this.mode === 'agile3d') m.agile3d.steps[this.step].clicks.forEach(([p, s]) => click(p, s));
+    const click = (point, sign, size = 15) => out.push({p: this.pointXYZ(point), color: sign === 'negative' ? [224, 49, 49] : [47, 158, 68], size: size * dpr});
+    if (this.mode === 'agile3d') m.agile3d.steps[this.step].clicks.forEach(([p, s], i, clicks) => click(p, s, i === clicks.length - 1 ? 19 : 15));
     else if (this.mode === 'parts') m.parts.states[this.step].clicks.forEach(([p, s]) => click(p, s));
     else if (this.mode === 'neighbor') m.neighbor.clicks.slice(0, this.step + 1).forEach(([p, s]) => click(p, s));
     else if (this.mode === 'similarity') out.push({p: this.pointXYZ(this.queryPoint()), color: [20, 20, 20], size: 19 * dpr});
@@ -778,6 +785,9 @@ export class NativeViewer {
     }
     this.labels[0].textContent = LABELS[a](this);
     this.labels[1].textContent = LABELS[b](this);
+    const replay = this.mode === 'agile3d';
+    this.canvas.setAttribute('aria-label', CAMERA_LABEL + (replay ? ' Use the recorded click controls to step through the masks.' : ' Click or tap a surface to query it, or press Enter to query the center.'));
+    this.hint.textContent = CAMERA_HINT + (replay ? '' : ' · click a surface to query');
     this.requestRender();
     this.emit('state', this.describe());
   }
@@ -835,8 +845,9 @@ export class NativeViewer {
       const aspect = p.w / p.h;
       return {...p, mvp: this.camera.matrix(aspect), focal: p.h / (2 * Math.tan(this.camera.fov / 2))};
     });
-    // Splats overlap their neighbours (3.2x the median point spacing) so surfaces read as solid, not as scattered dots.
-    const size = (m.spacing_m || m.display_voxel_m || m.grid_m || 0.02) * 3.2;
+    // Use less overlap in the close-up so the splats preserve the mask boundary.
+    const overlap = this.mode === 'agile3d' && m.agile3d?.crop ? 1.9 : 3.2;
+    const size = (m.spacing_m || m.display_voxel_m || m.grid_m || 0.02) * overlap;
     return {panes, lo, span, clipLo, clipHi, size, background: dark ? [0.09, 0.09, 0.09] : [1, 1, 1], marks: this.marks()};
   }
 
@@ -871,6 +882,7 @@ export class NativeViewer {
   }
 
   queryAt(clientX, clientY) {
+    if (this.mode === 'agile3d') return -1;
     const point = this.pickAt(clientX, clientY);
     if (point < 0) { this.emit('miss', {}); return -1; }
     this.setQuery(point);
@@ -1317,10 +1329,17 @@ class Teaser {
     this.modes = figure.querySelector('.hero-modes');
     this.note = figure.querySelector('#teaser-note');
     this.readout = figure.querySelector('#teaser-readout');
-    this.labels = figure.querySelector('.field-labels');
+    this.leftLabel = figure.querySelector('.field-labels > span').lastChild;
+    this.link = figure.querySelector('[data-orbit-link]');
+    this.replayBar = el('div', 'nx-steps nx-teaser-replay');
+    this.replayBar.hidden = true;
+    this.replayBar.setAttribute('role', 'group');
+    this.replayBar.setAttribute('aria-label', 'Recorded segmentation clicks');
     this.toggle = button('Native 3D', 'nx-native-toggle');
     this.toggle.setAttribute('aria-pressed', 'false');
-    figure.querySelector('.hero-figure-meta').append(this.toggle);
+    const meta = figure.querySelector('.hero-figure-meta');
+    meta.append(this.toggle);
+    meta.after(this.replayBar);
     this.toggle.addEventListener('click', () => this.native ? this.leave() : this.enter(true));
     store.listeners.add(results => { if (results.some(r => r.ok && r.scan === this.scan)) this.enter(false); });
     this.probe();
@@ -1338,6 +1357,10 @@ class Teaser {
 
   enter(explicit) {
     if (this.native) return;
+    this.savedFallback = {
+      note: this.note.textContent, readout: this.readout.textContent, left: this.leftLabel.textContent,
+      link: this.link?.getAttribute('href')
+    };
     this.native = true;
     this.toggle.setAttribute('aria-pressed', 'true');
     this.wipe.classList.add('is-native');
@@ -1346,11 +1369,12 @@ class Teaser {
       this.wipe.append(this.host);
       this.viewer = new NativeViewer(this.host, {layout: 'wipe', mode: 'pca'});
       this.host.addEventListener('nx:state', e => this.sync(e.detail));
-      this.host.addEventListener('nx:locked', () => { this.order = null; this.modes.replaceChildren(...this.savedModes); });
+      this.host.addEventListener('nx:locked', () => { this.order = null; this.replayBar.hidden = true; this.modes.replaceChildren(...this.savedModes); });
       this.savedModes = [...this.modes.children];
       this.viewer.open(this.scan, {mode: 'pca'});
     }
     this.host.hidden = false;
+    if (this.viewer.layer) this.sync(this.viewer.describe());
     this.viewer.resize();
     if (explicit) this.viewer.canvas.focus({preventScroll: true});
   }
@@ -1360,32 +1384,47 @@ class Teaser {
     this.toggle.setAttribute('aria-pressed', 'false');
     this.wipe.classList.remove('is-native');
     this.host.hidden = true;
+    this.replayBar.hidden = true;
     this.order = null;
     this.modes.replaceChildren(...this.savedModes);
+    this.note.textContent = this.savedFallback.note;
+    this.readout.textContent = this.savedFallback.readout;
+    this.leftLabel.textContent = this.savedFallback.left;
+    if (this.link) this.link.setAttribute('href', this.savedFallback.link);
   }
 
   sync(d) {
+    if (!this.native) return;
     const v = this.viewer;
-    const order = ['pca', 'similarity', 'kmeans', 'mask3d', 'compare'].filter(m => d.modes.includes(m));
+    const order = ['pca', 'similarity', 'kmeans', 'mask3d', 'compare', 'agile3d'].filter(m => d.modes.includes(m));
     if (order.join() !== this.order) {
       this.order = order.join();
       this.modes.replaceChildren(...order.map(mode => {
-        const b = button(MODES[mode].label, MODES[mode].needs === 'mask3d' ? 'is-mask' : '');
+        const b = button(mode === 'agile3d' ? 'Interactive segmentation' : MODES[mode].label, MODES[mode].needs === 'mask3d' ? 'is-mask' : '');
         b.dataset.mode = mode;
-        b.addEventListener('click', () => v.setMode(mode));
+        b.addEventListener('click', () => v.setMode(mode, mode === 'agile3d'));
         return b;
       }));
     }
     for (const b of this.modes.children) b.setAttribute('aria-pressed', String(b.dataset.mode === d.mode));
     const [a, b] = MODES[d.mode].panes;
-    if (this.labels) {
-      const spans = this.labels.querySelectorAll('span');
-      spans[0].lastChild.textContent = LABELS[a](v);
-      this.readout.textContent = LABELS[b](v).replace(/^LOC3D · /, '');
+    this.leftLabel.textContent = LABELS[a](v);
+    this.readout.textContent = LABELS[b](v).replace(/^LOC3D (?:·|\+) /, '');
+    const replay = d.mode === 'agile3d';
+    this.replayBar.hidden = !replay;
+    if (replay) {
+      if (!this.replayBar.childElementCount) {
+        this.replayBar.append(el('span', 'nx-steps-title', 'Recorded clicks · ' + d.manifest.agile3d.label),
+          ...stepLabels(v).map((label, i) => {
+            const step = button(label, 'nx-step');
+            step.addEventListener('click', () => v.setStep(i));
+            return step;
+          }), legend(v));
+      }
+      [...this.replayBar.querySelectorAll('.nx-step')].forEach((step, i) => step.setAttribute('aria-pressed', String(i === d.step)));
     }
-    this.note.textContent = note(v);
-    const link = this.figure.querySelector('[data-orbit-link]');
-    if (link) link.href = '?scene=' + this.scan + '&mode=' + d.mode + '#rooms';
+    this.note.textContent = replay ? 'Recorded clicks · ' + d.manifest.agile3d.model + '.' : note(v);
+    if (this.link) this.link.href = '?scene=' + this.scan + '&mode=' + d.mode + (replay ? '&step=' + (d.step + 1) : '') + '#rooms';
   }
 }
 

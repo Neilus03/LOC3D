@@ -489,5 +489,139 @@
    "sha256": "960d8de7f58d7cd18681a7e129eb9683fb89235ae0af9e4bb2be12aca2e7c752",
    "bytes": 310248
   }
+ },
+ "agile3d": {
+  "label": "Armchair to seat",
+  "object_id": 9,
+  "steps": [
+   {
+    "label": "1 click",
+    "clicks": [
+     [
+      240959,
+      "positive"
+     ]
+    ]
+   },
+   {
+    "label": "2 clicks",
+    "clicks": [
+     [
+      240959,
+      "positive"
+     ],
+     [
+      210515,
+      "negative"
+     ]
+    ]
+   },
+   {
+    "label": "3 clicks",
+    "clicks": [
+     [
+      240959,
+      "positive"
+     ],
+     [
+      210515,
+      "negative"
+     ],
+     [
+      207401,
+      "negative"
+     ]
+    ]
+   },
+   {
+    "label": "4 clicks",
+    "clicks": [
+     [
+      240959,
+      "positive"
+     ],
+     [
+      210515,
+      "negative"
+     ],
+     [
+      207401,
+      "negative"
+     ],
+     [
+      207354,
+      "positive"
+     ]
+    ]
+   },
+   {
+    "label": "5 clicks",
+    "clicks": [
+     [
+      240959,
+      "positive"
+     ],
+     [
+      210515,
+      "negative"
+     ],
+     [
+      207401,
+      "negative"
+     ],
+     [
+      207354,
+      "positive"
+     ],
+     [
+      242799,
+      "positive"
+     ]
+    ]
+   }
+  ],
+  "focus": [
+   [
+    3.3385589122772217,
+    0.8459740281105042,
+    0.03647830709815025
+   ],
+   [
+    4.028696060180664,
+    1.5475941896438599,
+    0.7973625063896179
+   ]
+  ],
+  "crop": [
+   [
+    3.222057342529297,
+    0.7259740233421326,
+    -0.08333101868629456
+   ],
+   [
+    4.1379075050354,
+    1.6728931665420532,
+    0.9173625111579895
+   ]
+  ],
+  "camera": {
+   "yaw": 270.0,
+   "elevation": 25.0
+  },
+  "model": "Frozen LOC3D with a trained AGILE3D decoder",
+  "checkpoint_sha256": "43a9e085d554a3d51cdfd7acc53891d641df2834b8af9b559da7f07c66f9ee33",
+  "simulator": "archived armchair-to-seat prompt sequence",
+  "replay": "each step overlays the saved full-scene prediction",
+  "vertex_order_verified": true,
+  "source": {
+   "predictions_sha256": "10bf4a3f2f7aec0ff939860f1a591b167c84b0e33f1a8529bcdb40b570df0311",
+   "point_map_sha256": "f27329bbe448b97df03354f310748c7c5f11d439a249fba9e65671d1a2fdd7fc",
+   "metadata_sha256": "dd77731f2d849270c0e48160dfc3514a76668f1e53b54120ba6f83179d0de3c0"
+  },
+  "file": {
+   "file": "agile3d.u8",
+   "sha256": "6c3264889f38ae472772cc061372f6e7d089ba1f84ecd78f96b765fadd0d3d28",
+   "bytes": 310248
+  }
  }
 }

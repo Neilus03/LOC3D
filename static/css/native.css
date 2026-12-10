@@ -96,7 +96,15 @@
 .nx-hero{position:relative;width:100%;aspect-ratio:1080/778}
 .nx-hero[hidden]{display:none}
 .nx-hero .nx-stage{position:absolute;inset:0;height:auto}
-.hero-figure:is(:fullscreen,.is-expanded) .hero-wipe.is-native{width:min(100%,max(200px,calc((100dvh - 160px) * 1080 / 778)))}
+.nx-teaser-replay .nx-legend{margin-inline-start:auto;font-size:.75rem;color:var(--muted)}
+.hero-figure:has(.nx-teaser-replay:not([hidden])){--nx-chrome-height:220px}
+.hero-figure:is(:fullscreen,.is-expanded) .hero-wipe.is-native{width:min(100%,max(200px,calc((100dvh - var(--nx-chrome-height,160px)) * 1080 / 778)))}
+@media (max-width:680px){
+  .hero-figure-meta:has(.nx-native-toggle){flex-wrap:wrap;justify-content:space-between}
+  .hero-figure-meta:has(.nx-native-toggle)>span{display:block}
+  .hero-figure-meta:has(.nx-native-toggle) .hero-modes{order:1;flex:1 0 100%}
+  .nx-teaser-replay .nx-legend{margin-inline-start:0}
+}
 @media (max-width:900px){
   .nx{grid-template-columns:minmax(0,1fr)}
   .nx-picker{position:static;max-height:none;padding:.5rem}

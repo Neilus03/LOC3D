@@ -19,6 +19,7 @@
    "public": false,
    "geometry": true,
    "layers": [
+    "agile3d",
     "kmeans",
     "mask3d",
     "pca",
