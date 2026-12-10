@@ -1,18 +1,21 @@
 /* Native 3D viewer: scene cards, synchronized panes, licensed-file loading. */
 .nx{--nx-mask:#1d6fb8;display:grid;grid-template-columns:minmax(230px,280px) minmax(0,1fr);gap:1rem;align-items:start}
 :root[data-theme="dark"] .nx,:root[data-theme="dark"] .hero-figure{--nx-mask:#7cb8ef}
-.nx-picker{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto;border:1px solid var(--line);border-radius:12px;padding:.6rem;background:var(--surface);overscroll-behavior:contain}
-.nx-filters{display:flex;flex-wrap:wrap;gap:.3rem;margin:0 0 .35rem}
+/* The viewer sets the grid row height. Only the room cards scroll inside it. */
+.nx-picker{display:flex;flex-direction:column;align-self:stretch;contain:size;min-height:0;overflow:hidden;border:1px solid var(--line);border-radius:12px;padding:.6rem;background:var(--surface)}
+.nx-filters{display:flex;flex:none;flex-wrap:wrap;gap:.3rem;margin:0 0 .35rem}
 .nx-filter{display:inline-flex;align-items:center;gap:.3rem;min-height:30px;padding:.2rem .55rem;border:1px solid var(--control-border);border-radius:999px;background:var(--surface);color:var(--ink);font-size:.76rem;font-weight:590;cursor:pointer}
 .nx-filter span{font-size:.68rem;color:var(--muted);font-variant-numeric:tabular-nums}
 .nx-filter[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--surface)}
 .nx-filter[aria-pressed=true] span{color:inherit;opacity:.75}
 .nx-filter.is-mask:not([aria-pressed=true]){border-color:var(--nx-mask);color:var(--nx-mask)}
-.nx-cards{display:flex;flex-direction:column;gap:.2rem}
+.nx-cards{display:flex;flex-direction:column;gap:.2rem;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-gutter:stable}
+.nx-cards>*{flex-shrink:0}
 .nx-group{margin:.7rem .25rem .15rem;font-size:.68rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .nx-group:first-child{margin-top:.25rem}
 .nx-card{display:grid;grid-template-columns:76px minmax(0,1fr);gap:.6rem;align-items:center;width:100%;padding:.3rem;border:1px solid transparent;border-radius:9px;background:transparent;color:var(--ink);text-align:left;cursor:pointer}
 .nx-card:hover{background:var(--hover)}
+.nx-card:focus-visible{outline-offset:-3px}
 .nx-card img{display:block;width:76px;height:56px;object-fit:cover;border-radius:6px;background:var(--tint)}
 .nx-card[aria-pressed=true]{border-color:var(--ink);background:var(--tint);box-shadow:inset 3px 0 0 var(--ink)}
 .nx-card[aria-pressed=true] img{outline:2px solid var(--ink);outline-offset:1px}
@@ -107,8 +110,8 @@
 }
 @media (max-width:900px){
   .nx{grid-template-columns:minmax(0,1fr)}
-  .nx-picker{position:static;max-height:none;padding:.5rem}
-  .nx-cards{flex-direction:row;overflow-x:auto;gap:.45rem;padding-bottom:.35rem;scroll-snap-type:x proximity}
+  .nx-picker{contain:none;padding:.5rem}
+  .nx-cards{flex-direction:row;overflow-x:auto;overscroll-behavior-y:auto;scrollbar-gutter:auto;gap:.45rem;padding-bottom:.35rem;scroll-snap-type:x proximity}
   .nx-group{display:none}
   .nx-card{flex:none;grid-template-columns:1fr;width:150px;gap:.35rem;padding:.3rem;border-color:var(--line);scroll-snap-align:start}
   .nx-card img{width:100%;height:96px}
