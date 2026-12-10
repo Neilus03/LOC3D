@@ -786,8 +786,6 @@ def build(scan):
         layers["agile3d"] = agile(scan, base)
     if scan in PART_ROOMS:
         layers["parts"] = parts(scan, base)
-    if scan == "scene0575_01":
-        layers["neighbor"] = neighbor(base)
     return base, layers
 
 

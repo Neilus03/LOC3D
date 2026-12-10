@@ -431,58 +431,5 @@
    "sha256": "558de6aa4ce43e9c4ee46c1c0b7f7198241ec2726382ac1cc96024857e42b32c",
    "bytes": 201935
   }
- },
- "neighbor": {
-  "clicks": [
-   [
-    105436,
-    "positive"
-   ],
-   [
-    104039,
-    "positive"
-   ],
-   [
-    106432,
-    "positive"
-   ],
-   [
-    100762,
-    "positive"
-   ],
-   [
-    99939,
-    "positive"
-   ]
-  ],
-  "target_instance": 5,
-  "distractor_instance": 6,
-  "camera": {
-   "projection": "orthographic",
-   "azimuth_deg": 95,
-   "elevation_deg": 24,
-   "viewport_coverage": 0.98,
-   "paper_bounds_padding": 1.07,
-   "width": 1000,
-   "height": 750
-  },
-  "focus": [
-   [
-    2.084223985671997,
-    2.752997398376465,
-    0.020344723016023636
-   ],
-   [
-    3.4666080474853516,
-    3.5110573768615723,
-    1.1056450605392456
-   ]
-  ],
-  "score": "maximum native 72-D cosine to the first N positive clicks, 2 cm cells (Supplementary Fig. 1a)",
-  "file": {
-   "file": "neighbor.u8",
-   "sha256": "26789cddca61a0fe64c7654311165abcd12f997261a0575c4ca986377f0ec680",
-   "bytes": 693700
-  }
  }
 }
