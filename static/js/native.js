@@ -835,6 +835,12 @@ export class NativeViewer {
     this.requestRender();
   }
 
+  setLayout(layout) {
+    this.layout = layout;
+    this.divider.hidden = this.range.hidden = layout !== 'wipe';
+    this.resize();
+  }
+
   placeDivider() { this.stage.style.setProperty('--wipe', (this.wipe * 100) + '%'); }
 
   frame() {
@@ -1116,7 +1122,11 @@ class Explorer {
     this.cards = el('div', 'nx-cards');
     this.cards.setAttribute('role', 'group');
     this.cards.setAttribute('aria-label', 'Choose a room');
-    picker.append(this.filters, this.cards);
+    const pickerHead = el('div', 'nx-picker-head');
+    this.count = el('span', 'nx-count');
+    this.count.setAttribute('role', 'status');
+    pickerHead.append(el('h3', '', 'Scenes'), this.count);
+    picker.append(pickerHead, this.filters, this.cards);
     const view = this.view = el('div', 'nx-view');
     const head = el('div', 'nx-head');
     this.title = el('div', 'nx-title');
@@ -1124,24 +1134,41 @@ class Explorer {
     this.modeBar = el('div', 'nx-modes');
     this.modeBar.setAttribute('role', 'group');
     this.modeBar.setAttribute('aria-label', 'Readout');
-    head.append(this.title, this.modeBar);
+    const layoutBar = el('div', 'nx-layout');
+    layoutBar.setAttribute('role', 'group');
+    layoutBar.setAttribute('aria-label', 'Comparison layout');
+    for (const [layout, label] of [['side', 'Side by side'], ['wipe', 'Wipe']]) {
+      const b = button(label, 'nx-tool');
+      b.setAttribute('aria-pressed', String(layout === 'side'));
+      b.addEventListener('click', () => {
+        this.viewer.setLayout(layout);
+        for (const control of layoutBar.children) control.setAttribute('aria-pressed', String(control === b));
+      });
+      layoutBar.append(b);
+    }
+    head.append(this.title, layoutBar, this.modeBar);
     this.stepsBar = el('div', 'nx-steps');
     this.stepsBar.setAttribute('role', 'group');
     const body = el('div', 'nx-body');
     view.append(head, this.stepsBar, body);
     this.viewer = new NativeViewer(body, {layout: 'side'});
+    this.viewer.hint.hidden = true;
     const foot = el('div', 'nx-foot');
     this.status = el('span', 'nx-status');
     this.status.setAttribute('role', 'status');
-    this.legendSlot = el('span');
+    this.legendSlot = el('div', 'nx-legend-slot');
     foot.append(this.status, this.legendSlot, this.tools);
+    this.protocol = el('details', 'nx-protocol');
+    this.protocol.hidden = true;
     this.note = el('p', 'nx-note');
-    view.append(foot, this.note);
+    this.protocol.append(el('summary', '', 'Scene and protocol'), this.note);
+    const info = el('div', 'nx-info');
+    info.append(el('span', '', CAMERA_HINT), this.protocol);
+    view.append(foot, info);
     root.append(picker, view);
     this.buildTools();
     body.addEventListener('nx:state', e => this.sync(e.detail));
     body.addEventListener('nx:locked', e => this.locked(e.detail));
-    body.addEventListener('nx:ready', e => { this.status.textContent = 'Loaded in ' + Math.round(e.detail.loadMs) + ' ms · ' + e.detail.manifest.points.toLocaleString() + ' points'; });
     body.addEventListener('nx:miss', () => { this.status.textContent = 'No surface under the pointer. Click a point of the scan.'; });
     body.addEventListener('nx:loading', e => { this.status.textContent = 'Loading ' + (this.entry(e.detail.scan)?.name || e.detail.scan) + '…'; });
     body.addEventListener('nx:error', e => { this.status.textContent = e.detail.error.message; });
@@ -1152,16 +1179,35 @@ class Explorer {
   entry(scan) { return this.catalog && this.catalog.scans.find(s => s.scan === scan); }
 
   buildTools() {
+    const zoom = el('div', 'nx-zoom');
+    zoom.setAttribute('role', 'group');
+    zoom.setAttribute('aria-label', 'Zoom');
+    for (const [label, symbol, factor] of [['Zoom out', '−', 1 / 0.85], ['Zoom in', '+', 0.85]]) {
+      const b = button(symbol, 'nx-tool');
+      b.title = label;
+      b.setAttribute('aria-label', label);
+      b.addEventListener('click', () => {
+        this.viewer.camera.zoom(factor);
+        this.viewer.requestRender();
+      });
+      zoom.append(b);
+    }
+    const top = button('Top view', 'nx-tool');
+    top.addEventListener('click', () => {
+      this.viewer.camera.elevation = 89.5;
+      this.viewer.requestRender();
+    });
     const reset = button('Reset view', 'nx-tool');
     reset.addEventListener('click', () => this.viewer.resetView());
     this.paper = button('Paper query', 'nx-tool');
-    this.paper.title = 'Show the saved query from the paper figure (full 72-D cosine)';
+    this.paper.title = 'Restore the saved point query';
+    this.paper.hidden = true;
     this.paper.addEventListener('click', () => this.viewer.useSavedQuery(0));
     const full = this.fullButton = button('Fullscreen', 'nx-tool');
     full.addEventListener('click', () => this.toggleFullscreen());
     document.addEventListener('fullscreenchange', () => this.reflectFullscreen());
     document.addEventListener('keydown', e => { if (e.key === 'Escape' && this.root.classList.contains('is-expanded')) this.toggleFullscreen(); });
-    this.tools.append(this.paper, reset, full);
+    this.tools.append(this.paper, zoom, top, reset, full);
   }
 
   async toggleFullscreen() {
@@ -1188,8 +1234,7 @@ class Explorer {
       this.status.textContent = 'The scene catalog could not be loaded: ' + error.message;
       return;
     }
-    this.filter = 'all';
-    this.renderFilters();
+    this.buildFilters();
     this.renderCards();
     const params = readParams();
     const start = params.scan && this.entry(params.scan) ? params.scan
@@ -1206,30 +1251,74 @@ class Explorer {
     else this.select(params.scan, params);
   }
 
-  renderFilters() {
-    const scans = this.catalog.scans;
-    const options = [['all', 'All rooms', scans.length], ['mask3d', 'With Mask3D', scans.filter(s => s.mask3d).length],
-      ...DATASETS.map(d => [d, d, scans.filter(s => s.dataset === d).length])].filter(o => o[2] > 0);
-    this.filters.replaceChildren(...options.map(([key, label, count]) => {
-      const b = button('', 'nx-filter');
-      b.append(label, el('span', '', String(count)));
-      if (key === 'mask3d') b.classList.add('is-mask');
-      b.setAttribute('aria-pressed', String(this.filter === key));
-      b.addEventListener('click', () => { this.filter = key; this.renderFilters(); this.renderCards(); });
-      return b;
-    }));
+  buildFilters() {
+    this.search = el('input', 'nx-search');
+    Object.assign(this.search, {type: 'search', placeholder: 'Search scenes…', autocomplete: 'off'});
+    this.search.setAttribute('aria-label', 'Search scenes');
+    this.search.addEventListener('input', () => this.renderCards());
+
+    this.dataset = el('select', 'nx-dataset');
+    this.dataset.setAttribute('aria-label', 'Dataset');
+    this.dataset.add(new Option('All datasets', ''));
+    for (const name of DATASETS) {
+      if (this.catalog.scans.some(s => s.dataset === name)) this.dataset.add(new Option(name, name));
+    }
+    this.dataset.addEventListener('change', () => this.renderCards());
+
+    const mask = el('label', 'nx-mask-filter');
+    this.maskOnly = el('input');
+    this.maskOnly.type = 'checkbox';
+    this.maskOnly.addEventListener('change', () => this.renderCards());
+    mask.append(this.maskOnly, 'Mask3D only');
+
+    this.filters.append(this.search, this.dataset, mask);
   }
 
   renderCards() {
-    const scans = this.catalog.scans.filter(s => this.filter === 'all' || (this.filter === 'mask3d' ? s.mask3d : s.dataset === this.filter));
+    const query = this.search.value.trim().toLowerCase();
+    const terms = query ? query.split(/\s+/) : [];
+    const scans = this.catalog.scans.filter(s => {
+      if (this.dataset.value && s.dataset !== this.dataset.value) return false;
+      if (this.maskOnly.checked && !s.mask3d) return false;
+      const group = GROUPS.find(([key]) => key === s.groups?.[0])?.[1];
+      const searchable = [s.name, s.dataset, group, ...(s.tags || [])].join(' ').toLowerCase();
+      return terms.every(term => searchable.includes(term)) || s.scan.toLowerCase().includes(query);
+    });
+    this.count.textContent = scans.length + (scans.length === 1 ? ' scene' : ' scenes');
     const nodes = [];
     for (const [group, title] of GROUPS) {
-      const members = scans.filter(s => (s.groups || [])[0] === group);
+      const members = scans.filter(s => s.groups?.[0] === group);
       if (!members.length) continue;
-      nodes.push(el('h3', 'nx-group', title));
+      nodes.push(el('h4', 'nx-group', title));
       for (const s of members) nodes.push(this.card(s));
     }
+    if (!scans.length) {
+      const empty = el('div', 'nx-empty');
+      const clear = button('Clear filters', 'nx-tool');
+      clear.addEventListener('click', () => {
+        this.search.value = this.dataset.value = '';
+        this.maskOnly.checked = false;
+        this.renderCards();
+        this.search.focus();
+      });
+      empty.append(el('p', '', 'No matching scenes.'), clear);
+      nodes.push(empty);
+    }
     this.cards.replaceChildren(...nodes);
+    this.cards.scrollTop = this.cards.scrollLeft = 0;
+    if (!terms.length) this.revealScene();
+  }
+
+  revealScene() {
+    const card = this.cards.querySelector('.nx-card[aria-pressed=true]');
+    if (!card) return;
+    const list = this.cards.getBoundingClientRect(), item = card.getBoundingClientRect();
+    if (item.top < list.top || item.bottom > list.bottom) {
+      this.cards.scrollTop += item.top - list.top - (list.height - item.height) / 2;
+    }
+    if (item.left < list.left || item.right > list.right) {
+      this.cards.scrollLeft += item.left - list.left - (list.width - item.width) / 2;
+    }
   }
 
   card(s) {
@@ -1246,20 +1335,25 @@ class Explorer {
     if (s.mask3d) tags.append(el('span', 'nx-tag is-mask', s.mask3d.startsWith('zero-shot') ? 'Mask3D · zero-shot' : 'Mask3D'));
     for (const t of s.tags || []) tags.append(el('span', 'nx-tag', t));
     if (!s.geometry && !store.licensed.has(s.scan)) tags.append(el('span', 'nx-tag is-lock', s.official ? 'Your licensed file' : 'Restricted'));
-    text.append(tags);
-    b.append(img, text);
+    if (tags.childNodes.length) text.append(tags);
+    const check = el('span', 'nx-selected', '✓');
+    check.setAttribute('aria-hidden', 'true');
+    b.append(img, text, check);
     b.addEventListener('click', () => this.select(s.scan, {}));
     return b;
   }
 
   select(scan, state) {
     for (const c of this.cards.querySelectorAll('.nx-card')) c.setAttribute('aria-pressed', String(c.dataset.scan === scan));
+    this.revealScene();
     const e = this.entry(scan);
     this.title.replaceChildren(el('strong', '', e.name), el('span', '', e.dataset + (e.source ? ' · ' + e.source : '')));
     this.modeBar.replaceChildren();
     this.stepsBar.replaceChildren();
     this.legendSlot.replaceChildren();
-    this.note.textContent = '';
+    this.protocol.hidden = true;
+    this.protocol.open = false;
+    this.paper.hidden = true;
     this.viewer.open(scan, state.mode ? state : {...state, mode: e.mode || undefined});
   }
 
@@ -1268,8 +1362,8 @@ class Explorer {
     this.modeBar.replaceChildren();
     this.stepsBar.replaceChildren();
     this.legendSlot.replaceChildren();
-    this.status.textContent = 'This scan is not redistributable; load a licensed copy to explore it natively.';
-    this.note.textContent = '';
+    this.status.textContent = 'Load a licensed copy to explore this scan.';
+    this.protocol.hidden = true;
   }
 
   sync(d) {
@@ -1310,12 +1404,13 @@ class Explorer {
     [...this.stepsBar.querySelectorAll('.nx-step')].forEach((b, i) => b.setAttribute('aria-pressed', String(i === d.step)));
     this.paper.hidden = !(d.mode === 'similarity' && d.query.live);
     this.legendSlot.replaceChildren(legend(v));
-    this.note.textContent = note(v);
-    if (d.mode === 'similarity' && d.query.live) {
-      this.status.textContent = 'Query: display point ' + d.query.point.toLocaleString() + ' · cosine on ' + d.manifest.features.dimensions + '-D descriptors in ' + (d.query.ms || 0).toFixed(1) + ' ms';
-    } else if (d.mode === 'similarity') {
-      this.status.textContent = d.manifest.queries[d.query.saved].label + ' · click any surface to query it';
-    }
+    const description = note(v);
+    this.note.textContent = d.manifest.points.toLocaleString() + ' points. ' + description;
+    this.protocol.hidden = !description;
+    const replay = ['agile3d', 'parts', 'neighbor'].includes(d.mode);
+    if (replay) this.status.textContent = 'Choose a recorded click to replay.';
+    else if (d.mode === 'similarity' && d.query.live) this.status.textContent = 'Query updated. Click another surface to compare.';
+    else this.status.textContent = 'Click a surface to query similarity.';
   }
 }
 
