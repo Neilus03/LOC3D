@@ -6,7 +6,8 @@ const modelStyles = {
   Sonata: ['Sonata', 'sonata'],
   Concerto: ['Concerto', 'concerto'],
   Utonia: ['Utonia', 'utonia'],
-  Segment3D: ['Segment3D', 'segment3d']
+  Segment3D: ['Segment3D', 'segment3d'],
+  PointINS: ['PointINS', 'pointins']
 };
 
 function el(tag, className, text) {
@@ -135,8 +136,8 @@ function curve({metric, budgets, xTitle, ticks, series, defaultIndex, budgetLabe
 function openDetails() {
   const params = new URLSearchParams(location.search);
   for (const id of [location.hash.slice(1), params.get('result')]) {
-    const details = id && document.getElementById(id);
-    if (details?.matches('.rc-detail')) details.open = true;
+    const details = id && document.getElementById(id)?.closest('.rc-detail, .rc-transfer-detail');
+    if (details) details.open = true;
   }
 }
 
@@ -201,8 +202,15 @@ if (results) {
   controls.hidden = figure.hidden = false;
 
   const retrieval = results.querySelector('[data-rc-retrieval]');
+  const retrievalControls = results.querySelector('[data-rc-retrieval-controls]');
+  const budgetButtons = [...retrievalControls.querySelectorAll('button')];
+  const budgets = budgetButtons.map(b => b.textContent.trim());
   const panels = [];
-  const selectAcross = i => panels.forEach(panel => panel.select(i));
+  function selectAcross(index) {
+    panels.forEach(panel => panel.select(index));
+    budgetButtons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
+  }
+  budgetButtons.forEach((b, i) => b.addEventListener('click', () => selectAcross(i)));
   const datasets = [
     ['scannet', 'ScanNet', 'ScanNet-v2 validation'],
     ['s3dis', 'S3DIS', 'S3DIS Area 5'],
@@ -210,10 +218,10 @@ if (results) {
   ];
   for (const [key, title, split] of datasets) {
     const table = results.querySelector('[data-retrieval-table="' + key + '"] table');
-    const series = readSeries(table, ['LOC3D', 'Segment3D'], [2, 3, 4]);
+    const series = readSeries(table, ['LOC3D', 'Segment3D', 'PointINS'], [2, 3, 4]);
     const panel = curve({
-      metric: 'Object-weighted retrieval AP (%)', budgets: ['5', '10', '20'], xTitle: 'Positive clicks',
-      ticks: [70, 75, 80, 85, 90, 95], series, defaultIndex: 1,
+      metric: 'Object-weighted retrieval AP (%)', budgets, xTitle: 'Positive clicks',
+      ticks: [60, 70, 80, 90, 100], series, defaultIndex: 0,
       budgetLabel: n => n + ' clicks', onSelect: selectAcross
     });
     panels.push(panel);
@@ -222,10 +230,11 @@ if (results) {
       el('figcaption', '', split + ' · Frozen full-scene point retrieval · Main paper, Table 1.'));
     retrieval.append(card);
   }
-  retrieval.hidden = false;
+  retrievalControls.hidden = retrieval.hidden = false;
   window.addEventListener('hashchange', openDetails);
   window.addEventListener('popstate', restoreSupervision);
   for (const link of results.querySelectorAll('.rc-exact')) {
-    link.addEventListener('click', () => { document.getElementById(link.hash.slice(1)).open = true; });
+    const details = document.getElementById(link.hash.slice(1));
+    if (details?.matches('.rc-detail')) link.addEventListener('click', () => { details.open = true; });
   }
 }
