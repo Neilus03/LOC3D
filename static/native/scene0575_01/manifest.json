@@ -296,6 +296,142 @@
    ]
   ]
  },
+ "mask3d": {
+  "model": "LOC3D + Mask3D, fine-tuned on ScanNet-v2 train (full data, 600 epochs, equal backbone/decoder LR)",
+  "transfer": "in-domain (ScanNet-v2 validation scene)",
+  "checkpoint": "epoch_0600.pt",
+  "checkpoint_sha256": "abedc85a09d9d13f4f84637f2571446e4117c5aae193cc4e2a5b1ea4cc6199d1",
+  "pretraining": "LOC3D epoch 150",
+  "inference": "RGB + normals, 5 cm, per-scene BatchNorm statistics without update, 100 raw queries",
+  "receipt": "archive:loc3d_native_web_20261209/mask3d/scannet/scene0575_01/loc3d/epoch_0600/COMPLETE.json",
+  "vertex_order_verified": true,
+  "masks": 18,
+  "matched_to_annotations": 15,
+  "scores": [
+   0.9977,
+   0.9965,
+   0.9949,
+   0.994,
+   0.993,
+   0.988,
+   0.9878,
+   0.9872,
+   0.9846,
+   0.9831,
+   0.9795,
+   0.9793,
+   0.9777,
+   0.7167,
+   0.6897,
+   0.4518,
+   0.2692,
+   0.2646
+  ],
+  "display": "score >= 0.25, >= 100 vertices, greedy NMS at IoU 0.5, at most 20 masks; the higher score claims shared vertices",
+  "colors": "a mask matched to an annotated object (Hungarian, IoU >= 0.1) takes that object's k-means color; others get new colors",
+  "palette": [
+   [
+    150,
+    154,
+    160
+   ],
+   [
+    142,
+    53,
+    242
+   ],
+   [
+    49,
+    120,
+    224
+   ],
+   [
+    137,
+    242,
+    78
+   ],
+   [
+    215,
+    99,
+    242
+   ],
+   [
+    137,
+    242,
+    78
+   ],
+   [
+    242,
+    78,
+    96
+   ],
+   [
+    116,
+    66,
+    235
+   ],
+   [
+    142,
+    53,
+    242
+   ],
+   [
+    99,
+    234,
+    242
+   ],
+   [
+    224,
+    49,
+    164
+   ],
+   [
+    137,
+    242,
+    78
+   ],
+   [
+    49,
+    120,
+    224
+   ],
+   [
+    72,
+    224,
+    150
+   ],
+   [
+    92,
+    224,
+    116
+   ],
+   [
+    66,
+    71,
+    235
+   ],
+   [
+    121,
+    235,
+    66
+   ],
+   [
+    207,
+    224,
+    49
+   ],
+   [
+    199,
+    242,
+    99
+   ]
+  ],
+  "file": {
+   "file": "mask3d.u8",
+   "sha256": "558de6aa4ce43e9c4ee46c1c0b7f7198241ec2726382ac1cc96024857e42b32c",
+   "bytes": 201935
+  }
+ },
  "neighbor": {
   "clicks": [
    [

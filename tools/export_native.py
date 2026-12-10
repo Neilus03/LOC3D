@@ -436,9 +436,15 @@ def mask_layer(masks, scores, base, meta):
     matched = {int(r): int(c) for r, c in zip(a, b) if iou[r, c] >= .1}
     # A matched mask takes the colour of the k-means cluster aligned with the same annotated object.
     extra = golden(len(objects) + len(kept), phase=.12)[len(objects):]
+    def object_color(c):
+        # The k-means cluster most of the object's points belong to (gallery clusters are not numbered like objects).
+        ids = base["kmeans"][objects[c]]
+        ids = ids[ids > 0]
+        return base["palette"][int(np.bincount(ids).argmax()) - 1] if len(ids) else None
     palette = [list(GRAY)]
     for r in range(len(kept)):
-        palette.append([int(v) for v in (base["palette"][matched[r]] if r in matched else extra[r])])
+        color = object_color(matched[r]) if r in matched else None
+        palette.append([int(v) for v in (color if color is not None else extra[r])])
     meta.update(masks=len(kept), matched_to_annotations=len(matched), scores=[round(float(scores[i]), 4) for i in kept],
                 display="score >= 0.25, >= 100 vertices, greedy NMS at IoU 0.5, at most 20 masks; the higher score claims shared vertices",
                 colors="a mask matched to an annotated object (Hungarian, IoU >= 0.1) takes that object's k-means color; others get new colors")

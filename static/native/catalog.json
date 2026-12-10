@@ -20,11 +20,12 @@
    "geometry": true,
    "layers": [
     "kmeans",
+    "mask3d",
     "pca",
     "rgb",
     "similarity"
    ],
-   "mask3d": null,
+   "mask3d": "in-domain (ScanNet-v2 validation scene)",
    "xyz_sha256": "72ccf15f3f5f2739d6157b97338e82cff76c9b06a2ee90884a5b5d1e20befda5",
    "official": {
     "file": "scene0616_00_vh_clean_2.ply",
@@ -157,11 +158,12 @@
    "geometry": true,
    "layers": [
     "kmeans",
+    "mask3d",
     "pca",
     "rgb",
     "similarity"
    ],
-   "mask3d": null,
+   "mask3d": "in-domain (ScanNet-v2 validation scene)",
    "xyz_sha256": "0d8c1ccf8d61052afa1874b67074b193369dc0a61e454f40a6e7e9ba9f2eb5ce",
    "official": {
     "file": "scene0187_01_vh_clean_2.ply",
@@ -186,11 +188,12 @@
    "geometry": true,
    "layers": [
     "kmeans",
+    "mask3d",
     "pca",
     "rgb",
     "similarity"
    ],
-   "mask3d": null,
+   "mask3d": "in-domain (ScanNet-v2 validation scene)",
    "xyz_sha256": "a17e66402a1dd576a3198cac9db0c250ba57950804f682461411ffeb28ae239c",
    "official": {
     "file": "scene0217_00_vh_clean_2.ply",
@@ -215,11 +218,12 @@
    "geometry": true,
    "layers": [
     "kmeans",
+    "mask3d",
     "pca",
     "rgb",
     "similarity"
    ],
-   "mask3d": null,
+   "mask3d": "in-domain (ScanNet-v2 validation scene)",
    "xyz_sha256": "95c20b97c10cb3a1f0bbe094754ddd31b5c0479668fe3a9ae142723d9dd2e902",
    "official": {
     "file": "scene0355_00_vh_clean_2.ply",
@@ -244,11 +248,12 @@
    "geometry": true,
    "layers": [
     "kmeans",
+    "mask3d",
     "pca",
     "rgb",
     "similarity"
    ],
-   "mask3d": null,
+   "mask3d": "in-domain (ScanNet-v2 validation scene)",
    "xyz_sha256": "7802a5a84f938a625c3e793d112fb81a28547256e93b79a245b2ba808f192261",
    "official": {
     "file": "scene0549_01_vh_clean_2.ply",
@@ -275,12 +280,13 @@
    "geometry": true,
    "layers": [
     "kmeans",
+    "mask3d",
     "neighbor",
     "pca",
     "rgb",
     "similarity"
    ],
-   "mask3d": null,
+   "mask3d": "in-domain (ScanNet-v2 validation scene)",
    "xyz_sha256": "b0d1610426263d3ca7a89b528579b0ba1ec43a860a45188942da05e2af1c39d8",
    "official": {
     "file": "scene0575_01_vh_clean_2.ply",
@@ -530,11 +536,12 @@
    "layers": [
     "agile3d",
     "kmeans",
+    "mask3d",
     "pca",
     "rgb",
     "similarity"
    ],
-   "mask3d": null,
+   "mask3d": "in-domain (ScanNet-v2 validation scene)",
    "xyz_sha256": "7ab96f0fe1f2bd31cf2b64a5e04ee14cefd0162d5240c246b4771c8d1fa0b6a9",
    "official": {
     "file": "scene0651_02_vh_clean_2.ply",
@@ -562,11 +569,12 @@
    "layers": [
     "agile3d",
     "kmeans",
+    "mask3d",
     "pca",
     "rgb",
     "similarity"
    ],
-   "mask3d": null,
+   "mask3d": "in-domain (ScanNet-v2 validation scene)",
    "xyz_sha256": "027845b7fcb7e0c53f4e44d79f5c512b3535ff67b4e519beea72a0e872dc0086",
    "official": {
     "file": "scene0704_00_vh_clean_2.ply",
@@ -594,11 +602,12 @@
    "layers": [
     "agile3d",
     "kmeans",
+    "mask3d",
     "pca",
     "rgb",
     "similarity"
    ],
-   "mask3d": null,
+   "mask3d": "in-domain (ScanNet-v2 validation scene)",
    "xyz_sha256": "38696907f8ce25a86d33e7179c3aeffc0633840c376fb1b2ceb6bc4ec46d58d1",
    "official": {
     "file": "scene0488_01_vh_clean_2.ply",
@@ -626,11 +635,12 @@
    "layers": [
     "agile3d",
     "kmeans",
+    "mask3d",
     "pca",
     "rgb",
     "similarity"
    ],
-   "mask3d": null,
+   "mask3d": "in-domain (ScanNet-v2 validation scene)",
    "xyz_sha256": "0bd361d7c67285c5f43fe22aeed2fca80f595dd7c78f51107bc9f83da54f6d92",
    "official": {
     "file": "scene0549_00_vh_clean_2.ply",
@@ -657,12 +667,13 @@
    "geometry": true,
    "layers": [
     "kmeans",
+    "mask3d",
     "parts",
     "pca",
     "rgb",
     "similarity"
    ],
-   "mask3d": null,
+   "mask3d": "in-domain (ScanNet-v2 validation scene)",
    "xyz_sha256": "9cec60e56f8b2a9539d5e5e926ea49f77d2a7c549c69e3d80228fa9b439c82c9",
    "official": {
     "file": "scene0378_00_vh_clean_2.ply",
@@ -689,12 +700,13 @@
    "geometry": true,
    "layers": [
     "kmeans",
+    "mask3d",
     "parts",
     "pca",
     "rgb",
     "similarity"
    ],
-   "mask3d": null,
+   "mask3d": "in-domain (ScanNet-v2 validation scene)",
    "xyz_sha256": "ce037131e8fecfba629e1aeebf720da65edab856b0a15e079d1e6e0e4a356965",
    "official": {
     "file": "scene0278_00_vh_clean_2.ply",
@@ -721,12 +733,13 @@
    "geometry": true,
    "layers": [
     "kmeans",
+    "mask3d",
     "parts",
     "pca",
     "rgb",
     "similarity"
    ],
-   "mask3d": null,
+   "mask3d": "in-domain (ScanNet-v2 validation scene)",
    "xyz_sha256": "5c6851ac39222d222d733eb3be4250888af777bef01fba533b21762f098ccc3f",
    "official": {
     "file": "scene0316_00_vh_clean_2.ply",

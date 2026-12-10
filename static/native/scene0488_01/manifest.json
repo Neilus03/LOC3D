@@ -290,6 +290,148 @@
   "elevation": 55,
   "zmax": 2.01556134223938
  },
+ "mask3d": {
+  "model": "LOC3D + Mask3D, fine-tuned on ScanNet-v2 train (full data, 600 epochs, equal backbone/decoder LR)",
+  "transfer": "in-domain (ScanNet-v2 validation scene)",
+  "checkpoint": "epoch_0600.pt",
+  "checkpoint_sha256": "abedc85a09d9d13f4f84637f2571446e4117c5aae193cc4e2a5b1ea4cc6199d1",
+  "pretraining": "LOC3D epoch 150",
+  "inference": "RGB + normals, 5 cm, per-scene BatchNorm statistics without update, 100 raw queries",
+  "receipt": "archive:loc3d_native_web_20261209/mask3d/scannet/scene0488_01/loc3d/epoch_0600/COMPLETE.json",
+  "vertex_order_verified": true,
+  "masks": 19,
+  "matched_to_annotations": 15,
+  "scores": [
+   0.9813,
+   0.9733,
+   0.97,
+   0.9568,
+   0.9566,
+   0.9411,
+   0.9335,
+   0.9331,
+   0.9119,
+   0.9114,
+   0.8814,
+   0.8814,
+   0.8593,
+   0.8586,
+   0.8204,
+   0.8031,
+   0.7778,
+   0.7268,
+   0.2566
+  ],
+  "display": "score >= 0.25, >= 100 vertices, greedy NMS at IoU 0.5, at most 20 masks; the higher score claims shared vertices",
+  "colors": "a mask matched to an annotated object (Hungarian, IoU >= 0.1) takes that object's k-means color; others get new colors",
+  "palette": [
+   [
+    150,
+    154,
+    160
+   ],
+   [
+    218,
+    235,
+    66
+   ],
+   [
+    202,
+    66,
+    235
+   ],
+   [
+    235,
+    195,
+    66
+   ],
+   [
+    235,
+    103,
+    66
+   ],
+   [
+    66,
+    225,
+    235
+   ],
+   [
+    235,
+    66,
+    232
+   ],
+   [
+    66,
+    235,
+    188
+   ],
+   [
+    235,
+    66,
+    85
+   ],
+   [
+    127,
+    235,
+    66
+   ],
+   [
+    183,
+    235,
+    66
+   ],
+   [
+    66,
+    134,
+    235
+   ],
+   [
+    66,
+    77,
+    235
+   ],
+   [
+    235,
+    66,
+    176
+   ],
+   [
+    66,
+    235,
+    96
+   ],
+   [
+    235,
+    66,
+    170
+   ],
+   [
+    145,
+    66,
+    235
+   ],
+   [
+    235,
+    201,
+    66
+   ],
+   [
+    151,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    102
+   ]
+  ],
+  "file": {
+   "file": "mask3d.u8",
+   "sha256": "4dbc15f749901c2a2071ffd5c1c20155c5930b4c080f61377bc8af6902cfac1f",
+   "bytes": 109452
+  }
+ },
  "agile3d": {
   "label": "Kitchen cabinets",
   "object_id": 19,

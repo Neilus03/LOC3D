@@ -308,6 +308,154 @@
   "elevation": 55,
   "zmax": 1.9642871618270874
  },
+ "mask3d": {
+  "model": "LOC3D + Mask3D, fine-tuned on ScanNet-v2 train (full data, 600 epochs, equal backbone/decoder LR)",
+  "transfer": "in-domain (ScanNet-v2 validation scene)",
+  "checkpoint": "epoch_0600.pt",
+  "checkpoint_sha256": "abedc85a09d9d13f4f84637f2571446e4117c5aae193cc4e2a5b1ea4cc6199d1",
+  "pretraining": "LOC3D epoch 150",
+  "inference": "RGB + normals, 5 cm, per-scene BatchNorm statistics without update, 100 raw queries",
+  "receipt": "archive:loc3d_native_web_20261209/mask3d/scannet/scene0549_00/loc3d/epoch_0600/COMPLETE.json",
+  "vertex_order_verified": true,
+  "masks": 20,
+  "matched_to_annotations": 17,
+  "scores": [
+   0.9937,
+   0.9932,
+   0.9926,
+   0.9917,
+   0.9858,
+   0.984,
+   0.9826,
+   0.9817,
+   0.9811,
+   0.9798,
+   0.968,
+   0.9663,
+   0.9626,
+   0.9499,
+   0.8555,
+   0.8334,
+   0.7297,
+   0.6375,
+   0.6191,
+   0.5855
+  ],
+  "display": "score >= 0.25, >= 100 vertices, greedy NMS at IoU 0.5, at most 20 masks; the higher score claims shared vertices",
+  "colors": "a mask matched to an annotated object (Hungarian, IoU >= 0.1) takes that object's k-means color; others get new colors",
+  "palette": [
+   [
+    150,
+    154,
+    160
+   ],
+   [
+    235,
+    66,
+    232
+   ],
+   [
+    202,
+    66,
+    235
+   ],
+   [
+    145,
+    66,
+    235
+   ],
+   [
+    235,
+    66,
+    85
+   ],
+   [
+    66,
+    235,
+    153
+   ],
+   [
+    218,
+    235,
+    66
+   ],
+   [
+    66,
+    169,
+    235
+   ],
+   [
+    66,
+    225,
+    235
+   ],
+   [
+    235,
+    195,
+    66
+   ],
+   [
+    66,
+    77,
+    235
+   ],
+   [
+    235,
+    66,
+    176
+   ],
+   [
+    66,
+    235,
+    188
+   ],
+   [
+    235,
+    103,
+    66
+   ],
+   [
+    127,
+    235,
+    66
+   ],
+   [
+    92,
+    235,
+    66
+   ],
+   [
+    235,
+    138,
+    66
+   ],
+   [
+    235,
+    66,
+    79
+   ],
+   [
+    235,
+    66,
+    141
+   ],
+   [
+    177,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    226
+   ]
+  ],
+  "file": {
+   "file": "mask3d.u8",
+   "sha256": "9e6c9e5da5f15d532a48cb7a482daf05b6b87aef773af43c7b59a13354df488c",
+   "bytes": 161973
+  }
+ },
  "agile3d": {
   "label": "Sofa",
   "object_id": 2,

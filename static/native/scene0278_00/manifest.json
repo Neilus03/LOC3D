@@ -266,6 +266,130 @@
   "elevation": 55,
   "zmax": 2.008122444152832
  },
+ "mask3d": {
+  "model": "LOC3D + Mask3D, fine-tuned on ScanNet-v2 train (full data, 600 epochs, equal backbone/decoder LR)",
+  "transfer": "in-domain (ScanNet-v2 validation scene)",
+  "checkpoint": "epoch_0600.pt",
+  "checkpoint_sha256": "abedc85a09d9d13f4f84637f2571446e4117c5aae193cc4e2a5b1ea4cc6199d1",
+  "pretraining": "LOC3D epoch 150",
+  "inference": "RGB + normals, 5 cm, per-scene BatchNorm statistics without update, 100 raw queries",
+  "receipt": "archive:loc3d_native_web_20261209/mask3d/scannet/scene0278_00/loc3d/epoch_0600/COMPLETE.json",
+  "vertex_order_verified": true,
+  "masks": 16,
+  "matched_to_annotations": 9,
+  "scores": [
+   0.9917,
+   0.9694,
+   0.9657,
+   0.9578,
+   0.9493,
+   0.9477,
+   0.9394,
+   0.9337,
+   0.9004,
+   0.897,
+   0.8385,
+   0.7693,
+   0.7431,
+   0.7172,
+   0.5842,
+   0.2868
+  ],
+  "display": "score >= 0.25, >= 100 vertices, greedy NMS at IoU 0.5, at most 20 masks; the higher score claims shared vertices",
+  "colors": "a mask matched to an annotated object (Hungarian, IoU >= 0.1) takes that object's k-means color; others get new colors",
+  "palette": [
+   [
+    150,
+    154,
+    160
+   ],
+   [
+    235,
+    66,
+    176
+   ],
+   [
+    218,
+    235,
+    66
+   ],
+   [
+    66,
+    225,
+    235
+   ],
+   [
+    66,
+    225,
+    235
+   ],
+   [
+    156,
+    235,
+    66
+   ],
+   [
+    235,
+    66,
+    205
+   ],
+   [
+    145,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    96
+   ],
+   [
+    235,
+    66,
+    85
+   ],
+   [
+    66,
+    235,
+    67
+   ],
+   [
+    218,
+    235,
+    66
+   ],
+   [
+    66,
+    163,
+    235
+   ],
+   [
+    66,
+    77,
+    235
+   ],
+   [
+    208,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    159
+   ],
+   [
+    235,
+    109,
+    66
+   ]
+  ],
+  "file": {
+   "file": "mask3d.u8",
+   "sha256": "c26ecfb77bdf76b6ea6f6f4006b5564ee1454897609ff1119853e6e8e05ba074",
+   "bytes": 77020
+  }
+ },
  "parts": {
   "states": [
    {

@@ -271,5 +271,135 @@
     1.7017478555440904
    ]
   ]
+ },
+ "mask3d": {
+  "model": "LOC3D + Mask3D, fine-tuned on ScanNet-v2 train (full data, 600 epochs, equal backbone/decoder LR)",
+  "transfer": "in-domain (ScanNet-v2 validation scene)",
+  "checkpoint": "epoch_0600.pt",
+  "checkpoint_sha256": "abedc85a09d9d13f4f84637f2571446e4117c5aae193cc4e2a5b1ea4cc6199d1",
+  "pretraining": "LOC3D epoch 150",
+  "inference": "RGB + normals, 5 cm, per-scene BatchNorm statistics without update, 100 raw queries",
+  "receipt": "archive:loc3d_native_web_20261209/mask3d/scannet/scene0355_00/loc3d/epoch_0600/COMPLETE.json",
+  "vertex_order_verified": true,
+  "masks": 17,
+  "matched_to_annotations": 11,
+  "scores": [
+   0.9977,
+   0.9966,
+   0.9953,
+   0.9952,
+   0.9952,
+   0.995,
+   0.9935,
+   0.9932,
+   0.9922,
+   0.9914,
+   0.9871,
+   0.945,
+   0.8707,
+   0.8577,
+   0.8533,
+   0.8491,
+   0.6908
+  ],
+  "display": "score >= 0.25, >= 100 vertices, greedy NMS at IoU 0.5, at most 20 masks; the higher score claims shared vertices",
+  "colors": "a mask matched to an annotated object (Hungarian, IoU >= 0.1) takes that object's k-means color; others get new colors",
+  "palette": [
+   [
+    150,
+    154,
+    160
+   ],
+   [
+    72,
+    224,
+    150
+   ],
+   [
+    224,
+    188,
+    72
+   ],
+   [
+    224,
+    49,
+    164
+   ],
+   [
+    78,
+    178,
+    242
+   ],
+   [
+    99,
+    234,
+    242
+   ],
+   [
+    215,
+    99,
+    242
+   ],
+   [
+    72,
+    224,
+    150
+   ],
+   [
+    224,
+    49,
+    164
+   ],
+   [
+    78,
+    178,
+    242
+   ],
+   [
+    242,
+    95,
+    53
+   ],
+   [
+    224,
+    49,
+    164
+   ],
+   [
+    66,
+    235,
+    67
+   ],
+   [
+    235,
+    66,
+    114
+   ],
+   [
+    66,
+    163,
+    235
+   ],
+   [
+    212,
+    235,
+    66
+   ],
+   [
+    208,
+    66,
+    235
+   ],
+   [
+    66,
+    235,
+    159
+   ]
+  ],
+  "file": {
+   "file": "mask3d.u8",
+   "sha256": "46a2b7f30606a95464323a56caf6311f0a00fe15bcadf02e660834f7c593595f",
+   "bytes": 136135
+  }
  }
 }
