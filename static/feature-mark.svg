@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 33">
+  <!-- Point-cloud cube shaded with the teaser's Feature PCA palette. -->
+  <defs>
+    <linearGradient id="top" gradientUnits="userSpaceOnUse" x1="8" y1="12" x2="22" y2="5">
+      <stop offset="0" stop-color="#7458a6"/>
+      <stop offset=".46" stop-color="#7458a6"/>
+      <stop offset=".8" stop-color="#b26e2b"/>
+      <stop offset="1" stop-color="#b26e2b"/>
+    </linearGradient>
+    <linearGradient id="left" gradientUnits="userSpaceOnUse" x1="4" y1="13" x2="14" y2="25">
+      <stop offset="0" stop-color="#4461a4"/>
+      <stop offset=".38" stop-color="#4461a4"/>
+      <stop offset=".71" stop-color="#0f7f83"/>
+      <stop offset="1" stop-color="#0f7f83"/>
+    </linearGradient>
+    <linearGradient id="right" gradientUnits="userSpaceOnUse" x1="19" y1="29" x2="29" y2="12">
+      <stop offset="0" stop-color="#0f7f83"/>
+      <stop offset=".34" stop-color="#0f7f83"/>
+      <stop offset=".58" stop-color="#5c8031"/>
+      <stop offset=".85" stop-color="#5c8031"/>
+      <stop offset="1" stop-color="#b26e2b"/>
+    </linearGradient>
+  </defs>
+  <g fill="url(#top)">
+    <circle cx="16.00" cy="3.00" r="1.25"/>
+    <circle cx="13.35" cy="4.50" r="1.25"/>
+    <circle cx="10.70" cy="6.00" r="1.25"/>
+    <circle cx="8.05" cy="7.50" r="1.25"/>
+    <circle cx="5.40" cy="9.00" r="1.25"/>
+    <circle cx="18.65" cy="4.50" r="1.25"/>
+    <circle cx="16.00" cy="6.00" r="1.25"/>
+    <circle cx="13.35" cy="7.50" r="1.25"/>
+    <circle cx="10.70" cy="9.00" r="1.25"/>
+    <circle cx="8.05" cy="10.50" r="1.25"/>
+    <circle cx="21.30" cy="6.00" r="1.25"/>
+    <circle cx="18.65" cy="7.50" r="1.25"/>
+    <circle cx="16.00" cy="9.00" r="1.25"/>
+    <circle cx="13.35" cy="10.50" r="1.25"/>
+    <circle cx="10.70" cy="12.00" r="1.25"/>
+    <circle cx="23.95" cy="7.50" r="1.25"/>
+    <circle cx="21.30" cy="9.00" r="1.25"/>
+    <circle cx="18.65" cy="10.50" r="1.25"/>
+    <circle cx="16.00" cy="12.00" r="1.25"/>
+    <circle cx="13.35" cy="13.50" r="1.25"/>
+    <circle cx="26.60" cy="9.00" r="1.25"/>
+    <circle cx="23.95" cy="10.50" r="1.25"/>
+    <circle cx="21.30" cy="12.00" r="1.25"/>
+    <circle cx="18.65" cy="13.50" r="1.25"/>
+    <circle cx="16.00" cy="15.00" r="1.25"/>
+  </g>
+  <g fill="url(#left)">
+    <circle cx="3.00" cy="10.50" r="1.25"/>
+    <circle cx="3.00" cy="13.50" r="1.25"/>
+    <circle cx="3.00" cy="16.50" r="1.25"/>
+    <circle cx="3.00" cy="19.50" r="1.25"/>
+    <circle cx="3.00" cy="22.50" r="1.25"/>
+    <circle cx="5.65" cy="12.00" r="1.25"/>
+    <circle cx="5.65" cy="15.00" r="1.25"/>
+    <circle cx="5.65" cy="18.00" r="1.25"/>
+    <circle cx="5.65" cy="21.00" r="1.25"/>
+    <circle cx="5.65" cy="24.00" r="1.25"/>
+    <circle cx="8.30" cy="13.50" r="1.25"/>
+    <circle cx="8.30" cy="16.50" r="1.25"/>
+    <circle cx="8.30" cy="19.50" r="1.25"/>
+    <circle cx="8.30" cy="22.50" r="1.25"/>
+    <circle cx="8.30" cy="25.50" r="1.25"/>
+    <circle cx="10.95" cy="15.00" r="1.25"/>
+    <circle cx="10.95" cy="18.00" r="1.25"/>
+    <circle cx="10.95" cy="21.00" r="1.25"/>
+    <circle cx="10.95" cy="24.00" r="1.25"/>
+    <circle cx="10.95" cy="27.00" r="1.25"/>
+    <circle cx="13.60" cy="16.50" r="1.25"/>
+    <circle cx="13.60" cy="19.50" r="1.25"/>
+    <circle cx="13.60" cy="22.50" r="1.25"/>
+    <circle cx="13.60" cy="25.50" r="1.25"/>
+    <circle cx="13.60" cy="28.50" r="1.25"/>
+  </g>
+  <g fill="url(#right)">
+    <circle cx="18.60" cy="16.40" r="1.25"/>
+    <circle cx="18.60" cy="19.40" r="1.25"/>
+    <circle cx="18.60" cy="22.40" r="1.25"/>
+    <circle cx="18.60" cy="25.40" r="1.25"/>
+    <circle cx="18.60" cy="28.40" r="1.25"/>
+    <circle cx="21.25" cy="14.90" r="1.25"/>
+    <circle cx="21.25" cy="17.90" r="1.25"/>
+    <circle cx="21.25" cy="20.90" r="1.25"/>
+    <circle cx="21.25" cy="23.90" r="1.25"/>
+    <circle cx="21.25" cy="26.90" r="1.25"/>
+    <circle cx="23.90" cy="13.40" r="1.25"/>
+    <circle cx="23.90" cy="16.40" r="1.25"/>
+    <circle cx="23.90" cy="19.40" r="1.25"/>
+    <circle cx="23.90" cy="22.40" r="1.25"/>
+    <circle cx="23.90" cy="25.40" r="1.25"/>
+    <circle cx="26.55" cy="11.90" r="1.25"/>
+    <circle cx="26.55" cy="14.90" r="1.25"/>
+    <circle cx="26.55" cy="17.90" r="1.25"/>
+    <circle cx="26.55" cy="20.90" r="1.25"/>
+    <circle cx="26.55" cy="23.90" r="1.25"/>
+    <circle cx="29.20" cy="10.40" r="1.25"/>
+    <circle cx="29.20" cy="13.40" r="1.25"/>
+    <circle cx="29.20" cy="16.40" r="1.25"/>
+    <circle cx="29.20" cy="19.40" r="1.25"/>
+    <circle cx="29.20" cy="22.40" r="1.25"/>
+  </g>
+</svg>
