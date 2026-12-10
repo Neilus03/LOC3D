@@ -169,7 +169,7 @@ h1,h2,h3{line-height:1.12}
 .film-status { margin:0; color:var(--muted); font-size:.82rem }
 .film-status:not(:empty) { margin-top:.4rem }
 @media(max-width:640px){.film-chapters > div{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.abstract-text{font-size:clamp(1rem,1.12vw,1.075rem);line-height:1.68;color:var(--ink)}
+.abstract-text{font-size:clamp(1rem,1.12vw,1.075rem);line-height:1.68;color:var(--ink);text-align:justify;text-align-last:justify;hyphens:auto}
 .notes-grid{display:grid;grid-template-columns:1.3fr .9fr;gap:clamp(30px,5vw,85px)}
 .notes-grid h2{font-size:clamp(1.45rem,2vw,2rem)}
 .citation{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
