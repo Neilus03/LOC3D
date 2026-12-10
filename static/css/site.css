@@ -2,7 +2,6 @@
 :root {
   color-scheme:light;
   --surface:#fff; --ink:#171717; --muted:#565656; --line:#d8d8d8; --tint:#f5f5f5;
-  --wordmark-ink:#5842bd;
   --control-border:#b7b7b7; --hover:#ebebeb; --primary-hover:#383838; --accent:var(--ink);
   --page-max-width:1640px; --page-gutter:clamp(16px,2.5vw,56px);
   font:16px/1.5 Inter,Arial,sans-serif; scroll-padding-top:70px;
@@ -11,7 +10,6 @@
 :root[data-theme="dark"] {
   color-scheme:dark;
   --surface:#171717; --ink:#f8f8f8; --muted:#bebebe; --line:#414141; --tint:#232323;
-  --wordmark-ink:#bbaaff;
   --control-border:#636363; --hover:#303030; --primary-hover:#dedede;
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -58,9 +56,17 @@ h1,h2,h3{line-height:1.12}
 .title-block h1 { margin:0; font-weight:600; text-wrap:balance }
 .project-name {
   display:block; width:fit-content; position:relative; margin:auto; padding-right:.075em;
-  color:var(--wordmark-ink); font-size:clamp(4.6rem,9vw,8.4rem); line-height:1;
+  font-size:clamp(4.6rem,9vw,8.4rem); line-height:1;
   font-weight:820; letter-spacing:-.052em;
 }
+/* Sampled from the teaser room's Feature PCA export (scene0616_00). */
+.feature-letter:nth-child(1) { --feature-tone:#7458a6 }
+.feature-letter:nth-child(2) { --feature-tone:#4461a4 }
+.feature-letter:nth-child(3) { --feature-tone:#0f7f83 }
+.feature-letter:nth-child(4) { --feature-tone:#5c8031 }
+.feature-letter:nth-child(5) { --feature-tone:#b26e2b }
+.feature-letter { color:var(--feature-tone) }
+:root[data-theme="dark"] .feature-letter { color:color-mix(in oklab,var(--feature-tone) 72%,white) }
 .title-colon { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 .paper-title { display:block; max-width:36ch; margin:1.15rem auto 0; font-size:clamp(1.7rem,2.85vw,2.65rem); line-height:1.15; letter-spacing:-.041em }
 .tldr { max-width:60ch; margin:1rem auto 0; color:var(--muted); font-size:clamp(1rem,1.32vw,1.18rem); line-height:1.52; text-wrap:balance }
@@ -233,7 +239,6 @@ dialog::backdrop{background:#000b}
  .hero-actions>a{grid-column:span 3;padding:.55rem .3rem;font-size:.8125rem;gap:.38rem}
 }
 @media(max-width:359px){.mast .brand img{display:none}}
-@media(forced-colors:active){.project-name{color:CanvasText;background:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important}}
 .film-note button{padding:0;background:transparent;border:0;color:var(--accent);text-decoration:underline;text-underline-offset:.17em;font:inherit;font-weight:600}
 
