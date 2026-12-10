@@ -81,9 +81,9 @@ h1,h2,h3{line-height:1.12}
   .feature-letter:nth-child(5) { --feature-tone:var(--feature-amber); --feature-prev:var(--feature-green) }
   .feature-letter {
     background-image:linear-gradient(108deg,
-      color-mix(in oklab,var(--feature-tone) 65%,var(--feature-prev,var(--feature-tone))),
+      color-mix(in oklab,var(--feature-tone) 57.5%,var(--feature-prev,var(--feature-tone))),
       var(--feature-tone) 48%,
-      color-mix(in oklab,var(--feature-tone) 65%,var(--feature-next,var(--feature-tone))));
+      color-mix(in oklab,var(--feature-tone) 57.5%,var(--feature-next,var(--feature-tone))));
     -webkit-background-clip:text;
     background-clip:text;
     color:transparent;
