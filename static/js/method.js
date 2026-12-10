@@ -135,8 +135,8 @@ function legend(mode) {
   const g = $('lm-legend'); g.textContent = '';
   if (mode === 'rgb') return;
   const items = mode === 'member'
-    ? [[PAL.R, 'seat ℳ₁ (also in ℳ₂)'], [PAL.Q, 'chair ℳ₂'], [PAL.M, 'other proposals'], [PAL.unknown, 'unknown']]
-    : [[mode === 'sel1' ? PAL.R : PAL.Q, mode === 'sel1' ? 'positives: inside R = ℳ₁' : 'positives: inside R = ℳ₂'], [PAL.known, 'negative candidates: Kᵥ ∖ R'], [PAL.unknown, 'unknown: never sampled']];
+    ? [[PAL.R, 'seat ℳ₁'], [PAL.Q, 'chair ℳ₂'], [PAL.M, 'other masks'], [PAL.unknown, 'unknown']]
+    : [[mode === 'sel1' ? PAL.R : PAL.Q, 'positives'], [PAL.known, 'negative candidates'], [PAL.unknown, 'unknown']];
   items.forEach(([c, t], i) => {
     const x = mode === 'member' ? (i % 2 ? 870 : 752) : 752, y = mode === 'member' ? 258 + Math.floor(i / 2) * 15 : 250 + i * 13;
     mk('circle', { class: 'lm-sw', cx: x + 4, cy: y - 3.5, r: 4, fill: c }, g);
@@ -148,10 +148,9 @@ function setZ(f) {
   for (const k in zVals) { const z = zVals[k]; z.cells.forEach((c, i) => { const v = Math.min(1, Math.max(0, ((z.init[i] * (1 - f) + z.fin[i] * f) + .26) / .52)); c.style.fill = `hsl(${z.hue} 70% ${Math.round(92 - 56 * v)}%)`; }); }
 }
 function ctext(mode) {
-  const cos = 'cos(<tspan class="m">z</tspan><tspan class="sb m" dy="3">A</tspan><tspan dy="-3">, </tspan><tspan class="m">z</tspan><tspan class="sb m" dy="3">x</tspan><tspan dy="-3">)</tspan>';
-  $('lm-ctext').innerHTML = mode === 'm1' ? '<tspan class="lm-ph1">pairs from ℳ₁ (seat): pull B, push C and D</tspan>'
-    : mode === 'm2' ? '<tspan class="lm-ph2">pairs from ℳ₂ (chair): pull C, push D</tspan>'
-    : `${cos}<tspan>, ${mode === 'e150' ? 'after pretraining (epoch 150)' : mode === 'move' ? 'initial weights → epoch 150' : 'initial weights'}</tspan>`;
+  $('lm-ctext').innerHTML = mode === 'm1' ? '<tspan class="lm-ph1">Seat mask pairs</tspan>'
+    : mode === 'm2' ? '<tspan class="lm-ph2">Whole-chair mask pairs</tspan>'
+    : `Cosine to A · ${mode === 'e150' ? 'Epoch 150' : mode === 'move' ? 'Before → after' : 'Initial weights'}`;
 }
 // f = 0: the run's initial weights, f = 1: epoch 150 (both measured; in between is a crossfade)
 function setSim(f, label) {

@@ -8,7 +8,7 @@
 <link rel="stylesheet" href="static/css/site.css?v=20261210-abstract2">
 <link rel="stylesheet" href="static/css/studies.css"><link rel="stylesheet" href="static/css/evidence.css"><link rel="stylesheet" href="static/css/method.css"><link rel="stylesheet" href="static/css/native.css?v=20261209-sim05b">
 <script src="static/js/site.js" defer></script>
-<script type="module" src="static/js/studies.js?v=20261209-sim05b"></script><script src="static/js/evidence.js" defer></script><script src="static/js/method.js" defer></script><script type="module" src="static/js/native.js?v=20261209-sim05b"></script></head>
+<script type="module" src="static/js/studies.js?v=20261209-sim05b"></script><script src="static/js/evidence.js" defer></script><script src="static/js/method.js?v=20261210-labels" defer></script><script type="module" src="static/js/native.js?v=20261209-sim05b"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wide mast-inner">
 <a class="brand" href="#main" aria-label="LOC3D home"><img width="32" height="32" src="static/mark.svg" alt="">LOC3D</a>
@@ -92,9 +92,9 @@
 <linearGradient id="lm-cmap" x1="0" x2="1"><stop offset="0" stop-color="#1e3555"/><stop offset=".3" stop-color="#6f8fa8"/><stop offset=".5" stop-color="#efe3c2"/><stop offset=".75" stop-color="#e59a5b"/><stop offset="1" stop-color="#b8322a"/></linearGradient>
 </defs>
 
-<text class="lm-h" x="14" y="28">(a) Perceptual grouping from synthetic views</text>
+<text class="lm-h" x="14" y="28">(a) From masks to 3D</text>
 <g data-step="1">
-<text class="lm-cap" x="138" y="52" text-anchor="middle">rendered RGB-D view <tspan class="m">v</tspan>, known camera</text>
+<text class="lm-cap" x="138" y="52" text-anchor="middle">Rendered RGB-D</text>
 <rect class="lm-frame" x="20" y="72" width="236" height="133" rx="6"/>
 <image id="lm-rgb" data-src="static/method/view.webp" x="20" y="72" width="236" height="133" clip-path="url(#lm-clip-v)" preserveAspectRatio="none"/>
 <rect id="lm-wipe" class="lm-wipe" x="19" y="71" width="238" height="135"/>
@@ -104,10 +104,8 @@
 <rect class="lm-cropbox" x="143" y="150.9" width="80.4" height="53.8" rx="1.5"/>
 <path class="lm-arrow" id="lm-a1" d="M259 139H291"/>
 <g class="lm-node" id="lm-sam"><path class="lm-shape lm-sam" d="M296 94 344 118 392 94V184L344 160 296 184Z"/><text class="lm-blk" x="344" y="144.5" text-anchor="middle">SAM 2</text><g class="lm-lock" transform="translate(302 101)"><rect x="0" y="5.5" width="11" height="8.5" rx="1.6"/><path d="M2.4 5.6V3.6a3.1 3.1 0 0 1 6.2 0v2"/></g></g>
-<text class="lm-cap" x="344" y="204" text-anchor="middle">frozen</text>
-<text class="lm-tiny" x="550" y="232" text-anchor="middle">zoomed on the dashed box</text>
 <path class="lm-arrow" id="lm-a2" d="M396 139H428"/>
-<text class="lm-cap" x="550" y="52" text-anchor="middle">overlapping, class-agnostic proposals <tspan class="m">ℳ</tspan><tspan class="sb m" dy="3">v,k</tspan></text>
+<text class="lm-cap" x="550" y="52" text-anchor="middle">SAM 2 masks</text>
 <rect class="lm-frame" x="432" y="60" width="236" height="158" rx="6"/>
 <image id="lm-props" data-src="static/method/crop.webp" x="432" y="60" width="236" height="158" clip-path="url(#lm-clip-p)" preserveAspectRatio="none"/>
 <g id="lm-masks" clip-path="url(#lm-clip-p)"></g>
@@ -115,72 +113,56 @@
 </g>
 <g data-step="3">
 <path class="lm-arrow" id="lm-a3" d="M672 98H742"/>
-<text class="lm-cap" x="707" y="76" text-anchor="middle">project <tspan class="m">π</tspan><tspan class="sb m" dy="3">v</tspan></text>
-<text class="lm-cap" x="707" y="90" text-anchor="middle">+ depth check</text>
-<text class="lm-cap" x="874" y="52" text-anchor="middle">lifted 3D groups <tspan class="m">R</tspan><tspan class="sb m" dy="3">v,k</tspan></text>
+<text class="lm-cap" x="707" y="90" text-anchor="middle">Lift to 3D</text>
+<text class="lm-cap" x="874" y="52" text-anchor="middle">3D groups</text>
 <g id="lm-groups"><image class="lm-hero" id="lm-hero-rgb" data-src="static/method/hero-rgb.webp" x="750" y="60" width="248" height="178"/><image class="lm-hero" id="lm-hero-member" data-src="static/method/hero-member.webp" x="750" y="60" width="248" height="178"/><image class="lm-hero" id="lm-hero-sel1" data-src="static/method/hero-sel1.webp" x="750" y="60" width="248" height="178"/><image class="lm-hero" id="lm-hero-sel2" data-src="static/method/hero-sel2.webp" x="750" y="60" width="248" height="178"/></g>
 <g class="lm-rays" id="lm-rays"></g>
-<text class="lm-f" x="432" y="245"><tspan class="m">R</tspan><tspan class="sb m" dy="3">v,k</tspan><tspan dy="-3"> = { </tspan><tspan class="m">x</tspan> ∈ <tspan class="m">V</tspan><tspan class="sb m" dy="3">v</tspan><tspan dy="-3">  |  </tspan><tspan class="m">π</tspan><tspan class="sb m" dy="3">v</tspan><tspan dy="-3">(</tspan><tspan class="m">x</tspan>) ∈ <tspan class="m">ℳ</tspan><tspan class="sb m" dy="3">v,k</tspan><tspan dy="-3"> }</tspan></text>
-<text class="lm-cap" x="432" y="264"><tspan class="m">V</tspan><tspan class="sb m" dy="3">v</tspan><tspan dy="-3">: points whose depth matches the rendered depth</tspan></text>
 <g id="lm-legend" class="lm-legend"></g>
 </g>
 <line class="lm-div" x1="14" y1="288" x2="1000" y2="288"/>
 
-<text class="lm-h" x="14" y="314">(b) Encode points, sample relations</text>
+<text class="lm-h" x="14" y="314">(b) Features and pairs</text>
 <g data-step="1">
 <image id="lm-input" data-src="static/method/input.webp" x="20" y="324" width="236" height="196"/>
-<text class="lm-cap" x="138" y="534" text-anchor="middle">scene points (zoomed): XYZ, RGB, normals</text>
+<text class="lm-cap" x="138" y="534" text-anchor="middle">Scene points</text>
 </g>
 <g data-step="4">
 <path class="lm-arrow" id="lm-a4" d="M259 432H291"/>
 <g class="lm-node" id="lm-enc"><path class="lm-shape lm-litept" d="M295 386 336 410 377 386V478L336 454 295 478Z"/><text class="lm-blk" x="336" y="437.5" text-anchor="middle">LitePT</text></g>
-<text class="lm-cap" x="336" y="496" text-anchor="middle">LitePT-S*, 16M</text>
 <path class="lm-arrow" id="lm-a5" d="M381 432H425"/>
-<text class="lm-cap" x="403" y="423" text-anchor="middle"><tspan class="m">h</tspan> ∈ <tspan class="r">ℝ</tspan><tspan class="sb" dy="-5">72</tspan></text>
-<g class="lm-node" id="lm-mlp"><rect class="lm-shape lm-mlpbox" x="428" y="390" width="30" height="84" rx="5"/><text class="lm-blk" transform="translate(448.5 432) rotate(-90)" text-anchor="middle" style="font-size:13.5px">MLP <tspan class="m">g</tspan><tspan class="sb m" dy="3">φ</tspan></text><line class="lm-strike" id="lm-strike" x1="424" y1="478" x2="462" y2="386"/></g>
+<g class="lm-node" id="lm-mlp"><rect class="lm-shape lm-mlpbox" x="428" y="390" width="30" height="84" rx="5"/><text class="lm-blk" transform="translate(448.5 432) rotate(-90)" text-anchor="middle" style="font-size:13.5px">MLP</text><line class="lm-strike" id="lm-strike" x1="424" y1="478" x2="462" y2="386"/></g>
 <path class="lm-arrow" id="lm-a6" d="M461 432H484"/>
 <g id="lm-z"></g>
-<text class="lm-f" x="556" y="512" text-anchor="middle"><tspan class="m">z</tspan><tspan class="sb m" dy="3">i</tspan><tspan dy="-3"> = </tspan><tspan class="m">g</tspan><tspan class="sb m" dy="3">φ</tspan><tspan dy="-3">(</tspan><tspan class="m">h</tspan><tspan class="sb m" dy="3">i</tspan><tspan dy="-3">) / ‖</tspan><tspan class="m">g</tspan><tspan class="sb m" dy="3">φ</tspan><tspan dy="-3">(</tspan><tspan class="m">h</tspan><tspan class="sb m" dy="3">i</tspan><tspan dy="-3">)‖ ∈ </tspan><tspan class="r">ℝ</tspan><tspan class="sb" dy="-5">128</tspan></text>
-<text class="lm-tiny" x="556" y="527" text-anchor="middle">rows: 10 of 128 dimensions, measured</text>
+<text class="lm-cap" x="556" y="512" text-anchor="middle">Projected features</text>
 </g>
 <g data-step="5">
 <path class="lm-arrow lm-am1" id="lm-a7" d="M900 262V332"/>
 <path class="lm-arrow lm-am2" id="lm-a8" d="M800 262V300H640V457H650"/>
-<g class="lm-node" id="lm-r1"><rect class="lm-rel m1" x="652" y="334" width="340" height="82" rx="8"/>
-<text class="lm-b" x="666" y="355"><tspan class="m lm-rel-h1">ℳ</tspan><tspan class="sb lm-rel-h1" dy="3">1</tspan><tspan dy="-3" class="lm-cap"> selected: the seat</tspan></text>
-<text class="lm-f" x="666" y="381">sim(<tspan class="m lm-a">z</tspan><tspan class="sb lm-a" dy="3">A</tspan><tspan dy="-3">, </tspan><tspan class="m lm-bb">z</tspan><tspan class="sb lm-bb" dy="3">B</tspan><tspan dy="-3">) &gt; sim(</tspan><tspan class="m lm-a">z</tspan><tspan class="sb lm-a" dy="3">A</tspan><tspan dy="-3">, </tspan><tspan class="m lm-c">z</tspan><tspan class="sb lm-c" dy="3">C</tspan><tspan dy="-3">)</tspan></text>
-<text class="lm-f" x="666" y="404">sim(<tspan class="m lm-a">z</tspan><tspan class="sb lm-a" dy="3">A</tspan><tspan dy="-3">, </tspan><tspan class="m lm-bb">z</tspan><tspan class="sb lm-bb" dy="3">B</tspan><tspan dy="-3">) &gt; sim(</tspan><tspan class="m lm-a">z</tspan><tspan class="sb lm-a" dy="3">A</tspan><tspan dy="-3">, </tspan><tspan class="m lm-d">z</tspan><tspan class="sb lm-d" dy="3">D</tspan><tspan dy="-3">)</tspan></text>
-<text class="lm-tiny" x="978" y="381" text-anchor="end">backrest C is a negative</text>
-<text class="lm-tiny" x="978" y="404" text-anchor="end">other chair D is a negative</text></g>
+<g class="lm-node" id="lm-r1"><rect class="lm-rel m1" x="652" y="334" width="340" height="60" rx="8"/>
+<text class="lm-b" x="666" y="355"><tspan class="lm-rel-h1">ℳ₁</tspan> Seat mask</text>
+<text class="lm-cap" x="666" y="378"><tspan class="lm-a">A</tspan>–<tspan class="lm-bb">B</tspan> positive · <tspan class="lm-a">A</tspan>–<tspan class="lm-c">C</tspan> and <tspan class="lm-a">A</tspan>–<tspan class="lm-d">D</tspan> negative</text></g>
 <g class="lm-node" id="lm-r2"><rect class="lm-rel m2" x="652" y="428" width="340" height="60" rx="8"/>
-<text class="lm-b" x="666" y="449"><tspan class="m lm-rel-h2">ℳ</tspan><tspan class="sb lm-rel-h2" dy="3">2</tspan><tspan dy="-3" class="lm-cap"> selected: the whole chair</tspan></text>
-<text class="lm-f" x="666" y="475">sim(<tspan class="m lm-a">z</tspan><tspan class="sb lm-a" dy="3">A</tspan><tspan dy="-3">, </tspan><tspan class="m lm-c">z</tspan><tspan class="sb lm-c" dy="3">C</tspan><tspan dy="-3">) &gt; sim(</tspan><tspan class="m lm-a">z</tspan><tspan class="sb lm-a" dy="3">A</tspan><tspan dy="-3">, </tspan><tspan class="m lm-d">z</tspan><tspan class="sb lm-d" dy="3">D</tspan><tspan dy="-3">)</tspan></text>
-<text class="lm-tiny" x="978" y="475" text-anchor="end">now C is a positive</text></g>
-<text class="lm-cap" x="652" y="510">negatives: known points outside the selected proposal, <tspan class="m">K</tspan><tspan class="sb m" dy="3">v</tspan><tspan dy="-3"> ∖ </tspan><tspan class="m">R</tspan></text>
+<text class="lm-b" x="666" y="449"><tspan class="lm-rel-h2">ℳ₂</tspan> Whole-chair mask</text>
+<text class="lm-cap" x="666" y="472"><tspan class="lm-a">A</tspan>–<tspan class="lm-c">C</tspan> positive · <tspan class="lm-a">A</tspan>–<tspan class="lm-d">D</tspan> negative</text></g>
 </g>
 
 <line class="lm-div" x1="1012" y1="14" x2="1012" y2="546"/>
-<text class="lm-h" x="1030" y="28">(c) Contrastive objective</text>
+<text class="lm-h" x="1030" y="28">(c) Contrastive loss</text>
 <g data-step="6">
-<text class="lm-cap" id="lm-ctext" x="1178" y="47" text-anchor="middle">cos(<tspan class="m">z</tspan><tspan class="sb m" dy="3">A</tspan><tspan dy="-3">, </tspan><tspan class="m">z</tspan><tspan class="sb m" dy="3">x</tspan><tspan dy="-3">), initial weights</tspan></text>
+<text class="lm-cap" id="lm-ctext" x="1178" y="47" text-anchor="middle">Cosine to A · Initial weights</text>
 <image id="lm-sim-init" data-src="static/method/sim-init.webp" x="1043" y="54" width="270" height="194"/>
 <image id="lm-sim-e150" data-src="static/method/sim-e150.webp" x="1043" y="54" width="270" height="194" style="opacity:0"/>
 <g id="lm-cmarks"></g>
 <rect x="1128" y="251" width="100" height="6" rx="2" fill="url(#lm-cmap)"/><text class="lm-tiny" x="1123" y="257.5" text-anchor="end">≤0</text><text class="lm-tiny" x="1233" y="257.5">1</text>
-<text class="lm-f" x="1032" y="289"><tspan class="r">ℒ</tspan><tspan class="sb m" dy="3">a,b</tspan><tspan dy="-3"> = −½ [ log</tspan></text>
-<text class="lm-f" x="1172" y="279" text-anchor="middle"><tspan class="m">s</tspan><tspan class="sb m" dy="3">ab</tspan></text>
-<line x1="1120" y1="284.5" x2="1224" y2="284.5" style="stroke:var(--lm-ink);stroke-width:1"/>
-<text class="lm-f" x="1172" y="301" text-anchor="middle"><tspan class="m">s</tspan><tspan class="sb m" dy="3">ab</tspan><tspan dy="-3"> + Σ</tspan><tspan class="sb" dy="3"><tspan class="m">n</tspan>∈<tspan class="m">N</tspan><tspan class="m" style="font-size:.85em">a</tspan></tspan><tspan dy="-3"> </tspan><tspan class="m">s</tspan><tspan class="sb m" dy="3">an</tspan></text>
-<text class="lm-f" x="1230" y="289">+ (<tspan class="m">a</tspan> ↔ <tspan class="m">b</tspan>) ]</text>
-<text class="lm-f" x="1032" y="326"><tspan class="m">s</tspan><tspan class="sb m" dy="3">ij</tspan><tspan dy="-3"> = exp(</tspan><tspan class="m">z</tspan><tspan class="sb m" dy="3">i</tspan><tspan class="sb" dy="-8">⊤</tspan><tspan dy="5"> </tspan><tspan class="m">z</tspan><tspan class="sb m" dy="3">j</tspan><tspan dy="-3"> / </tspan><tspan class="m">τ</tspan>)<tspan class="lm-cap">  symmetric InfoNCE</tspan></text>
+<text class="lm-cap" x="1178" y="287" text-anchor="middle">Symmetric InfoNCE</text>
 </g>
 <line class="lm-div" x1="1024" y1="344" x2="1330" y2="344"/>
-<text class="lm-h" x="1030" y="370">(d) Reuse the encoder</text>
+<text class="lm-h" x="1030" y="370">(d) Reuse encoder</text>
 <g data-step="7">
 <path class="lm-arrow lm-route" id="lm-a9" d="M406 440V548H1016V444H1024"/>
-<text class="lm-cap" x="700" y="541" text-anchor="middle">after pretraining: discard <tspan class="m">g</tspan><tspan class="sb m" dy="3">φ</tspan><tspan dy="-3">, keep the native features </tspan><tspan class="m">h</tspan> ∈ <tspan class="r">ℝ</tspan><tspan class="sb" dy="-5">72</tspan></text>
+<text class="lm-cap" x="700" y="541" text-anchor="middle">Keep encoder features</text>
 <image id="lm-reuse" data-src="static/figures/loc3d-similarity.webp" x="1026" y="383" width="162" height="117"/>
-<text class="lm-tiny" x="1107" y="514" text-anchor="middle">frozen <tspan class="m">h</tspan>: cosine to ◉ (ScanNet)</text>
+<text class="lm-tiny" x="1107" y="514" text-anchor="middle">Cosine to query · ScanNet</text>
 <rect x="1056" y="522" width="100" height="7" rx="2" fill="url(#lm-cmap)"/><text class="lm-tiny" x="1051" y="529" text-anchor="end">≤0</text><text class="lm-tiny" x="1161" y="529">1</text>
 <g class="lm-chip" data-chip="1"><rect x="1196" y="392" width="134" height="30" rx="7"/><text x="1263" y="411" text-anchor="middle">Point retrieval</text></g>
 <g class="lm-chip" data-chip="2"><rect x="1196" y="430" width="134" height="30" rx="7"/><text x="1263" y="449" text-anchor="middle">Mask3D instances</text></g>
@@ -191,6 +173,14 @@
 </div>
 <figcaption class="lm-caption" id="lm-caption" aria-live="polite"><strong>1. Render views</strong> LOC3D pretrains on 2,930 synthetic Structured3D scenes. Each comes with rendered RGB-D views and known cameras, so every pixel maps exactly to a scene point, without depth or pose estimation errors and without 3D annotations.</figcaption>
 </figure>
+<details class="lm-note">
+  <summary>Technical details</summary>
+  <ul>
+    <li><strong>Lift to 3D.</strong> R<sub>v,k</sub> = { x ∈ V<sub>v</sub> | π<sub>v</sub>(x) ∈ ℳ<sub>v,k</sub> }, where V<sub>v</sub> contains points whose depth matches the rendered view. Negative candidates are known points outside the selected group, K<sub>v</sub> ∖ R.</li>
+    <li><strong>Encode points.</strong> LitePT-S* (16M parameters) maps XYZ, RGB, and normals to 72-dimensional features h<sub>i</sub>. The projection head gives z<sub>i</sub> = g<sub>φ</sub>(h<sub>i</sub>) / ‖g<sub>φ</sub>(h<sub>i</sub>)‖ ∈ ℝ<sup>128</sup>. The figure shows 10 measured components per point.</li>
+    <li><strong>Contrastive loss.</strong> For a positive pair (a, b), ℒ<sub>a,b</sub> = −½ [log(s<sub>ab</sub> / (s<sub>ab</sub> + ∑<sub>n∈Nₐ</sub> s<sub>an</sub>)) + (a ↔ b)], with s<sub>ij</sub> = exp(z<sub>i</sub><sup>⊤</sup> z<sub>j</sub> / τ).</li>
+  </ul>
+</details>
 <p class="lm-note">Adapted from Figs. 3 and 4 of the paper. Panels (a) to (c) replay the Fig. 3 example, Structured3D scene_00473: the rendered view, its depth, the frozen SAM 2 proposals and the lifted groups are rendered from the real data. The feature rows and the similarity maps in (c) are measured with the pretraining run’s recorded initial weights and its epoch-150 checkpoint; the animation crossfades between the two. Panel (d) shows frozen LOC3D features on a ScanNet scene. <a href="static/figures/method.webp" target="_blank" rel="noopener">Open the paper figure</a>. <span class="lm-swipe">Swipe the figure to see every panel.</span></p>
 <article class="ev-unit" data-evidence><header class="ev-header" id="objective-results"><div><h3>What do the mask relations contribute?</h3><p>With the same masks, a contrastive objective gives much stronger retrieval than direct mask prediction. Uniform negatives recover most of that gain.</p></div><div class="ev-controls" hidden><label class="ev-control"><span>Positive clicks</span><select aria-label="Positive clicks"><option value="5">5</option><option value="10">10</option><option value="20">20</option></select></label></div></header><section class="ev-panel" data-case="5"><figure class="ev-figure"><div class="ev-plot-title">Retrieval AP after 5 clicks (%)</div><div class="ev-bars"><div class="ev-bar-row"><span>Direct mask prediction</span><div class="ev-track" aria-hidden="true"><i class="ev-fill ev-muted" style="width:52.800%"></i></div><b>52.8</b></div><div class="ev-bar-row"><span>Full LOC3D recipe</span><div class="ev-track" aria-hidden="true"><i class="ev-fill ev-loc" style="width:74.800%"></i></div><b>74.8</b></div></div><figcaption>ScanNet validation, frozen epoch-50 encoders. Object-weighted retrieval AP on 10,357 objects across 312 scenes. Supplement, Table 2.</figcaption></figure></section><section class="ev-panel" data-case="10"><figure class="ev-figure"><div class="ev-plot-title">Retrieval AP after 10 clicks (%)</div><div class="ev-bars"><div class="ev-bar-row"><span>Direct mask prediction</span><div class="ev-track" aria-hidden="true"><i class="ev-fill ev-muted" style="width:60.000%"></i></div><b>60.0</b></div><div class="ev-bar-row"><span>Full LOC3D recipe</span><div class="ev-track" aria-hidden="true"><i class="ev-fill ev-loc" style="width:81.000%"></i></div><b>81.0</b></div></div><figcaption>ScanNet validation, frozen epoch-50 encoders. Object-weighted retrieval AP on 10,357 objects across 312 scenes. Supplement, Table 2.</figcaption></figure></section><section class="ev-panel" data-case="20"><figure class="ev-figure"><div class="ev-plot-title">Retrieval AP after 20 clicks (%)</div><div class="ev-bars"><div class="ev-bar-row"><span>Direct mask prediction</span><div class="ev-track" aria-hidden="true"><i class="ev-fill ev-muted" style="width:66.900%"></i></div><b>66.9</b></div><div class="ev-bar-row"><span>Full LOC3D recipe</span><div class="ev-track" aria-hidden="true"><i class="ev-fill ev-loc" style="width:85.700%"></i></div><b>85.7</b></div></div><figcaption>ScanNet validation, frozen epoch-50 encoders. Object-weighted retrieval AP on 10,357 objects across 312 scenes. Supplement, Table 2.</figcaption></figure></section><details class="ev-details"><summary>Exact values and protocol</summary><div class="ev-table-scroll" tabindex="0" role="region" aria-label="ScanNet validation, frozen epoch-50 encoders. Object-weighted retrieval AP on 10,357 objects across 312 scenes. Supplement, Table 2. cNoC80 counts clicks to 80% rAP, capped at 20. Hit80 is the percentage of trials reaching this target."><table><caption>ScanNet validation, frozen epoch-50 encoders. Object-weighted retrieval AP on 10,357 objects across 312 scenes. Supplement, Table 2. cNoC80 counts clicks to 80% rAP, capped at 20. Hit80 is the percentage of trials reaching this target.</caption><thead><tr><th scope="col">Pretraining variant</th><th scope="col">rAP@5 ↑</th><th scope="col">rAP@10 ↑</th><th scope="col">rAP@20 ↑</th><th scope="col">cNoC80 ↓</th><th scope="col">Hit80 (%) ↑</th></tr></thead><tbody><tr><th scope="row">Direct mask prediction</th><td>52.8</td><td>60.0</td><td>66.9</td><td>16.4</td><td>27.6</td></tr><tr><th scope="row">Uniform negatives only</th><td>74.7</td><td>80.9</td><td>85.6</td><td>8.7</td><td>78.3</td></tr><tr><th scope="row">No feature-hard negatives</th><td>74.7</td><td>80.9</td><td>85.5</td><td>8.7</td><td>78.2</td></tr><tr><th scope="row">Allow visible uncovered negatives</th><td>74.6</td><td>80.7</td><td>85.3</td><td>8.7</td><td>77.2</td></tr><tr><th scope="row">Unnormalized dot-product logits</th><td>73.8</td><td>80.2</td><td>85.1</td><td>9.1</td><td>76.7</td></tr><tr class="ev-ours"><th scope="row">Full LOC3D recipe</th><td>74.8</td><td>81.0</td><td>85.7</td><td>8.6</td><td>78.7</td></tr></tbody></table></div></details></article>
 
