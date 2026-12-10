@@ -60,26 +60,37 @@ h1,h2,h3{line-height:1.12}
   font-size:clamp(4.6rem,9vw,8.4rem); line-height:1;
   font-weight:820; letter-spacing:-.052em;
 }
-/* Blend tones sampled from the teaser room's Feature PCA export (scene0616_00). */
+.feature-letter { letter-spacing:normal; margin-inline-end:-.032em }
+/* Each letter keeps a PCA tone from scene0616_00 and blends toward its neighbors. */
 @supports ((background-clip:text) or (-webkit-background-clip:text)) and (color:color-mix(in oklab, black, white)) {
   .feature-wordmark {
     --feature-strength:100%;
     --feature-tint:black;
-    background-image:linear-gradient(102deg,
-      color-mix(in oklab,#7458a6 var(--feature-strength),var(--feature-tint)),
-      color-mix(in oklab,#4461a4 var(--feature-strength),var(--feature-tint)),
-      color-mix(in oklab,#0f7f83 var(--feature-strength),var(--feature-tint)),
-      color-mix(in oklab,#5c8031 var(--feature-strength),var(--feature-tint)),
-      color-mix(in oklab,#b26e2b var(--feature-strength),var(--feature-tint)));
+    --feature-violet:color-mix(in oklab,#7458a6 var(--feature-strength),var(--feature-tint));
+    --feature-blue:color-mix(in oklab,#4461a4 var(--feature-strength),var(--feature-tint));
+    --feature-teal:color-mix(in oklab,#0f7f83 var(--feature-strength),var(--feature-tint));
+    --feature-green:color-mix(in oklab,#5c8031 var(--feature-strength),var(--feature-tint));
+    --feature-amber:color-mix(in oklab,#b26e2b var(--feature-strength),var(--feature-tint));
+  }
+  .mast .feature-wordmark { --feature-strength:90% }
+  :root[data-theme="dark"] .feature-wordmark { --feature-strength:72%; --feature-tint:white }
+  .feature-letter:nth-child(1) { --feature-tone:var(--feature-violet); --feature-next:var(--feature-blue) }
+  .feature-letter:nth-child(2) { --feature-tone:var(--feature-blue); --feature-prev:var(--feature-violet); --feature-next:var(--feature-teal) }
+  .feature-letter:nth-child(3) { --feature-tone:var(--feature-teal); --feature-prev:var(--feature-blue); --feature-next:var(--feature-green) }
+  .feature-letter:nth-child(4) { --feature-tone:var(--feature-green); --feature-prev:var(--feature-teal); --feature-next:var(--feature-amber) }
+  .feature-letter:nth-child(5) { --feature-tone:var(--feature-amber); --feature-prev:var(--feature-green) }
+  .feature-letter {
+    background-image:linear-gradient(108deg,
+      color-mix(in oklab,var(--feature-tone) 65%,var(--feature-prev,var(--feature-tone))),
+      var(--feature-tone) 48%,
+      color-mix(in oklab,var(--feature-tone) 65%,var(--feature-next,var(--feature-tone))));
     -webkit-background-clip:text;
     background-clip:text;
     color:transparent;
   }
-  .mast .feature-wordmark { --feature-strength:90% }
-  :root[data-theme="dark"] .feature-wordmark { --feature-strength:72%; --feature-tint:white }
 }
 @media(forced-colors:active) {
-  .feature-wordmark { background-image:none; color:CanvasText }
+  .feature-letter { background-image:none; color:CanvasText }
 }
 .title-colon { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
 .paper-title { display:block; max-width:36ch; margin:1.15rem auto 0; font-size:clamp(1.7rem,2.85vw,2.65rem); line-height:1.15; letter-spacing:-.041em }
