@@ -150,7 +150,8 @@ function setZ(f) {
 function ctext(mode) {
   $('lm-ctext').innerHTML = mode === 'm1' ? '<tspan class="lm-ph1">Seat mask pairs</tspan>'
     : mode === 'm2' ? '<tspan class="lm-ph2">Whole-chair mask pairs</tspan>'
-    : `Cosine to A · ${mode === 'e150' ? 'Epoch 150' : mode === 'move' ? 'Before → after' : 'Initial weights'}`;
+    : mode === 'e150' ? 'Cosine to A'
+    : `Cosine to A · ${mode === 'move' ? 'Before → after' : 'Initial weights'}`;
 }
 // f = 0: the run's initial weights, f = 1: epoch 150 (both measured; in between is a crossfade)
 function setSim(f, label) {
