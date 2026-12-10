@@ -160,16 +160,16 @@ function setSim(f, label) {
   ctext(label || (f >= 1 ? 'e150' : 'init'));
 }
 /* ---------------- Steps ---------------- */
-const STEPS = [
-  ['Render views', 'LOC3D pretrains on 2,930 synthetic Structured3D scenes. Each comes with rendered RGB-D views and known cameras, so every pixel maps exactly to a scene point, without depth or pose estimation errors and without 3D annotations. Shown here: scene_00473, the example of the paper’s Fig. 3.'],
-  ['SAM 2 proposals', 'A frozen SAM 2 segments each rendered view into class-agnostic mask proposals <i>ℳ</i><sub><i>v,k</i></sub>, here 61 for this view (shown zoomed on the two armchairs). They overlap and come at different granularities: the seat proposal <i>ℳ</i><sub>1</sub> lies inside the whole-chair proposal <i>ℳ</i><sub>2</sub>. For clarity, only these two are drawn on the left chair.'],
-  ['Lift to 3D', 'Scene points are projected into the view and kept only if their depth matches the rendered depth: 84,317 of the scene’s 214,048 points pass here, and 49,476 of them fall inside at least one proposal. Each proposal becomes a 3D group <i>R</i><sub><i>v,k</i></sub>; point A lies in both <i>ℳ</i><sub>1</sub> and <i>ℳ</i><sub>2</sub>, so it joins both groups. Occluded points and visible points without a mask stay unknown for this view.'],
-  ['Encode points', 'LitePT-S* encodes the whole scene from XYZ, RGB and surface normals into 72-dimensional voxel features <i>h</i><sub><i>i</i></sub>. A shared MLP head <i>g</i><sub>φ</sub> (72 → 128 → 128, GELU) maps them to ℓ<sub>2</sub>-normalized embeddings <i>z</i><sub><i>i</i></sub> ∈ ℝ<sup>128</sup>. The rows show ten measured dimensions of <i>z</i> for A to D, here with the run’s initial weights.'],
-  ['Sample pairs per proposal', 'Positives and negatives are relative to one selected proposal <i>R</i>. Selecting the seat <i>ℳ</i><sub>1</sub> makes A and B a positive pair, with backrest C and the neighboring chair’s D as negatives. Selecting the whole chair <i>ℳ</i><sub>2</sub> makes A and C positive, with D outside. Each scene visit samples up to 16 proposals and 64 positive pairs per proposal.'],
-  ['Pull together, push apart', 'A symmetric InfoNCE loss trains each endpoint of a positive pair to pick its partner out of 256 uniform, 128 spatially hard and 128 feature-hard negatives. Measured on this scene: with the run’s initial weights, A’s embedding is closer to backrest C (0.59) than to B on its own seat (0.45). After pretraining (epoch 150) the order follows the nested proposals: B 0.88, C 0.53, D 0.28. The loss asks only for relations, so a mask that is wrong as a whole still yields mostly correct pairs.'],
-  ['Reuse the encoder', 'After pretraining, the projection head is discarded and the backbone’s native 72-dimensional features are kept. They are used frozen for point retrieval and clustering, or as the initialization for Mask3D instance segmentation and AGILE3D interactive segmentation. Shown: cosine similarity of frozen LOC3D features to the marked point on a ScanNet scene.']
+const CAPTIONS = [
+  'Render color and depth images from synthetic 3D scenes.',
+  'Frozen SAM 2 proposes overlapping masks for objects and their parts.',
+  'A depth check lifts each mask onto visible 3D points.',
+  'LitePT encodes the scene, and an MLP projects its point features.',
+  'The backrest is negative for the seat mask and positive for the whole chair.',
+  'The loss pulls positive pairs together and pushes negative pairs apart.',
+  'Keep the 3D encoder and discard the projection head.'
 ];
-const N = STEPS.length;
+const N = CAPTIONS.length;
 const groups = [...svg.querySelectorAll('[data-step]')], buttons = [...fig.querySelectorAll('[data-go]')];
 const tok = $('lm-token'), cap = $('lm-caption'), playBtn = $('lm-play'), prev = $('lm-prev'), next = $('lm-next');
 const all = sel => [...svg.querySelectorAll(sel)];
@@ -200,7 +200,7 @@ function show(n) {
   cur = n;
   groups.forEach(g => { const s = +g.dataset.step; g.classList.toggle('is-future', s > n); g.classList.toggle('is-current', s === n); });
   buttons.forEach(b => { const s = +b.dataset.go; if (s === n) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); b.classList.toggle('is-done', s < n); });
-  cap.innerHTML = `<strong>${n}. ${STEPS[n - 1][0]}</strong> ${STEPS[n - 1][1]}`;
+  cap.textContent = CAPTIONS[n - 1];
   prev.disabled = n <= 1; next.disabled = n >= N; label();
   if (scroller.scrollWidth > scroller.clientWidth + 2) { const k = svg.getBoundingClientRect().width / 1340; scroller.scrollTo({ left: Math.max(0, focusX[n] * k - scroller.clientWidth / 2), behavior: motion.matches ? 'auto' : 'smooth' }); }
 }
@@ -279,7 +279,7 @@ scroller.addEventListener('keydown', e => { if (e.key === 'ArrowRight') { e.prev
 // Fetch the images shortly before the figure scrolls into view; autoplay once it is visible.
 const start = () => build().then(() => { if (playing || run) return; svg.classList.add('lm-instant'); through(1); show(1); svg.getBoundingClientRect(); svg.classList.remove('lm-instant'); });
 svg.classList.add('lm-instant'); groups.forEach(g => g.classList.toggle('is-future', +g.dataset.step > 1)); svg.getBoundingClientRect(); svg.classList.remove('lm-instant');
-cur = 1; cap.innerHTML = `<strong>1. ${STEPS[0][0]}</strong> ${STEPS[0][1]}`; buttons[0].setAttribute('aria-current', 'step'); prev.disabled = true;
+cur = 1; buttons[0].setAttribute('aria-current', 'step'); prev.disabled = true;
 if ('IntersectionObserver' in window) {
   const pre = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { pre.disconnect(); if (!built) start(); } }, { rootMargin: '800px 0px' });
   pre.observe(fig);

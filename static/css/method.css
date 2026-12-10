@@ -21,8 +21,7 @@
 .lm-canvas{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin}
 .lm-canvas:focus-visible{outline:3px solid var(--lm-hot);outline-offset:-3px}
 #lm-svg{display:block;width:100%;height:auto;min-width:1000px}
-.lm-caption{padding:11px 16px 13px;border-top:1px solid var(--lm-rule);background:var(--lm-cap);min-height:5.2em;font-size:.9rem;line-height:1.52;color:var(--lm-sub);text-align:left}
-.lm-caption strong{color:var(--lm-ink);margin-right:.3em}
+.lm-caption{padding:11px 16px 13px;border-top:1px solid var(--lm-rule);background:var(--lm-cap);font-size:.9rem;line-height:1.52;color:var(--lm-sub);text-align:left}
 .lm-note{margin:.7rem 0 0;font-size:.81rem;line-height:1.53;color:var(--muted)}
 .lm-swipe{display:none}
 
