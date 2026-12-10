@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#ffffff"><script src="static/js/theme.js"></script><link rel="icon" href="static/feature-mark.svg" type="image/svg+xml" sizes="any">
 <link rel="preload" as="font" href="static/fonts/inter-latin.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="static/css/site.css?v=20261210-title-assemble">
-<link rel="stylesheet" href="static/css/studies.css?v=20261210-results"><link rel="stylesheet" href="static/css/evidence.css?v=20261210-results"><link rel="stylesheet" href="static/css/results.css?v=20261210-frozen-features"><link rel="stylesheet" href="static/css/method.css?v=20261210-captions"><link rel="stylesheet" href="static/css/native.css?v=20261210-explorer">
+<link rel="stylesheet" href="static/css/studies.css?v=20261210-results"><link rel="stylesheet" href="static/css/evidence.css?v=20261210-results"><link rel="stylesheet" href="static/css/results.css?v=20261210-comparison"><link rel="stylesheet" href="static/css/method.css?v=20261210-captions"><link rel="stylesheet" href="static/css/native.css?v=20261210-explorer">
 <script src="static/js/site.js" defer></script>
-<script type="module" src="static/js/studies.js?v=20261210-results"></script><script src="static/js/evidence.js" defer></script><script type="module" src="static/js/results.js?v=20261210-frozen-features"></script><script src="static/js/method.js?v=20261210-captions" defer></script><script type="module" src="static/js/native.js?v=20261210-explorer"></script></head>
+<script type="module" src="static/js/studies.js?v=20261210-results"></script><script src="static/js/evidence.js" defer></script><script type="module" src="static/js/results.js?v=20261210-comparison"></script><script src="static/js/method.js?v=20261210-captions" defer></script><script type="module" src="static/js/native.js?v=20261210-explorer"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wide mast-inner">
 <a class="brand" href="#main" aria-label="LOC3D home"><img class="feature-mark" width="32" height="32" src="static/feature-mark.svg" alt=""><span class="feature-wordmark"><span class="feature-letter">L</span><span class="feature-letter">O</span><span class="feature-letter">C</span><span class="feature-letter">3</span><span class="feature-letter">D</span></span></a>
@@ -268,56 +268,37 @@
 
 <section class="chapter rc-results" id="results" aria-labelledby="results-heading"><div class="wide">
 <h2 id="results-heading">Quantitative results</h2>
-<nav class="rc-nav" aria-label="Quantitative results">
-  <a href="#retrieval-results">Frozen features</a>
-  <a href="#segmentation-transfer">Segmentation transfer</a>
-  <a href="#detailed-results">Detailed results</a>
-</nav>
-
-<article class="rc-section" aria-labelledby="retrieval-results">
+<article class="rc-feature-summary" aria-labelledby="retrieval-results">
   <div class="rc-heading">
     <h3 id="retrieval-results">Instance separation in frozen features</h3>
-    <p>We test whether clicks on one object retrieve points from the same instance across the full scene. LOC3D outperforms PointINS, the strongest self-supervised baseline, at every measured click count. Segment3D leads at five clicks, while LOC3D leads at ten and twenty on all three datasets.</p>
-  </div>
-  <div class="rc-retrieval-controls" data-rc-retrieval-controls hidden>
-    <span>Positive clicks</span>
-    <div role="group" aria-label="Positive clicks">
-      <button type="button" aria-pressed="true">5</button>
-      <button type="button" aria-pressed="false">10</button>
-      <button type="button" aria-pressed="false">20</button>
+    <p>Each model ranks points in a scan by their similarity to clicks on the target object.</p>
+    <p><strong>LOC3D leads at 10 and 20 clicks</strong> across all three datasets. Segment3D leads at 5.</p>
+    <div class="rc-links">
+      <a class="rc-exact" href="#retrieval-tables">All retrieval scores</a>
+      <a class="rc-exact" href="#objective-results">Mask-relation ablation</a>
     </div>
   </div>
-  <div class="rc-retrieval-grid" data-rc-retrieval hidden></div>
-  <div class="rc-links">
-    <a class="rc-exact" href="#retrieval-tables">Exact scores for all backbones</a>
-    <a class="rc-exact" href="#objective-results">What do the mask relations contribute?</a>
-  </div>
+  <table class="rc-comparison" aria-describedby="retrieval-caption">
+    <caption>Object-weighted retrieval AP (rAP, %)</caption>
+    <thead><tr><th scope="col">Dataset</th><th scope="col">Encoder</th><th scope="col">5 clicks</th><th scope="col">10 clicks</th><th scope="col">20 clicks</th></tr></thead>
+    <tbody>
+      <tr class="rc-ours"><th scope="rowgroup" rowspan="2">ScanNet</th><th scope="row">LOC3D</th><td>77.5</td><td><strong>83.0</strong></td><td><strong>87.1</strong></td></tr>
+      <tr><th scope="row">Segment3D</th><td><strong>79.2</strong></td><td>82.2</td><td>84.7</td></tr>
+    </tbody>
+    <tbody>
+      <tr class="rc-ours"><th scope="rowgroup" rowspan="2">S3DIS</th><th scope="row">LOC3D</th><td>81.5</td><td><strong>86.7</strong></td><td><strong>90.4</strong></td></tr>
+      <tr><th scope="row">Segment3D</th><td><strong>82.1</strong></td><td>85.9</td><td>88.9</td></tr>
+    </tbody>
+    <tbody>
+      <tr class="rc-ours"><th scope="rowgroup" rowspan="2">ScanNet++</th><th scope="row">LOC3D</th><td>72.8</td><td><strong>77.9</strong></td><td><strong>81.8</strong></td></tr>
+      <tr><th scope="row">Segment3D</th><td><strong>73.1</strong></td><td>76.9</td><td>80.2</td></tr>
+    </tbody>
+  </table>
+  <p class="rc-comparison-note" id="retrieval-caption">Frozen encoders with shared positive clicks. ScanNet-v2 validation, S3DIS Area 5, ScanNet++ validation. Bold marks the higher score. Main paper, Table 1.</p>
 </article>
 
-<article class="rc-section" id="segmentation-transfer" aria-labelledby="segmentation-transfer-heading">
-  <div class="rc-heading">
-    <h3 id="segmentation-transfer-heading">Transfer to object segmentation</h3>
-    <p>On ScanNet-v2 validation, end-to-end Mask3D fine-tuning reaches <strong>51.7% class-agnostic AP</strong> with LOC3D and 39.9% with Concerto, the strongest other initialization in Table 3.</p>
-    <a class="rc-exact" href="#instance-results">Mask3D scores and protocols</a>
-  </div>
-  <details class="rc-transfer-detail" id="downstream">
-    <summary id="interactive-results">Interactive segmentation with limited supervision</summary>
-    <p class="rc-transfer-note" data-rc-supervision-summary>With end-to-end fine-tuning, LOC3D leads its randomly initialized counterpart by 7.0 IoU@5 points at 1% of the training scenes and 0.4 points at 20%.</p>
-    <div class="rc-controls" data-rc-controls hidden>
-      <label>Supervision<select name="supervision"><option value="scenes">Fully labeled scenes</option><option value="points">Sparse point labels</option></select></label>
-      <label>Backbone<select name="adaptation"><option value="ft">Fine-tuned</option><option value="dec">Frozen</option></select></label>
-      <label>Metric<select name="clicks"><option value="5">IoU@5</option><option value="10">IoU@10</option></select></label>
-    </div>
-    <figure class="rc-figure rc-supervision" data-rc-supervision hidden>
-      <div class="rc-hero-chart" data-rc-chart></div>
-      <figcaption data-rc-supervision-caption></figcaption>
-    </figure>
-    <a class="rc-exact" href="#interactive-tables">Exact scores and protocols</a>
-  </details>
-</article>
-
-<div class="rc-section rc-details" id="detailed-results" aria-labelledby="detailed-results-heading">
-  <h3 id="detailed-results-heading">Detailed results</h3>
+<details class="rc-details" id="detailed-results">
+  <summary>Full tables and secondary evaluations</summary>
   <details class="rc-detail" id="retrieval-tables">
     <summary>Frozen point retrieval · All baselines</summary>
     <div class="rc-table-group" data-retrieval-table="scannet"><h4>ScanNet</h4>
@@ -331,13 +312,28 @@
     </div>
   </details>
   <details class="rc-detail" id="instance-results">
-    <summary>Class-agnostic instance segmentation · Mask3D</summary>
+    <summary id="segmentation-transfer">Class-agnostic instance segmentation · Mask3D</summary>
+    <p class="rc-transfer-note">On ScanNet-v2 validation, end-to-end Mask3D fine-tuning reaches <strong>51.7% class-agnostic AP</strong> with LOC3D and 39.9% with Concerto, the strongest other initialization in Table 3.</p>
     <div class="rc-table-group"><h4>Fine-tuned backbone</h4>
 <div class="ev-table-scroll" tabindex="0" role="region" aria-label="ScanNet-v2 validation. Class-agnostic Mask3D with full training supervision, the backbone and decoder are fine-tuned. Main paper, Table 3."><table><caption>ScanNet-v2 validation. Class-agnostic Mask3D with full training supervision, the backbone and decoder are fine-tuned. Main paper, Table 3.</caption><thead><tr><th scope="col">Method</th><th scope="col">Params</th><th scope="col">AP₂₅ (%) ↑</th><th scope="col">AP₅₀ (%) ↑</th><th scope="col">AP (%) ↑</th></tr></thead><tbody><tr><th scope="row">Sonata</th><td>40.6M</td><td>70.9</td><td>48.1</td><td>27.9</td></tr><tr><th scope="row">Concerto</th><td>40.6M</td><td>81.9</td><td>62.8</td><td>39.9</td></tr><tr><th scope="row">Utonia</th><td>39.1M</td><td>79.2</td><td>61.6</td><td>39.1</td></tr><tr class="ev-ours"><th scope="row">LOC3D</th><td>17.8M</td><td>86.6</td><td>73.0</td><td>51.7</td></tr></tbody></table></div>
     </div>
     <div class="rc-table-group"><h4>Frozen backbone</h4>
 <div class="ev-table-scroll" tabindex="0" role="region" aria-label="ScanNet-v2 validation. Class-agnostic Mask3D with full training supervision, the backbone is frozen and the decoder is trained. Main paper, Table 3."><table><caption>ScanNet-v2 validation. Class-agnostic Mask3D with full training supervision, the backbone is frozen and the decoder is trained. Main paper, Table 3.</caption><thead><tr><th scope="col">Method</th><th scope="col">Params</th><th scope="col">AP₂₅ (%) ↑</th><th scope="col">AP₅₀ (%) ↑</th><th scope="col">AP (%) ↑</th></tr></thead><tbody><tr><th scope="row">Mosaic3D</th><td>2.1M</td><td>45.7</td><td>18.5</td><td>7.3</td></tr><tr><th scope="row">Utonia</th><td>1.9M</td><td>62.9</td><td>36.8</td><td>18.6</td></tr><tr><th scope="row">Segment3D</th><td>1.7M</td><td>78.5</td><td>57.2</td><td>34.4</td></tr><tr class="ev-ours"><th scope="row">LOC3D</th><td>1.8M</td><td>79.6</td><td>58.0</td><td>34.7</td></tr><tr class="ev-ours"><th scope="row">LOC3D (dec0–3)</th><td>1.8M</td><td>81.2</td><td>60.6</td><td>37.5</td></tr></tbody></table></div>
     </div>
+  </details>
+  <details class="rc-transfer-detail" id="downstream">
+    <summary id="interactive-results">Interactive segmentation with limited supervision</summary>
+    <p class="rc-transfer-note" data-rc-supervision-summary>With end-to-end fine-tuning, LOC3D leads its randomly initialized counterpart by 7.0 IoU@5 points at 1% of the training scenes and 0.4 points at 20%.</p>
+    <div class="rc-controls" data-rc-controls hidden>
+      <label>Supervision<select name="supervision"><option value="scenes">Fully labeled scenes</option><option value="points">Sparse point labels</option></select></label>
+      <label>Backbone<select name="adaptation"><option value="ft">Fine-tuned</option><option value="dec">Frozen</option></select></label>
+      <label>Metric<select name="clicks"><option value="5">IoU@5</option><option value="10">IoU@10</option></select></label>
+    </div>
+    <figure class="rc-figure rc-supervision" data-rc-supervision hidden>
+      <div class="rc-hero-chart" data-rc-chart></div>
+      <figcaption data-rc-supervision-caption></figcaption>
+    </figure>
+    <a class="rc-exact" href="#interactive-tables">Exact scores and protocols</a>
   </details>
   <details class="rc-detail" id="interactive-tables">
     <summary>Interactive segmentation · AGILE3D</summary>
@@ -371,7 +367,7 @@
     <summary>Mask quality and semantic labeling</summary>
 <div class="ev-table-scroll" tabindex="0" role="region" aria-label="ScanNet-v2 validation, 20 classes and 312 scans. Each linear classifier is trained on predicted masks and held fixed when switching mask sources. Ground-truth masks exclude wall and floor. Supplement, Table 7."><table><caption>ScanNet-v2 validation, 20 classes and 312 scans. Each linear classifier is trained on predicted masks and held fixed when switching mask sources. Ground-truth masks exclude wall and floor. Supplement, Table 7.</caption><thead><tr><th scope="col">Object masks</th><th scope="col">3D mIoU (%)</th><th scope="col">3D + CLIP mIoU (%)</th></tr></thead><tbody><tr><th scope="row">Predicted (Mask3D)</th><td>53.32</td><td>64.96</td></tr><tr><th scope="row">Ground truth</th><td>61.19</td><td>79.16</td></tr></tbody></table></div>
   </details>
-</div>
+</details>
 </div></section>
 
 <section class="chapter tinted" id="parts"><div class="wide">

@@ -6,8 +6,7 @@ const modelStyles = {
   Sonata: ['Sonata', 'sonata'],
   Concerto: ['Concerto', 'concerto'],
   Utonia: ['Utonia', 'utonia'],
-  Segment3D: ['Segment3D', 'segment3d'],
-  PointINS: ['PointINS', 'pointins']
+  Segment3D: ['Segment3D', 'segment3d']
 };
 
 function el(tag, className, text) {
@@ -39,7 +38,7 @@ function readSeries(table, names, columns, metric = 0) {
 }
 
 // Plot only the measurements in the corresponding exact-values table.
-function curve({metric, budgets, xTitle, ticks, series, defaultIndex, budgetLabel, onSelect}) {
+function curve({metric, budgets, xTitle, ticks, series, defaultIndex, budgetLabel}) {
   const node = el('div', 'rc-curve');
   const metricTitle = el('p', 'rc-metric', metric);
   const frame = el('div', 'rc-frame');
@@ -121,7 +120,7 @@ function curve({metric, budgets, xTitle, ticks, series, defaultIndex, budgetLabe
     hit.style.width = (right - left) + '%';
     const scores = series.map(model => model.label + ' ' + (model.scores[i] ?? 'unreported'));
     hit.setAttribute('aria-label', budgetLabel(budget) + ', ' + metric + ': ' + scores.join(', '));
-    const activate = () => { if (onSelect) onSelect(i); else select(i); };
+    const activate = () => select(i);
     hit.addEventListener('pointerenter', activate);
     hit.addEventListener('focus', activate);
     hit.addEventListener('click', activate);
@@ -130,15 +129,21 @@ function curve({metric, budgets, xTitle, ticks, series, defaultIndex, budgetLabe
   frame.append(plot, el('p', 'rc-axis-title', xTitle));
   node.append(metricTitle, frame, readout);
   select(defaultIndex);
-  return {node, select};
+  return node;
+}
+
+function revealResult(id) {
+  const target = id && document.getElementById(id);
+  if (!target || !results.contains(target)) return;
+  for (let detail = target.closest('details'); detail; detail = detail.parentElement.closest('details')) {
+    detail.open = true;
+  }
 }
 
 function openDetails() {
   const params = new URLSearchParams(location.search);
-  for (const id of [location.hash.slice(1), params.get('result')]) {
-    const details = id && document.getElementById(id)?.closest('.rc-detail, .rc-transfer-detail');
-    if (details) details.open = true;
-  }
+  revealResult(location.hash.slice(1));
+  revealResult(params.get('result'));
 }
 
 if (results) {
@@ -160,7 +165,7 @@ if (results) {
     const metric = 'Multi-object IoU@' + clicks.value + ' (%)';
     const series = readSeries(table, ['LOC3D', 'LitePT-S* (scratch)', 'Sonata', 'Concerto', 'Utonia', 'Segment3D'], columns, metricIndex);
 
-    const {node} = curve({
+    const node = curve({
       metric, budgets, series, ticks: [30, 40, 50, 60, 70, 80, 90], defaultIndex: 0,
       xTitle: sceneBudget ? 'Fully labeled training scenes (%)' : 'Labeled points per training scene',
       budgetLabel: budget => sceneBudget ? budget + ' of training scenes' : budget + ' points per scene'
@@ -201,40 +206,9 @@ if (results) {
   restoreSupervision();
   controls.hidden = figure.hidden = false;
 
-  const retrieval = results.querySelector('[data-rc-retrieval]');
-  const retrievalControls = results.querySelector('[data-rc-retrieval-controls]');
-  const budgetButtons = [...retrievalControls.querySelectorAll('button')];
-  const budgets = budgetButtons.map(b => b.textContent.trim());
-  const panels = [];
-  function selectAcross(index) {
-    panels.forEach(panel => panel.select(index));
-    budgetButtons.forEach((b, i) => b.setAttribute('aria-pressed', String(i === index)));
-  }
-  budgetButtons.forEach((b, i) => b.addEventListener('click', () => selectAcross(i)));
-  const datasets = [
-    ['scannet', 'ScanNet', 'ScanNet-v2 validation'],
-    ['s3dis', 'S3DIS', 'S3DIS Area 5'],
-    ['scannetpp', 'ScanNet++', 'ScanNet++ validation']
-  ];
-  for (const [key, title, split] of datasets) {
-    const table = results.querySelector('[data-retrieval-table="' + key + '"] table');
-    const series = readSeries(table, ['LOC3D', 'Segment3D', 'PointINS'], [2, 3, 4]);
-    const panel = curve({
-      metric: 'Object-weighted retrieval AP (%)', budgets, xTitle: 'Positive clicks',
-      ticks: [60, 70, 80, 90, 100], series, defaultIndex: 0,
-      budgetLabel: n => n + ' clicks', onSelect: selectAcross
-    });
-    panels.push(panel);
-    const card = el('figure', 'rc-figure rc-retrieval');
-    card.append(el('h4', '', title), panel.node,
-      el('figcaption', '', split + ' · Frozen full-scene point retrieval · Main paper, Table 1.'));
-    retrieval.append(card);
-  }
-  retrievalControls.hidden = retrieval.hidden = false;
   window.addEventListener('hashchange', openDetails);
   window.addEventListener('popstate', restoreSupervision);
   for (const link of results.querySelectorAll('.rc-exact')) {
-    const details = document.getElementById(link.hash.slice(1));
-    if (details?.matches('.rc-detail')) link.addEventListener('click', () => { details.open = true; });
+    link.addEventListener('click', () => revealResult(link.hash.slice(1)));
   }
 }
