@@ -58,14 +58,6 @@
 <p class="abstract-text">Many tasks require reasoning about individual objects rather than semantic categories. Self-supervised 3D representations excel at semantic understanding, yet their features often blend neighboring objects of the same category. Instance-aware alternatives mostly train networks to predict masks lifted from 2D segmentation models, although these masks are often incomplete and inconsistent across views. We present LOC3D, a pretraining method that instead learns from the relations a mask implies: points inside a mask should be similar, and points outside it distinct. These relations remain reliable even when a mask as a whole is not. LOC3D lifts class-agnostic SAM 2 masks from rendered views into 3D and uses them as contrastive grouping supervision, without distilling 2D features. With the same masks, data, and backbone, this yields substantially more instance-aware features than predicting the masks directly. Pretrained on only 2,930 synthetic Structured3D scenes without any 3D annotations, its frozen features separate instances in real scans better than larger general-purpose and instance-aware representations trained on real data. As an initialization, it transfers across class-agnostic instance segmentation and interactive segmentation and helps most when labels are scarce, with 1% of the ScanNet training scenes, it improves interactive IoU@5 by 14.7 points over the best other pretrained backbone.</p>
 </div></section>
 
-<section class="chapter" id="objects" aria-labelledby="objects-heading"><div class="wide">
-<div class="chapter-intro"><h2 id="objects-heading">Objects, not categories</h2><p>Semantic 3D features blend neighboring objects of the same category. With the same click on one of four identical armchairs, Utonia-S lights up all four, while LOC3D lights up only the clicked one. LOC3D’s k-means clusters also keep the four chairs apart.</p></div>
-<figure class="clip-figure">
-  <div class="clip-frame"><video data-loop muted loop playsinline preload="none" width="1920" height="1080" poster="static/teaser/loc3d-vs-utonia.webp" aria-label="LOC3D and Utonia-S side by side on four identical armchairs: feature PCA, similarity to the same click, and k-means clusters"><source src="static/teaser/loc3d-vs-utonia.mp4" type="video/mp4"><source src="static/teaser/loc3d-vs-utonia.webm" type="video/webm"></video></div>
-  <figcaption>Frozen LOC3D and Utonia-S features on ScanNet scene0423_00, shown as feature PCA, cosine similarity to the same click, and k-means clusters (K = 5).</figcaption>
-</figure>
-</div></section>
-
 <section class="chapter tinted" id="method"><div class="wide">
 <div class="chapter-intro"><h2>Learning from mask relations</h2><p>Each mask defines which 3D points should be close in feature space. Overlapping proposals can describe both an object and one of its parts.</p></div>
 <figure class="lm" id="lm-flow">
@@ -275,6 +267,14 @@
 <section class="chapter tinted" id="parts"><div class="wide">
 <div class="chapter-intro"><h2>From objects to parts</h2><p>Compare LOC3D and Segment3D on the same positive and negative clicks. Select a whole chair, isolate its seat, or exclude a table’s pedestal.</p></div>
 <div id="part-study"></div>
+</div></section>
+
+<section class="chapter" id="objects" aria-labelledby="objects-heading"><div class="wide">
+<div class="chapter-intro"><h2 id="objects-heading">Objects, not categories</h2><p>Semantic 3D features blend neighboring objects of the same category. With the same click on one of four identical armchairs, Utonia-S lights up all four, while LOC3D lights up only the clicked one. LOC3D’s k-means clusters also keep the four chairs apart.</p></div>
+<figure class="clip-figure">
+  <div class="clip-frame"><video data-loop muted loop playsinline preload="none" width="1920" height="1080" poster="static/teaser/loc3d-vs-utonia.webp" aria-label="LOC3D and Utonia-S side by side on four identical armchairs: feature PCA, similarity to the same click, and k-means clusters"><source src="static/teaser/loc3d-vs-utonia.mp4" type="video/mp4"><source src="static/teaser/loc3d-vs-utonia.webm" type="video/webm"></video></div>
+  <figcaption>Frozen LOC3D and Utonia-S features on ScanNet scene0423_00, shown as feature PCA, cosine similarity to the same click, and k-means clusters (K = 5).</figcaption>
+</figure>
 </div></section>
 
 <section class="chapter" id="video"><div class="wide video-block">
