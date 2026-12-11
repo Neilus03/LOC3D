@@ -5,7 +5,7 @@
 <meta name="description" content="Explore the object-centric point features learned by LOC3D from 2D mask relations. Query rooms, replay object and part selections, and compare frozen 3D encoders.">
 <meta name="theme-color" content="#ffffff"><script src="static/js/theme.js"></script><link rel="icon" href="static/feature-mark.svg" type="image/svg+xml" sizes="any">
 <link rel="preload" as="font" href="static/fonts/inter-latin.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="static/css/site.css?v=20261210-title-assemble">
+<link rel="stylesheet" href="static/css/site.css?v=20261211-example-previews">
 <link rel="stylesheet" href="static/css/studies.css?v=20261210-results"><link rel="stylesheet" href="static/css/evidence.css?v=20261210-results"><link rel="stylesheet" href="static/css/method.css?v=20261210-captions"><link rel="stylesheet" href="static/css/native.css?v=20261210-explorer">
 <script src="static/js/site.js" defer></script>
 <script type="module" src="static/js/studies.js?v=20261210-results"></script><script src="static/js/evidence.js" defer></script><script src="static/js/method.js?v=20261210-captions" defer></script><script type="module" src="static/js/native.js?v=20261210-explorer"></script></head>
@@ -245,13 +245,27 @@
 <nav id="examples" class="example-index" aria-labelledby="examples-heading">
   <h2 id="examples-heading">Interactive examples</h2>
   <ul>
-    <li><a href="#rooms">
-      <img src="static/previews/room-pca.webp" srcset="static/previews/room-pca-small.webp 178w, static/previews/room-pca.webp 387w" sizes="(max-width: 740px) 4.75rem, 17vw" width="260" height="134" alt="" loading="lazy">
-      <span><strong>Explore a room</strong><small>Frozen point features</small></span>
+    <li><a class="example-card" href="#rooms" aria-labelledby="example-room-title" aria-describedby="example-room-description">
+      <div class="example-preview" aria-hidden="true">
+        <div><span>Input RGB</span><img src="static/figures/rgb.webp" width="1080" height="778" alt="" loading="lazy" decoding="async"></div>
+        <div><span>Point similarity</span><img src="static/figures/loc3d-similarity.webp" width="1080" height="778" alt="" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="example-copy">
+        <h3 id="example-room-title">Explore a room</h3>
+        <p id="example-room-description">Orbit a 3D scan and click any surface to see where else similar features appear.</p>
+        <span class="example-action">Open 3D viewer <span aria-hidden="true">→</span></span>
+      </div>
     </a></li>
-    <li><a href="#parts">
-      <img src="static/previews/part-selection.webp" srcset="static/previews/part-selection-small.webp 179w, static/previews/part-selection.webp 388w" sizes="(max-width: 740px) 4.75rem, 17vw" width="260" height="134" alt="" loading="lazy">
-      <span><strong>Objects and parts</strong><small>Positive and negative clicks</small></span>
+    <li><a class="example-card" href="#parts" aria-labelledby="example-parts-title" aria-describedby="example-parts-description">
+      <div class="example-preview" aria-hidden="true">
+        <div><span>Whole chair</span><img src="static/studies/office-loc3d-1.webp" width="627" height="786" alt="" loading="lazy" decoding="async"></div>
+        <div><span>Seat only</span><img src="static/studies/office-loc3d-2.webp" width="627" height="786" alt="" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="example-copy">
+        <h3 id="example-parts-title">From objects to parts</h3>
+        <p id="example-parts-description">Replay positive and negative clicks to select a whole object or isolate a part, such as a chair seat.</p>
+        <span class="example-action">Replay the clicks <span aria-hidden="true">→</span></span>
+      </div>
     </a></li>
   </ul>
 </nav>
