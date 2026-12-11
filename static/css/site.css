@@ -151,13 +151,26 @@ h1,h2,h3{line-height:1.12}
 .resource svg { grid-row:span 2 }
 .resource small { grid-column:2; font-size:.66rem; font-weight:480; color:var(--muted) }
 .teaser-band { background:var(--surface) }
-.hero-clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.3vw,18px)}
+.hero-clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));--clip-gap:clamp(12px,1.3vw,18px);gap:var(--clip-gap)}
 .hero-clip,.clip-figure{min-width:0}
-.clip-figure{width:min(100%,calc((100svh - 190px) * 16 / 9));margin-inline:auto}
+.clip-figure{width:min(100%,calc((var(--layout-height,100svh) - 190px) * 16 / 9));margin-inline:auto}
 .clip-frame{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fff}
-.clip-frame video{display:block;width:100%;height:100%;object-fit:cover}
+.clip-frame video{display:block;width:100%;height:100%;object-fit:contain}
 .hero-clip figcaption,.clip-figure figcaption{margin-top:.6rem;max-width:62ch;font-size:.86rem;line-height:1.5;color:var(--muted)}
 .hero-clip figcaption b{color:var(--ink);font-weight:640}
+/* Match the 80% desktop layout. Height limits account for the scaled CSS pixels. */
+@media (min-width:64em) and (pointer:fine){
+  :root{zoom:.8;--layout-height:125svh}
+  .hero-clips{
+    --clip-height:max(12rem,calc(var(--layout-height) - 750px));
+    width:min(100%,calc(var(--clip-height) * 32 / 9 + var(--clip-gap)));
+    margin-inline:auto;
+  }
+}
+@media (min-width:64em) and (pointer:fine) and (max-height:850px){
+  .title-block{padding-block:34px 25px}
+  .hero-clips{--clip-height:max(12rem,calc(var(--layout-height) - 695px))}
+}
 @media(max-width:600px){.hero-clips{grid-template-columns:minmax(0,1fr);gap:1.1rem}}
 .hero-figure { min-width:0; overflow:hidden; background:var(--surface); border:1px solid var(--line); border-radius:12px }
 .hero-figure-meta,.hero-figure figcaption{justify-content:space-between;padding:.65rem 1rem;gap:.6rem}
