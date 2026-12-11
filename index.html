@@ -5,9 +5,9 @@
 <meta name="description" content="Explore the object-centric point features learned by LOC3D from 2D mask relations. Query rooms, replay object and part selections, and compare frozen 3D encoders.">
 <meta name="theme-color" content="#ffffff"><script src="static/js/theme.js"></script><link rel="icon" href="static/feature-mark.svg" type="image/svg+xml" sizes="any">
 <link rel="preload" as="font" href="static/fonts/inter-latin.woff2" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="static/css/site.css?v=20261211-example-previews">
+<link rel="stylesheet" href="static/css/site.css?v=20261211-teaser-clips">
 <link rel="stylesheet" href="static/css/studies.css?v=20261210-results"><link rel="stylesheet" href="static/css/evidence.css?v=20261210-results"><link rel="stylesheet" href="static/css/method.css?v=20261210-captions"><link rel="stylesheet" href="static/css/native.css?v=20261210-explorer">
-<script src="static/js/site.js" defer></script>
+<script src="static/js/site.js?v=20261211-teaser-clips" defer></script>
 <script type="module" src="static/js/studies.js?v=20261210-results"></script><script src="static/js/evidence.js" defer></script><script src="static/js/method.js?v=20261210-captions" defer></script><script type="module" src="static/js/native.js?v=20261210-explorer"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
 <header class="mast"><div class="wide mast-inner">
@@ -41,36 +41,29 @@
 <a class="primary" href="#examples"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 2 13 8-6 1-2 6z"/></svg> Interactive examples</a>
 </div></div></div>
 <div class="teaser-band"><div class="wide">
-<figure id="teaser" class="hero-figure" aria-label="Interactive ScanNet comparison" data-native-scan="scene0616_00">
-<div class="hero-figure-meta">
-  <span>ScanNet</span>
-  <div class="hero-modes" role="group" aria-label="LOC3D representation">
-    <button type="button" data-hero-mode="pca" aria-pressed="true">Feature PCA</button>
-    <button type="button" data-hero-mode="similarity" aria-pressed="false">Point similarity</button>
-    <button type="button" data-hero-mode="clusters" aria-pressed="false">K-means clusters</button>
-  </div>
+<div class="hero-clips" id="teaser">
+<figure class="hero-clip">
+  <div class="clip-frame"><video data-loop autoplay muted loop playsinline preload="auto" width="1280" height="720" poster="static/teaser/features.webp" aria-label="A ScanNet lounge: the input scan turns into LOC3D feature PCA colors, then into k-means clusters"><source src="static/teaser/features.mp4" type="video/mp4"><source src="static/teaser/features.webm" type="video/webm"></video></div>
+  <figcaption><b>Objects emerge in the features.</b> Frozen LOC3D features on a ScanNet lounge, shown as PCA colors, then as k-means clusters.</figcaption>
+</figure>
+<figure class="hero-clip">
+  <div class="clip-frame"><video data-loop autoplay muted loop playsinline preload="auto" width="1280" height="720" poster="static/teaser/click.webp" aria-label="Four identical armchairs: each click lights up only the clicked chair in LOC3D feature similarity"><source src="static/teaser/click.mp4" type="video/mp4"><source src="static/teaser/click.webm" type="video/webm"></video></div>
+  <figcaption><b>One click, one object.</b> Similarity to the clicked point selects a single armchair among four identical ones.</figcaption>
+</figure>
 </div>
-<div class="hero-wipe">
-  <div class="hero-art">
-    <img class="hero-rgb" width="1080" height="778" src="static/figures/rgb.webp" alt="Input RGB view of a ScanNet room with neighboring chairs">
-    <img data-teaser-output="pca" width="1080" height="778" src="static/figures/loc3d-pca.webp" alt="LOC3D point features colored by their first three principal components">
-    <img data-teaser-output="similarity" width="1080" height="778" src="static/figures/loc3d-similarity.webp" alt="Cosine similarity of LOC3D point features to the marked point" hidden>
-    <img data-teaser-output="clusters" width="1080" height="778" src="static/figures/loc3d-clusters.webp" alt="Predicted foreground clusters from LOC3D features, with background points in gray" hidden>
-  </div>
-  <div class="wipe-rule" aria-hidden="true"><span><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m7 6-4 4 4 4m6-8 4 4-4 4"/></svg></span></div>
-  <input type="range" id="teaser-divider" aria-label="RGB and LOC3D comparison divider" aria-describedby="teaser-note" min="0" max="100" value="50">
-</div>
-<div class="field-labels"><span><i></i>Input RGB</span><span><i></i>LOC3D · <b id="teaser-readout">Feature PCA</b></span></div>
-<figcaption>
-  <span id="teaser-note" aria-live="polite">Colors show the first three principal components of the frozen point features.</span>
-  <a class="orbit-link" data-orbit-link href="?scene=scene0616_00&amp;mode=pca#rooms">Open the teaser room in the 3D explorer</a>
-  <button type="button" class="expand-tool" data-expand=".hero-figure" data-expand-name="teaser" aria-label="Expand teaser">Expand</button>
-</figcaption></figure>
 </div></div>
 
 <section id="abstract" class="abstract-section" aria-labelledby="abstract-heading"><div class="wide abstract-block">
 <h2 id="abstract-heading">Abstract</h2>
 <p class="abstract-text">Many tasks require reasoning about individual objects rather than semantic categories. Self-supervised 3D representations excel at semantic understanding, yet their features often blend neighboring objects of the same category. Instance-aware alternatives mostly train networks to predict masks lifted from 2D segmentation models, although these masks are often incomplete and inconsistent across views. We present LOC3D, a pretraining method that instead learns from the relations a mask implies: points inside a mask should be similar, and points outside it distinct. These relations remain reliable even when a mask as a whole is not. LOC3D lifts class-agnostic SAM 2 masks from rendered views into 3D and uses them as contrastive grouping supervision, without distilling 2D features. With the same masks, data, and backbone, this yields substantially more instance-aware features than predicting the masks directly. Pretrained on only 2,930 synthetic Structured3D scenes without any 3D annotations, its frozen features separate instances in real scans better than larger general-purpose and instance-aware representations trained on real data. As an initialization, it transfers across class-agnostic instance segmentation and interactive segmentation and helps most when labels are scarce, with 1% of the ScanNet training scenes, it improves interactive IoU@5 by 14.7 points over the best other pretrained backbone.</p>
+</div></section>
+
+<section class="chapter" id="objects" aria-labelledby="objects-heading"><div class="wide">
+<div class="chapter-intro"><h2 id="objects-heading">Objects, not categories</h2><p>Semantic 3D features blend neighboring objects of the same category. With the same click on one of four identical armchairs, Utonia-S lights up all four, while LOC3D lights up only the clicked one. LOC3D’s k-means clusters also keep the four chairs apart.</p></div>
+<figure class="clip-figure">
+  <div class="clip-frame"><video data-loop muted loop playsinline preload="none" width="1920" height="1080" poster="static/teaser/loc3d-vs-utonia.webp" aria-label="LOC3D and Utonia-S side by side on four identical armchairs: feature PCA, similarity to the same click, and k-means clusters"><source src="static/teaser/loc3d-vs-utonia.mp4" type="video/mp4"><source src="static/teaser/loc3d-vs-utonia.webm" type="video/webm"></video></div>
+  <figcaption>Frozen LOC3D and Utonia-S features on ScanNet scene0423_00, shown as feature PCA, cosine similarity to the same click, and k-means clusters (K = 5).</figcaption>
+</figure>
 </div></section>
 
 <section class="chapter tinted" id="method"><div class="wide">

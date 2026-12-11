@@ -65,36 +65,41 @@ document.addEventListener('pointercancel', event => {
   }
 }, true);
 
-const wipe = document.querySelector('.hero-wipe');
-const divider = document.getElementById('teaser-divider');
-const representations = {
-  pca: ['Feature PCA', 'Colors show the first three principal components of the frozen point features.'],
-  similarity: ['Point similarity', 'Color shows cosine similarity to the marked query point.'],
-  clusters: ['Predicted clusters', 'Spherical k-means is fitted on annotated foreground features. The annotations set K and align the cluster colors. Background is gray.']
-};
-const heroModes = [...document.querySelectorAll('[data-hero-mode]')];
-const outputs = document.querySelectorAll('[data-teaser-output]');
-const readout = document.getElementById('teaser-readout');
-const note = document.getElementById('teaser-note');
+// Slider teaser (kept for pages that still carry it).
+{
+  const wipe = document.querySelector('.hero-wipe');
+  const divider = document.getElementById('teaser-divider');
+  if (wipe && divider) {
+    const representations = {
+      pca: ['Feature PCA', 'Colors show the first three principal components of the frozen point features.'],
+      similarity: ['Point similarity', 'Color shows cosine similarity to the marked query point.'],
+      clusters: ['Predicted clusters', 'Spherical k-means is fitted on annotated foreground features. The annotations set K and align the cluster colors. Background is gray.']
+    };
+    const heroModes = [...document.querySelectorAll('[data-hero-mode]')];
+    const outputs = document.querySelectorAll('[data-teaser-output]');
+    const readout = document.getElementById('teaser-readout');
+    const note = document.getElementById('teaser-note');
 
-function moveDivider() {
-  wipe.style.setProperty('--wipe', divider.value + '%');
-  divider.setAttribute('aria-valuetext', divider.value + '% RGB, ' + (100 - divider.value) + '% ' + readout.textContent);
+    function moveDivider() {
+      wipe.style.setProperty('--wipe', divider.value + '%');
+      divider.setAttribute('aria-valuetext', divider.value + '% RGB, ' + (100 - divider.value) + '% ' + readout.textContent);
+    }
+    divider.addEventListener('input', moveDivider);
+    moveDivider();
+
+    heroModes.forEach(button => button.addEventListener('click', () => {
+      const mode = button.dataset.heroMode;
+      for (const output of outputs) output.hidden = output.dataset.teaserOutput !== mode;
+      for (const option of heroModes) option.setAttribute('aria-pressed', String(option === button));
+      const [label, description] = representations[mode];
+      const orbit = wipe.closest('figure').querySelector('[data-orbit-link]');
+      orbit.href = '?scene=scene0616_00&mode=' + (mode === 'clusters' ? 'kmeans' : mode) + '#rooms';
+      readout.textContent = label;
+      note.textContent = description;
+      moveDivider();
+    }));
+  }
 }
-divider.addEventListener('input', moveDivider);
-moveDivider();
-
-heroModes.forEach(button => button.addEventListener('click', () => {
-  const mode = button.dataset.heroMode;
-  for (const output of outputs) output.hidden = output.dataset.teaserOutput !== mode;
-  for (const option of heroModes) option.setAttribute('aria-pressed', String(option === button));
-  const [label, description] = representations[mode];
-  const orbit = wipe.closest('figure').querySelector('[data-orbit-link]');
-  orbit.href = '?scene=scene0616_00&mode=' + (mode === 'clusters' ? 'kmeans' : mode) + '#rooms';
-  readout.textContent = label;
-  note.textContent = description;
-  moveDivider();
-}));
 
 document.querySelectorAll('[data-expand]').forEach(button => {
   const panel = button.closest(button.dataset.expand);
@@ -237,3 +242,27 @@ filmTrack.track.mode = 'hidden';
 showChapters();
 movie.addEventListener('timeupdate', updateChapter);
 document.getElementById('replica-cue').addEventListener('click', () => seekFilm(138));
+
+// Teaser clips: muted loops play only while on screen; reduced motion shows controls instead.
+{
+  const clips = [...document.querySelectorAll('video[data-loop]')];
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const onScreen = new Map();
+  function sync(video) {
+    if (still.matches) { video.pause(); video.controls = true; return; }
+    video.controls = false;
+    if (onScreen.get(video) && !document.hidden) {
+      if (video.preload === 'none') video.preload = 'auto';
+      const started = video.play();
+      if (started) started.catch(() => {});
+    } else video.pause();
+  }
+  if (clips.length && 'IntersectionObserver' in window) {
+    const watch = new IntersectionObserver(entries => {
+      for (const entry of entries) { onScreen.set(entry.target, entry.isIntersecting); sync(entry.target); }
+    }, {rootMargin: '160px 0px'});
+    clips.forEach(video => watch.observe(video));
+    document.addEventListener('visibilitychange', () => clips.forEach(sync));
+    still.addEventListener?.('change', () => clips.forEach(sync));
+  }
+}

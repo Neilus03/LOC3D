@@ -151,6 +151,14 @@ h1,h2,h3{line-height:1.12}
 .resource svg { grid-row:span 2 }
 .resource small { grid-column:2; font-size:.66rem; font-weight:480; color:var(--muted) }
 .teaser-band { background:var(--surface) }
+.hero-clips{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.3vw,18px)}
+.hero-clip,.clip-figure{min-width:0}
+.clip-figure{width:min(100%,calc((100svh - 190px) * 16 / 9));margin-inline:auto}
+.clip-frame{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:#fff}
+.clip-frame video{display:block;width:100%;height:100%;object-fit:cover}
+.hero-clip figcaption,.clip-figure figcaption{margin-top:.6rem;max-width:62ch;font-size:.86rem;line-height:1.5;color:var(--muted)}
+.hero-clip figcaption b{color:var(--ink);font-weight:640}
+@media(max-width:600px){.hero-clips{grid-template-columns:minmax(0,1fr);gap:1.1rem}}
 .hero-figure { min-width:0; overflow:hidden; background:var(--surface); border:1px solid var(--line); border-radius:12px }
 .hero-figure-meta,.hero-figure figcaption{justify-content:space-between;padding:.65rem 1rem;gap:.6rem}
 .hero-figure-meta>span{font-size:.78rem;font-weight:650;color:var(--ink)}
