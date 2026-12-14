@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "Please cite LOC3D when using this software or the released model weights."
+title: "LOC3D: Learning Object-Centric 3D Representations from 2D Mask Relations"
+type: software
+authors:
+  - family-names: de la Fuente
+    given-names: Neil
+    email: nedela@ethz.ch
+  - family-names: Yue
+    given-names: Yuanwen
+  - family-names: Erbach
+    given-names: Julius
+  - family-names: Lenssen
+    given-names: Jan Eric
+  - family-names: Schindler
+    given-names: Konrad
+repository-code: "https://github.com/Neilus03/LOC3D"
+url: "https://neilus03.github.io/LOC3D/"
+version: "1.0.0"
+license: MIT

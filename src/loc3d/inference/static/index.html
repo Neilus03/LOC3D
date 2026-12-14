@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LOC3D · Scene explorer</title>
+  <link rel="stylesheet" href="/viewer.css">
+</head>
+<body>
+<header><strong><svg width="29" height="32" viewBox="0 0 30 32" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 9l13-7 13 7v14l-13 7-13-7zm0 0 13 7 13-7M15 16v14"/><path stroke="#138678" d="M9 13v6l6 3 6-3v-6"/></svg> LOC3D</strong><span>Scene explorer</span>
+  <button id="example">Example room</button>
+  <label class="button" for="file">Open scene</label><input id="file" hidden type="file" accept=".npz,.ply">
+</header>
+<main>
+<section>
+  <canvas tabindex="0" aria-label="3D point cloud. Drag to rotate, scroll to zoom and select points with a click."></canvas>
+  <div class="corner"><b id="scene"></b><small id="count"></small></div>
+  <button id="home">Fit view</button>
+  <div class="hint">Drag to orbit · Shift-drag to pan · Scroll to zoom</div>
+</section>
+<aside>
+  <nav aria-label="Inference mode"></nav>
+  <h2 id="title"></h2><p id="help"></p>
+  <div id="sign"><button data-sign="1" aria-pressed="true">+ Foreground</button><button data-sign="0">− Background</button></div>
+  <label id="cut">Confidence <output>0.50</output><input type="range" min="0" max="100" value="50"></label>
+  <div id="tools"><button id="undo">Undo</button><button id="clear">Reset</button><button id="fixed">Try clicks</button></div>
+  <div class="row"><button id="rgb">Show RGB</button><button id="save" disabled>Export NPZ</button></div>
+  <p id="status" role="status" aria-live="polite">Opening scene…</p>
+  <footer><small id="id"></small><br>Local session · No remote inference</footer>
+</aside>
+</main>
+<script type="module" src="/viewer.mjs"></script>
+</body>
+</html>

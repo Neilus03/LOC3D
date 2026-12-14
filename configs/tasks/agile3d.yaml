@@ -1,0 +1,63 @@
+schema: loc3d_task_recipe/v1
+task: agile3d
+seed: 42
+encoder_initialization:
+  kind: pretrained_checkpoint
+  checkpoint: ${LOC3D_BACKBONE_CHECKPOINT}
+decoder_initialization:
+  seed: 20260912
+paths:
+  litept_root: ${LOC3D_LITEPT_ROOT}
+  scan_folder: ${LOC3D_AGILE3D_SCANS}
+  train_list: ${LOC3D_AGILE3D_TRAIN_LIST}
+  val_list: ${LOC3D_AGILE3D_VAL_LIST}
+  normal_root: ${LOC3D_AGILE3D_NORMALS}
+  decoder_initialization: null
+  single_object_root: ${LOC3D_AGILE3D_OBJECTS}
+  output_root: ${LOC3D_OUTPUT_DIR}
+protocol:
+  randomness_contract: epoch_loader_and_batch_episode_seed_v1
+  input_features: rgbn6
+  multi_scale: false
+  coordinate_contract: official_agile3d_per_axis_minimum
+  quantization_backend: numpy_utility_compat_v1
+  voxel_size_m: 0.05
+  batch_size: 5
+  val_batch_size: 1
+  epochs: 1100
+  val_epochs: 50
+  lr_drop: [1000]
+  max_num_clicks: 20
+model:
+  backbone_name: litept_s_star
+  litept_variant: litept_s_star
+  litept_root: ${LOC3D_LITEPT_ROOT}
+  in_channels: 6
+  feature_dim: 72
+  hidden_dim: 128
+  num_heads: 8
+  dim_feedforward: 1024
+  num_decoders: 3
+  num_bg_queries: 10
+  dropout: 0
+  pre_norm: false
+  max_click_events: 200
+  normalize_pos_enc: true
+  gauss_scale: 1
+  aux: true
+  freeze_encoder: false
+optimizer:
+  decoder_learning_rate: 0.0001
+  encoder_learning_rate_multiplier: 1.0
+  weight_decay: 0.0001
+  clip_norm: 0.1
+loss:
+  bce_weight: 1
+  dice_weight: 2
+  alpha: 0.8
+  beta: 2
+  radius: 0.3
+runtime:
+  num_workers: 2
+evaluation:
+  backbone_batchnorm_policy: train_no_update

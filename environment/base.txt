@@ -1,0 +1,8 @@
+# Shared numerical and file formats
+numpy==2.4.3
+scipy==1.17.0
+PyYAML==6.0.3
+Pillow==12.0.0
+opencv-python-headless==4.13.0.92
+imageio==2.37.2
+plyfile==1.1.3

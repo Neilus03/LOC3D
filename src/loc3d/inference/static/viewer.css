@@ -1,0 +1,41 @@
+:root{font:15px/1.5 system-ui,sans-serif;color:#182c32;background:#fff;--line:#d6dfdf;--teal:#076d63}
+*{box-sizing:border-box}
+body{margin:0}
+header,strong,nav,.row,#tools,#sign{display:flex;align-items:center;gap:8px}
+header{padding:15px 24px;border-bottom:1px solid var(--line);gap:14px}
+strong{font-size:22px;letter-spacing:-.7px}
+header span,small,footer,.hint{color:#516770;font-size:13px}
+#example{margin-left:auto}
+button,.button{cursor:pointer;font:inherit;font-size:13px;font-weight:550;color:inherit;padding:9px 12px;border-radius:8px;border:1px solid var(--line);background:white}
+button:disabled{opacity:.45;cursor:default}
+button:not(:disabled):hover,.button:hover{border-color:var(--teal)}
+button[aria-pressed=true],.button,#save:enabled{background:var(--teal);color:white;border-color:transparent}
+[data-sign="0"][aria-pressed=true]{background:#ba3e31}
+main{display:grid;grid-template-columns:minmax(0,1fr) 354px;height:calc(100dvh - 72px)}
+section{position:relative;background:radial-gradient(#fff,#ebf1f1);min-height:300px;overflow:hidden}
+canvas{width:100%;height:100%;touch-action:none;cursor:crosshair;position:absolute}
+.corner,.hint,#home{position:absolute;top:20px;left:22px}
+.corner,.hint{pointer-events:none;background:#ffffffdc;padding:5px 10px;border-radius:8px;max-width:62%;overflow-wrap:anywhere}
+.corner small{display:block}
+#home{left:auto;right:20px}
+.hint{top:auto;bottom:18px}
+aside{padding:20px;border-left:1px solid var(--line);overflow:auto;display:flex;flex-direction:column;gap:16px}
+nav{gap:2px;background:#edf3f3;border-radius:10px;padding:3px}
+nav button{border:none;padding:9px 5px;background:transparent}
+aside button{flex:1}
+h2,p{margin:0}
+h2{font-size:20px;margin-top:10px;letter-spacing:-.4px}
+p{font-size:14px;color:#46616a}
+#status{background:#edf6f5;padding:12px;border-radius:8px;overflow-wrap:anywhere}
+#status.error{background:#fff0ed;color:#9a3025}
+footer{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+#id{font:12px monospace}
+#cut input{width:100%;accent-color:var(--teal)}
+output{float:right;font-variant-numeric:tabular-nums}
+[hidden]{display:none!important}
+@media(max-width:790px){
+ header{padding:10px;gap:6px}header span,.hint{display:none}
+ strong{font-size:17px}header button,.button{font-size:12px;padding:8px}
+ main{display:block;height:auto}section{height:49dvh}.corner{left:10px;top:8px;font-size:12px}
+ #home{top:10px;right:10px}aside{padding:12px;gap:10px;border:0}h2{margin:0}
+}

@@ -1,0 +1,23 @@
+Bootstrap: docker
+From: python:3.12.8-slim-bookworm
+
+%files
+    .venv/lib/python3.12/site-packages /opt/loc3d/site
+    .venv/share/loc3d/LitePT/litept /opt/loc3d/LitePT/litept
+    .venv/share/loc3d/LitePT/libs/pointrope /opt/loc3d/LitePT/libs/pointrope
+    .venv/share/loc3d/LitePT/LICENSE /opt/loc3d/LitePT/LICENSE
+
+%environment
+    export PYTHONPATH=/opt/loc3d/site
+    export LOC3D_LITEPT_ROOT=/opt/loc3d/LitePT
+    export PYTHONNOUSERSITE=1
+    export PYTHONDONTWRITEBYTECODE=1
+
+%runscript
+    exec python -m loc3d "$@"
+
+%test
+    export PYTHONPATH=/opt/loc3d/site LOC3D_LITEPT_ROOT=/opt/loc3d/LitePT
+    export PYTHONDONTWRITEBYTECODE=1
+    python -c 'import torch, cv2, flash_attn, pointrope, pointops._C, spconv.pytorch'
+    LOC3D_WEIGHTS_DIR=/tmp/loc3d-test python -m loc3d doctor --cpu

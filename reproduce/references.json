@@ -1,0 +1,73 @@
+{
+  "schema": "loc3d.references.v1",
+  "source": "archived validation",
+  "units": "percent except cNoC80 (clicks)",
+  "models": {
+    "loc3d-encoder-e150": {
+      "sha256": "25177dd57ad37247109300f6e3bbf59f1d2f6af5c72e72576ba0669d85a1d231",
+      "config": "configs/pretrain/structured3d.yaml",
+      "epoch": 150,
+      "metrics": {
+        "scannet": {
+          "scenes": 312,
+          "objects": 10357,
+          "trials": 31071,
+          "rAP@5": 77.4820652269223,
+          "rAP@10": 83.02059883243412,
+          "rAP@20": 87.11387781496036,
+          "cNoC80": 7.551704161436709,
+          "Hit80": 81.85124392520356
+        },
+        "s3dis": {
+          "scenes": 68,
+          "objects": 2348,
+          "trials": 7044,
+          "rAP@5": 81.531862495791,
+          "rAP@10": 86.70244757343222,
+          "rAP@20": 90.39999426990423,
+          "cNoC80": 5.885150482680295,
+          "Hit80": 89.23906871095969
+        },
+        "scannetpp": {
+          "scenes": 50,
+          "objects": 5303,
+          "trials": 15909,
+          "rAP@5": 72.78177150793302,
+          "rAP@10": 77.87147403172713,
+          "rAP@20": 81.77703819993678,
+          "cNoC80": 9.716638380790748,
+          "Hit80": 66.22666415236658
+        }
+      }
+    },
+    "loc3d-mask3d-scannet-e600": {
+      "sha256": "4ba37b4359a9b7808b4664998a3cfe365c1d08ff5e0d7999ece4d45fc238583d",
+      "config": "configs/tasks/mask3d.yaml",
+      "epoch": 600,
+      "metrics": {
+        "AP25": 89.4,
+        "AP50": 77.58,
+        "AP": 56.7
+      },
+      "coverage": {
+        "scenes": 312,
+        "objects": 10357
+      }
+    },
+    "loc3d-agile3d-scannet-e1100": {
+      "sha256": "91f38f38ddd493519f763090aa5e44fec6401dbf359bca4305bfed5160a547e5",
+      "config": "configs/tasks/agile3d.yaml",
+      "epoch": 1100,
+      "metrics": {
+        "multi_IoU@5": 83.66,
+        "multi_IoU@10": 85.77,
+        "single_IoU@5": 81.12,
+        "single_IoU@10": 84.54
+      },
+      "coverage": {
+        "scenes": 312,
+        "objects": 10357
+      }
+    }
+  }
+}

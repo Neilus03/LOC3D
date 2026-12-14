@@ -1,0 +1,75 @@
+[
+  {
+    "id": "loc3d-encoder-e150",
+    "title": "LOC3D encoder",
+    "task": "encoder",
+    "mode": "features",
+    "architecture": "LitePT-S*",
+    "training": "Structured3D",
+    "epoch": 150,
+    "config": "pretrain/structured3d.yaml",
+    "input": "XYZ (m), RGB / 255, oriented unit normals",
+    "grid_m": 0.02,
+    "normalization": "eval",
+    "sha256": "25177dd57ad37247109300f6e3bbf59f1d2f6af5c72e72576ba0669d85a1d231",
+    "bytes": 64002976,
+    "tensors": 302,
+    "url": "https://github.com/Neilus03/LOC3D/releases/download/v1.0.0/loc3d-encoder-e150.safetensors",
+    "license": "LICENSE.md",
+    "reference": {
+      "scannet_rAP@5": 77.5,
+      "s3dis_rAP@5": 81.5,
+      "scannetpp_rAP@5": 72.8
+    },
+    "headline": "77.5 rAP@5"
+  },
+  {
+    "id": "loc3d-mask3d-scannet-e600",
+    "title": "LOC3D + Mask3D",
+    "task": "mask3d",
+    "mode": "instances",
+    "architecture": "LitePT-S* + Mask3D",
+    "training": "ScanNet v2",
+    "epoch": 600,
+    "config": "tasks/mask3d.yaml",
+    "input": "XYZ (m), RGB / 255, oriented unit normals",
+    "grid_m": 0.05,
+    "normalization": "train_no_update",
+    "sha256": "4ba37b4359a9b7808b4664998a3cfe365c1d08ff5e0d7999ece4d45fc238583d",
+    "bytes": 71158808,
+    "tensors": 397,
+    "url": "https://github.com/Neilus03/LOC3D/releases/download/v1.0.0/loc3d-mask3d-scannet-e600.safetensors",
+    "license": "LICENSE.md",
+    "reference": {
+      "AP25": 89.4,
+      "AP50": 77.58,
+      "AP": 56.7
+    },
+    "headline": "56.70 AP"
+  },
+  {
+    "id": "loc3d-agile3d-scannet-e1100",
+    "title": "LOC3D + AGILE3D",
+    "task": "agile3d",
+    "mode": "interactive",
+    "architecture": "LitePT-S* + AGILE3D",
+    "training": "ScanNet v2",
+    "epoch": 1100,
+    "config": "tasks/agile3d.yaml",
+    "input": "XYZ (m), RGB / 255, oriented unit normals",
+    "grid_m": 0.05,
+    "normalization": "train_no_update",
+    "sha256": "91f38f38ddd493519f763090aa5e44fec6401dbf359bca4305bfed5160a547e5",
+    "bytes": 69848120,
+    "tensors": 386,
+    "url": "https://github.com/Neilus03/LOC3D/releases/download/v1.0.0/loc3d-agile3d-scannet-e1100.safetensors",
+    "license": "LICENSE.md",
+    "reference": {
+      "multi_IoU@5": 83.66,
+      "multi_IoU@10": 85.77,
+      "single_IoU@5": 81.12,
+      "single_IoU@10": 84.54
+    },
+    "headline": "83.66 multi-object IoU@5"
+  }
+]

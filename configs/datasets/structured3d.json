@@ -1,0 +1,48 @@
+{
+  "schema": "loc3d_structured3d/v1",
+  "splits": {
+    "train": {
+      "count": 2930,
+      "sha256": "c71f5fd48e0e58eab185e5138ede5a53dd23dc5cc510696fcbaabaa164a1a9b9"
+    },
+    "val": {
+      "count": 326,
+      "sha256": "234d49a70a42a19629142893d5ed3135b867b00581a55d3014207124f60d97e0"
+    },
+    "all": {
+      "count": 3256,
+      "sha256": "00abc1b51830596ab393724603e0b2d65cf8c1b4cfd91425a9ae8224ace4ba27"
+    },
+    "fixed_eval": {
+      "count": 322,
+      "sha256": "adc9902425f15b68d81b14f6126039e277451ac562ee4828aa6aac04b71b53f3"
+    }
+  },
+  "physical_frames": 78009,
+  "train_supervision_frames": 61558,
+  "train_proposals": 2915540,
+  "teacher": "SAM 2.1 Hiera Large",
+  "teacher_sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
+  "teacher_settings": {
+    "points_per_side": 32,
+    "points_per_batch": 64,
+    "pred_iou_thresh": 0.8,
+    "stability_score_thresh": 0.95,
+    "box_nms_thresh": 0.7,
+    "crop_n_layers": 0,
+    "stability_score_offset": 1.0,
+    "mask_threshold": 0.0,
+    "crop_nms_thresh": 0.7,
+    "crop_n_points_downscale_factor": 1,
+    "min_mask_region_area": 0,
+    "output_mode": "binary_mask",
+    "use_m2m": false,
+    "multimask_output": true
+  },
+  "grid_size": 0.02,
+  "seed": 42,
+  "training_point_limit": 100000,
+  "fixed_eval_point_limit": 500000,
+  "teacher_commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4",
+  "point_count": 2006971802
+}
