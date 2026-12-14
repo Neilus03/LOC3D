@@ -155,4 +155,6 @@ If you use LOC3D in your research, please cite *LOC3D: Learning Object-Centric 3
 
 LOC3D builds on LitePT, SAM 2, Mask3D and AGILE3D. The figures use [ScanNet v2](http://www.scan-net.org/) and [Structured3D](https://structured3d-dataset.org/). The bundled example room is procedurally generated.
 
-[Software citation](CITATION.cff) · [License](LICENSE.md) · [Third-party notices](THIRD_PARTY_NOTICES.md)
+The [MIT License](LICENSE.md) covers the original LOC3D code and all three [model weights](docs/models.md). Datasets, figures and third-party components retain their own terms.
+
+[Software citation](CITATION.cff) · [Third-party notices](THIRD_PARTY_NOTICES.md)

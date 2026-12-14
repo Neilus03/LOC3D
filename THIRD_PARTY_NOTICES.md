@@ -1,6 +1,16 @@
 # Third-party notices
 
-The [MIT license](LICENSE.md) covers the original LOC3D code and the [three LOC3D model files](docs/models.md). Other software, weights, datasets and images retain their own terms.
+## License scope
+
+The [MIT License](LICENSE.md) covers the original LOC3D code and the three LOC3D model
+weight files distributed with [version 1.0.0](https://github.com/Neilus03/LOC3D/releases/tag/v1.0.0).
+
+- `loc3d-encoder-e150.safetensors`
+- `loc3d-mask3d-scannet-e600.safetensors`
+- `loc3d-agile3d-scannet-e1100.safetensors`
+
+This grant excludes datasets, images and illustrations. Third-party software
+and third-party weights retain their own terms.
 
 ## Included code
 

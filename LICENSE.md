@@ -19,18 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
----
-
-## Scope
-
-The MIT License above covers the original LOC3D code and the three LOC3D model
-weight files distributed with [version 1.0.0](https://github.com/Neilus03/LOC3D/releases/tag/v1.0.0).
-
-- `loc3d-encoder-e150.safetensors`
-- `loc3d-mask3d-scannet-e600.safetensors`
-- `loc3d-agile3d-scannet-e1100.safetensors`
-
-This grant excludes datasets, images and illustrations. Third-party software
-and third-party weights retain their own terms. See the
-[third-party notices](THIRD_PARTY_NOTICES.md).
