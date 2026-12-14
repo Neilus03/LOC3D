@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LOC3D: Learning Object-Centric 3D Representations from 2D Mask Relations</title>
+<meta name="description" content="Explore the object-centric point features learned by LOC3D from 2D mask relations. Query rooms, replay object and part selections, and compare frozen 3D encoders.">
+<meta name="theme-color" content="#ffffff"><script src="static/js/theme.js"></script><link rel="icon" href="static/feature-mark.svg" type="image/svg+xml" sizes="any">
+<link rel="preload" as="font" href="static/fonts/inter-latin.woff2" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="static/css/site.css?v=1.0.0">
+<link rel="stylesheet" href="static/css/studies.css?v=20261210-results"><link rel="stylesheet" href="static/css/evidence.css?v=20261210-results"><link rel="stylesheet" href="static/css/method.css?v=20261210-captions"><link rel="stylesheet" href="static/css/native.css?v=20261210-explorer">
+<script src="static/js/site.js?v=20261211-teaser-clips" defer></script>
+<script type="module" src="static/js/studies.js?v=20261210-results"></script><script src="static/js/evidence.js" defer></script><script src="static/js/method.js?v=20261210-captions" defer></script><script type="module" src="static/js/native.js?v=1.0.0"></script></head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="mast"><div class="wide mast-inner">
+<a class="brand" href="#main" aria-label="LOC3D home"><img class="feature-mark" width="32" height="32" src="static/feature-mark.svg" alt=""><span class="feature-wordmark"><span class="feature-letter">L</span><span class="feature-letter">O</span><span class="feature-letter">C</span><span class="feature-letter">3</span><span class="feature-letter">D</span></span></a>
+<nav aria-label="Project page"><a href="#main">Overview</a><a href="#examples">Examples</a><a href="#method">Method</a></nav>
+<button type="button" class="theme-switch" id="theme-toggle" aria-label="Switch to dark mode" hidden>
+<svg class="theme-moon" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M20.3 14a8.8 8.8 0 0 1-10.4-10.4A8.9 8.9 0 1 0 20.3 14Z"/></svg>
+<svg class="theme-sun" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="12" r="3.7"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M19 5l-1.5 1.5m-11 11L5 19"/></svg>
+<span class="theme-label">Dark mode</span></button>
+</div></header>
+<main id="main">
+<div class="hero-band"><div class="wide title-block">
+<h1><span class="project-name feature-wordmark"><span class="feature-letter">L</span><span class="feature-letter">O</span><span class="feature-letter">C</span><span class="feature-letter">3</span><span class="feature-letter">D</span><span class="title-colon">:</span></span> <span class="paper-title"><span>Learning Object-Centric 3D Representations</span> <span>from 2D Mask Relations</span></span></h1>
+<p class="tldr">A 3D encoder trained from scratch learns which points belong together from SAM 2 masks lifted into 3D, without 3D labels.</p>
+<p class="authors" aria-label="Authors">
+  <a href="https://neilus03.github.io/" aria-describedby="aff-eth">Neil de la Fuente<sup aria-hidden="true">1</sup></a>
+  <a href="https://ywyue.github.io/" aria-describedby="aff-eth">Yuanwen Yue<sup aria-hidden="true">1</sup></a>
+  <a href="https://juliuserbach.github.io/" aria-describedby="aff-eth aff-mpi">Julius Erbach<sup aria-hidden="true">1,2</sup></a>
+  <a href="https://janericlenssen.github.io/" aria-describedby="aff-mpi aff-saarland">Jan Eric Lenssen<sup aria-hidden="true">2,3</sup></a>
+  <a href="https://prs.igp.ethz.ch/group/people/person-detail.schindler.html" aria-describedby="aff-eth">Konrad Schindler<sup aria-hidden="true">1</sup></a>
+</p>
+<ul class="affiliations" aria-label="Author affiliations">
+  <li><sup aria-hidden="true">1</sup> <span id="aff-eth">ETH Zürich</span></li>
+  <li><sup aria-hidden="true">2</sup> <span id="aff-mpi">Max Planck Institute for Informatics</span></li>
+  <li><sup aria-hidden="true">3</sup> <span id="aff-saarland">Saarland University</span></li>
+</ul>
+<p class="paper-meta">Under review</p>
+<div class="hero-actions" role="group" aria-label="Paper resources and interactive examples">
+<button class="resource unavailable" type="button" disabled><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h7l4 4v10H5z M12 3v5h4M8 11h5m-5 3h4"/></svg><span>Paper</span><small>Coming soon</small></button><button class="resource unavailable" type="button" disabled><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m4 3 12 14M15 3l-5 6m-2 3-4 5"/></svg><span>arXiv</span><small>Coming soon</small></button><a class="watch code-link" href="https://github.com/Neilus03/LOC3D"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 6-4 4 4 4m8-8 4 4-4 4m-3-10-2 12"/></svg><span>Code</span></a>
+<a class="watch" href="#video"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="16" height="12" rx="3"/><path d="m8.5 7 4.5 3-4.5 3z"/></svg> Watch the video</a>
+<a class="primary" href="#examples"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="m3 2 13 8-6 1-2 6z"/></svg> Interactive examples</a>
+</div></div></div>
+<div class="teaser-band"><div class="wide">
+<div class="hero-clips" id="teaser">
+<figure class="hero-clip">
+  <div class="clip-frame"><video data-loop autoplay muted loop playsinline preload="auto" width="1280" height="720" poster="static/teaser/features.webp" aria-label="A ScanNet lounge: the input scan turns into LOC3D feature PCA colors, then into k-means clusters"><source src="static/teaser/features.mp4" type="video/mp4"><source src="static/teaser/features.webm" type="video/webm"></video></div>
+  <figcaption><b>Objects emerge in the features.</b> Frozen LOC3D features on a ScanNet lounge, shown as PCA colors, then as k-means clusters.</figcaption>
+</figure>
+<figure class="hero-clip">
+  <div class="clip-frame"><video data-loop autoplay muted loop playsinline preload="auto" width="1280" height="720" poster="static/teaser/click.webp" aria-label="Four identical armchairs: each click lights up only the clicked chair in LOC3D feature similarity"><source src="static/teaser/click.mp4" type="video/mp4"><source src="static/teaser/click.webm" type="video/webm"></video></div>
+  <figcaption><b>One click, one object.</b> Similarity to the clicked point selects a single armchair among four identical ones.</figcaption>
+</figure>
+</div>
+</div></div>
+
+<section id="abstract" class="abstract-section" aria-labelledby="abstract-heading"><div class="wide abstract-block">
+<h2 id="abstract-heading">Abstract</h2>
+<p class="abstract-text">Many tasks require reasoning about individual objects rather than semantic categories. Self-supervised 3D representations excel at semantic understanding, yet their features often blend neighboring objects of the same category. Instance-aware alternatives mostly train networks to predict masks lifted from 2D segmentation models, although these masks are often incomplete and inconsistent across views. We present LOC3D, a pretraining method that instead learns from the relations a mask implies: points inside a mask should be similar, and points outside it distinct. These relations remain reliable even when a mask as a whole is not. LOC3D lifts class-agnostic SAM 2 masks from rendered views into 3D and uses them as contrastive grouping supervision, without distilling 2D features. With the same masks, data, and backbone, this yields substantially more instance-aware features than predicting the masks directly. Pretrained on only 2,930 synthetic Structured3D scenes without any 3D annotations, its frozen features separate instances in real scans better than larger general-purpose and instance-aware representations trained on real data. As an initialization, it transfers across class-agnostic instance segmentation and interactive segmentation and helps most when labels are scarce, with 1% of the ScanNet training scenes, it improves interactive IoU@5 by 14.7 points over the best other pretrained backbone.</p>
+</div></section>
+
+<section class="chapter tinted" id="method"><div class="wide">
+<div class="chapter-intro"><h2>Learning from mask relations</h2><p>Each mask defines which 3D points should be close in feature space. Overlapping proposals can describe both an object and one of its parts.</p></div>
+<figure class="lm" id="lm-flow">
+<div class="lm-bar"><ol class="lm-steps" aria-label="Steps of LOC3D pretraining"><li><button type="button" data-go="1" aria-label="Step 1: Render views"><b>1</b><span aria-hidden="true">Render views</span></button></li><li><button type="button" data-go="2" aria-label="Step 2: SAM 2 proposals"><b>2</b><span aria-hidden="true">SAM 2 proposals</span></button></li><li><button type="button" data-go="3" aria-label="Step 3: Lift to 3D"><b>3</b><span aria-hidden="true">Lift to 3D</span></button></li><li><button type="button" data-go="4" aria-label="Step 4: Encode points"><b>4</b><span aria-hidden="true">Encode points</span></button></li><li><button type="button" data-go="5" aria-label="Step 5: Sample pairs"><b>5</b><span aria-hidden="true">Sample pairs</span></button></li><li><button type="button" data-go="6" aria-label="Step 6: Contrast"><b>6</b><span aria-hidden="true">Contrast</span></button></li><li><button type="button" data-go="7" aria-label="Step 7: Reuse the encoder"><b>7</b><span aria-hidden="true">Reuse</span></button></li></ol>
+<div class="lm-nav"><button type="button" id="lm-prev" aria-label="Previous step">‹</button><button type="button" id="lm-play" aria-pressed="false">Play</button><button type="button" id="lm-next" aria-label="Next step">›</button></div></div>
+<div class="lm-canvas" id="lm-canvas" tabindex="0" role="region" aria-label="Animated method figure. Use the left and right arrow keys to step through it.">
+<svg id="lm-svg" viewBox="0 0 1340 560" role="img" aria-labelledby="lm-svg-title">
+<desc id="lm-svg-title">Overview of LOC3D pretraining. (a) Frozen SAM 2 proposes overlapping masks on a rendered view, and a depth check lifts them to 3D groups. (b) LitePT and an MLP head embed every point; a selected proposal defines positive and negative pairs. (c) A symmetric InfoNCE loss pulls positives together and pushes negatives apart; measured on this scene, the similarity of the seat point A to B on the same seat rises from 0.45 to 0.88, while the backrest C ends at 0.53 and the other chair D at 0.28. (d) The head is discarded and the encoder is reused.</desc>
+<defs>
+<marker id="lm-arrow" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 9 5 0 9z" style="fill:var(--lm-arrow)"/></marker>
+<marker id="lm-arrow-on" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 9 5 0 9z" style="fill:var(--lm-ink)"/></marker>
+<marker id="lm-arrow-m1" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 9 5 0 9z" style="fill:var(--lm-m1)"/></marker>
+<marker id="lm-arrow-m2" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 1 9 5 0 9z" style="fill:var(--lm-m2)"/></marker>
+<clipPath id="lm-clip-v"><rect x="20" y="72" width="236" height="133" rx="6"/></clipPath>
+<clipPath id="lm-clip-p"><rect x="432" y="60" width="236" height="158" rx="6"/></clipPath>
+<linearGradient id="lm-cmap" x1="0" x2="1"><stop offset="0" stop-color="#1e3555"/><stop offset=".3" stop-color="#6f8fa8"/><stop offset=".5" stop-color="#efe3c2"/><stop offset=".75" stop-color="#e59a5b"/><stop offset="1" stop-color="#b8322a"/></linearGradient>
+</defs>
+
+<text class="lm-h" x="14" y="28">(a) From masks to 3D</text>
+<g data-step="1">
+<text class="lm-cap" x="138" y="52" text-anchor="middle">Rendered RGB-D</text>
+<rect class="lm-frame" x="20" y="72" width="236" height="133" rx="6"/>
+<image id="lm-rgb" data-src="static/method/view.webp" x="20" y="72" width="236" height="133" clip-path="url(#lm-clip-v)" preserveAspectRatio="none"/>
+<rect id="lm-wipe" class="lm-wipe" x="19" y="71" width="238" height="135"/>
+<g id="lm-depth-g"><image id="lm-depth" data-src="static/method/depth.webp" x="186" y="78" width="64" height="36" preserveAspectRatio="none"/><rect class="lm-inset" x="186" y="78" width="64" height="36" rx="2"/><text class="lm-inset-t" x="190" y="88">depth</text></g>
+</g>
+<g data-step="2">
+<rect class="lm-cropbox" x="143" y="150.9" width="80.4" height="53.8" rx="1.5"/>
+<path class="lm-arrow" id="lm-a1" d="M259 139H291"/>
+<g class="lm-node" id="lm-sam"><path class="lm-shape lm-sam" d="M296 94 344 118 392 94V184L344 160 296 184Z"/><text class="lm-blk" x="344" y="144.5" text-anchor="middle">SAM 2</text><g class="lm-lock" transform="translate(302 101)"><rect x="0" y="5.5" width="11" height="8.5" rx="1.6"/><path d="M2.4 5.6V3.6a3.1 3.1 0 0 1 6.2 0v2"/></g></g>
+<path class="lm-arrow" id="lm-a2" d="M396 139H428"/>
+<text class="lm-cap" x="550" y="52" text-anchor="middle">SAM 2 masks</text>
+<rect class="lm-frame" x="432" y="60" width="236" height="158" rx="6"/>
+<image id="lm-props" data-src="static/method/crop.webp" x="432" y="60" width="236" height="158" clip-path="url(#lm-clip-p)" preserveAspectRatio="none"/>
+<g id="lm-masks" clip-path="url(#lm-clip-p)"></g>
+<g id="lm-tags"></g>
+</g>
+<g data-step="3">
+<path class="lm-arrow" id="lm-a3" d="M672 98H742"/>
+<text class="lm-cap" x="707" y="90" text-anchor="middle">Lift to 3D</text>
+<text class="lm-cap" x="874" y="52" text-anchor="middle">3D groups</text>
+<g id="lm-groups"><image class="lm-hero" id="lm-hero-rgb" data-src="static/method/hero-rgb.webp" x="750" y="60" width="248" height="178"/><image class="lm-hero" id="lm-hero-member" data-src="static/method/hero-member.webp" x="750" y="60" width="248" height="178"/><image class="lm-hero" id="lm-hero-sel1" data-src="static/method/hero-sel1.webp" x="750" y="60" width="248" height="178"/><image class="lm-hero" id="lm-hero-sel2" data-src="static/method/hero-sel2.webp" x="750" y="60" width="248" height="178"/></g>
+<g class="lm-rays" id="lm-rays"></g>
+<g id="lm-legend" class="lm-legend"></g>
+</g>
+<line class="lm-div" x1="14" y1="288" x2="1000" y2="288"/>
+
+<text class="lm-h" x="14" y="314">(b) Features and pairs</text>
+<g data-step="1">
+<image id="lm-input" data-src="static/method/input.webp" x="20" y="324" width="236" height="196"/>
+<text class="lm-cap" x="138" y="534" text-anchor="middle">Scene points</text>
+</g>
+<g data-step="4">
+<path class="lm-arrow" id="lm-a4" d="M259 432H291"/>
+<g class="lm-node" id="lm-enc"><path class="lm-shape lm-litept" d="M295 386 336 410 377 386V478L336 454 295 478Z"/><text class="lm-blk" x="336" y="437.5" text-anchor="middle">LitePT</text></g>
+<path class="lm-arrow" id="lm-a5" d="M381 432H425"/>
+<g class="lm-node" id="lm-mlp"><rect class="lm-shape lm-mlpbox" x="428" y="390" width="30" height="84" rx="5"/><text class="lm-blk" transform="translate(448.5 432) rotate(-90)" text-anchor="middle" style="font-size:13.5px">MLP</text><line class="lm-strike" id="lm-strike" x1="424" y1="478" x2="462" y2="386"/></g>
+<path class="lm-arrow" id="lm-a6" d="M461 432H484"/>
+<g id="lm-z"></g>
+<text class="lm-cap" x="556" y="512" text-anchor="middle">Projected features</text>
+</g>
+<g data-step="5">
+<path class="lm-arrow lm-am1" id="lm-a7" d="M900 262V332"/>
+<path class="lm-arrow lm-am2" id="lm-a8" d="M800 262V300H640V457H650"/>
+<g class="lm-node" id="lm-r1"><rect class="lm-rel m1" x="652" y="334" width="340" height="60" rx="8"/>
+<text class="lm-b" x="666" y="355"><tspan class="lm-rel-h1">ℳ₁</tspan> Seat mask</text>
+<text class="lm-cap" x="666" y="378"><tspan class="lm-a">A</tspan>–<tspan class="lm-bb">B</tspan> positive · <tspan class="lm-a">A</tspan>–<tspan class="lm-c">C</tspan> and <tspan class="lm-a">A</tspan>–<tspan class="lm-d">D</tspan> negative</text></g>
+<g class="lm-node" id="lm-r2"><rect class="lm-rel m2" x="652" y="428" width="340" height="60" rx="8"/>
+<text class="lm-b" x="666" y="449"><tspan class="lm-rel-h2">ℳ₂</tspan> Whole-chair mask</text>
+<text class="lm-cap" x="666" y="472"><tspan class="lm-a">A</tspan>–<tspan class="lm-c">C</tspan> positive · <tspan class="lm-a">A</tspan>–<tspan class="lm-d">D</tspan> negative</text></g>
+</g>
+
+<line class="lm-div" x1="1012" y1="14" x2="1012" y2="546"/>
+<text class="lm-h" x="1030" y="28">(c) Contrastive loss</text>
+<g data-step="6">
+<text class="lm-cap" id="lm-ctext" x="1178" y="47" text-anchor="middle">Cosine to A · Initial weights</text>
+<image id="lm-sim-init" data-src="static/method/sim-init.webp" x="1043" y="54" width="270" height="194"/>
+<image id="lm-sim-e150" data-src="static/method/sim-e150.webp" x="1043" y="54" width="270" height="194" style="opacity:0"/>
+<g id="lm-cmarks"></g>
+<rect x="1128" y="251" width="100" height="6" rx="2" fill="url(#lm-cmap)"/><text class="lm-tiny" x="1123" y="257.5" text-anchor="end">≤0</text><text class="lm-tiny" x="1233" y="257.5">1</text>
+<text class="lm-cap" x="1178" y="287" text-anchor="middle">Symmetric InfoNCE</text>
+</g>
+<line class="lm-div" x1="1024" y1="344" x2="1330" y2="344"/>
+<text class="lm-h" x="1030" y="370">(d) Reuse encoder</text>
+<g data-step="7">
+<path class="lm-arrow lm-route" id="lm-a9" d="M406 440V548H1016V444H1024"/>
+<text class="lm-cap" x="700" y="541" text-anchor="middle">Keep encoder features</text>
+<image id="lm-reuse" data-src="static/figures/loc3d-similarity.webp" x="1026" y="383" width="162" height="117"/>
+<text class="lm-tiny" x="1107" y="514" text-anchor="middle">Cosine to query · ScanNet</text>
+<rect x="1056" y="522" width="100" height="7" rx="2" fill="url(#lm-cmap)"/><text class="lm-tiny" x="1051" y="529" text-anchor="end">≤0</text><text class="lm-tiny" x="1161" y="529">1</text>
+<g class="lm-chip" data-chip="1"><rect x="1196" y="392" width="134" height="30" rx="7"/><text x="1263" y="411" text-anchor="middle">Point retrieval</text></g>
+<g class="lm-chip" data-chip="2"><rect x="1196" y="430" width="134" height="30" rx="7"/><text x="1263" y="449" text-anchor="middle">Mask3D instances</text></g>
+<g class="lm-chip" data-chip="3"><rect x="1196" y="468" width="134" height="30" rx="7"/><text x="1263" y="487" text-anchor="middle">AGILE3D clicks</text></g>
+</g>
+<circle id="lm-token" class="lm-token" r="6.5" cx="259" cy="139"/>
+</svg>
+</div>
+<figcaption class="lm-caption" id="lm-caption" aria-live="polite">Render color and depth images from synthetic 3D scenes.</figcaption>
+</figure>
+<details class="lm-note">
+  <summary>Technical details</summary>
+  <ul>
+    <li><strong>Lift to 3D.</strong> R<sub>v,k</sub> = { x ∈ V<sub>v</sub> | π<sub>v</sub>(x) ∈ ℳ<sub>v,k</sub> }, where V<sub>v</sub> contains points whose depth matches the rendered view. Negative candidates are known points outside the selected group, K<sub>v</sub> ∖ R.</li>
+    <li><strong>Encode points.</strong> LitePT-S* (16M parameters) maps XYZ, RGB, and normals to 72-dimensional features h<sub>i</sub>. The projection head gives z<sub>i</sub> = g<sub>φ</sub>(h<sub>i</sub>) / ‖g<sub>φ</sub>(h<sub>i</sub>)‖ ∈ ℝ<sup>128</sup>. The figure shows 10 measured components per point.</li>
+    <li><strong>Contrastive loss.</strong> For a positive pair (a, b), ℒ<sub>a,b</sub> = −½ [log(s<sub>ab</sub> / (s<sub>ab</sub> + ∑<sub>n∈Nₐ</sub> s<sub>an</sub>)) + (a ↔ b)], with s<sub>ij</sub> = exp(z<sub>i</sub><sup>⊤</sup> z<sub>j</sub> / τ).</li>
+  </ul>
+</details>
+<p class="lm-note">Adapted from Figs. 3 and 4 of the paper. Panels (a) to (c) replay the Fig. 3 example, Structured3D scene_00473: the rendered view, its depth, the frozen SAM 2 proposals and the lifted groups are rendered from the real data. The feature rows and the similarity maps in (c) are measured with the pretraining run’s recorded initial weights and its epoch-150 checkpoint; the animation crossfades between the two. Panel (d) shows frozen LOC3D features on a ScanNet scene. <a href="static/figures/method.webp" target="_blank" rel="noopener">Open the paper figure</a>. <span class="lm-swipe">Swipe the figure to see every panel.</span></p>
+<article class="ev-unit" data-evidence><header class="ev-header" id="objective-results"><div><h3>What do the mask relations contribute?</h3><p>With the same masks, a contrastive objective gives much stronger retrieval than direct mask prediction. Uniform negatives recover most of that gain.</p></div><div class="ev-controls" hidden><label class="ev-control"><span>Positive clicks</span><select aria-label="Positive clicks"><option value="5">5</option><option value="10">10</option><option value="20">20</option></select></label></div></header><section class="ev-panel" data-case="5"><figure class="ev-figure"><div class="ev-plot-title">Retrieval AP after 5 clicks (%)</div><div class="ev-bars"><div class="ev-bar-row"><span>Direct mask prediction</span><div class="ev-track" aria-hidden="true"><i class="ev-fill ev-muted" style="width:52.800%"></i></div><b>52.8</b></div><div class="ev-bar-row"><span>Full LOC3D recipe</span><div class="ev-track" aria-hidden="true"><i class="ev-fill ev-loc" style="width:74.800%"></i></div><b>74.8</b></div></div><figcaption>ScanNet validation, frozen epoch-50 encoders. Object-weighted retrieval AP on 10,357 objects across 312 scenes. Supplement, Table 2.</figcaption></figure></section><section class="ev-panel" data-case="10"><figure class="ev-figure"><div class="ev-plot-title">Retrieval AP after 10 clicks (%)</div><div class="ev-bars"><div class="ev-bar-row"><span>Direct mask prediction</span><div class="ev-track" aria-hidden="true"><i class="ev-fill ev-muted" style="width:60.000%"></i></div><b>60.0</b></div><div class="ev-bar-row"><span>Full LOC3D recipe</span><div class="ev-track" aria-hidden="true"><i class="ev-fill ev-loc" style="width:81.000%"></i></div><b>81.0</b></div></div><figcaption>ScanNet validation, frozen epoch-50 encoders. Object-weighted retrieval AP on 10,357 objects across 312 scenes. Supplement, Table 2.</figcaption></figure></section><section class="ev-panel" data-case="20"><figure class="ev-figure"><div class="ev-plot-title">Retrieval AP after 20 clicks (%)</div><div class="ev-bars"><div class="ev-bar-row"><span>Direct mask prediction</span><div class="ev-track" aria-hidden="true"><i class="ev-fill ev-muted" style="width:66.900%"></i></div><b>66.9</b></div><div class="ev-bar-row"><span>Full LOC3D recipe</span><div class="ev-track" aria-hidden="true"><i class="ev-fill ev-loc" style="width:85.700%"></i></div><b>85.7</b></div></div><figcaption>ScanNet validation, frozen epoch-50 encoders. Object-weighted retrieval AP on 10,357 objects across 312 scenes. Supplement, Table 2.</figcaption></figure></section><details class="ev-details"><summary>Exact values and protocol</summary><div class="ev-table-scroll" tabindex="0" role="region" aria-label="ScanNet validation, frozen epoch-50 encoders. Object-weighted retrieval AP on 10,357 objects across 312 scenes. Supplement, Table 2. cNoC80 counts clicks to 80% rAP, capped at 20. Hit80 is the percentage of trials reaching this target."><table><caption>ScanNet validation, frozen epoch-50 encoders. Object-weighted retrieval AP on 10,357 objects across 312 scenes. Supplement, Table 2. cNoC80 counts clicks to 80% rAP, capped at 20. Hit80 is the percentage of trials reaching this target.</caption><thead><tr><th scope="col">Pretraining variant</th><th scope="col">rAP@5 ↑</th><th scope="col">rAP@10 ↑</th><th scope="col">rAP@20 ↑</th><th scope="col">cNoC80 ↓</th><th scope="col">Hit80 (%) ↑</th></tr></thead><tbody><tr><th scope="row">Direct mask prediction</th><td>52.8</td><td>60.0</td><td>66.9</td><td>16.4</td><td>27.6</td></tr><tr><th scope="row">Uniform negatives only</th><td>74.7</td><td>80.9</td><td>85.6</td><td>8.7</td><td>78.3</td></tr><tr><th scope="row">No feature-hard negatives</th><td>74.7</td><td>80.9</td><td>85.5</td><td>8.7</td><td>78.2</td></tr><tr><th scope="row">Allow visible uncovered negatives</th><td>74.6</td><td>80.7</td><td>85.3</td><td>8.7</td><td>77.2</td></tr><tr><th scope="row">Unnormalized dot-product logits</th><td>73.8</td><td>80.2</td><td>85.1</td><td>9.1</td><td>76.7</td></tr><tr class="ev-ours"><th scope="row">Full LOC3D recipe</th><td>74.8</td><td>81.0</td><td>85.7</td><td>8.6</td><td>78.7</td></tr></tbody></table></div></details></article>
+
+<details class="objective-across" id="objective-across-datasets">
+  <summary>Across datasets · Pretraining objective ablation</summary>
+  <p id="objective-protocol">Main paper, Table 4. After 50 epochs of matched pretraining, both training heads are discarded. Retrieval rAP measures point ranking after shared positive clicks. Spherical k-means uses the ground-truth instance count and fits the foreground. Its mIoU averages over instances within each scene, then over scenes.</p>
+  <div class="objective-tables">
+    <table aria-describedby="objective-protocol">
+      <caption>ScanNet <span>· validation</span></caption>
+      <colgroup class="objective-arm"></colgroup><colgroup span="3"></colgroup><colgroup class="objective-kmeans"></colgroup>
+      <thead>
+        <tr><th rowspan="2" scope="col">Pretraining</th><th colspan="3" scope="colgroup">Retrieval rAP ↑</th><th scope="col">k-means</th></tr>
+        <tr><th scope="col">@5</th><th scope="col">@10</th><th scope="col">@20</th><th scope="col">mIoU ↑</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Mask prediction</th><td>52.8</td><td>60.0</td><td>66.9</td><td>20.9</td></tr>
+        <tr><th scope="row">Contrastive</th><td>74.8</td><td>81.0</td><td>85.7</td><td>26.7</td></tr>
+      </tbody>
+    </table>
+    <table aria-describedby="objective-protocol">
+      <caption>ScanNet200 <span>· validation</span></caption>
+      <colgroup class="objective-arm"></colgroup><colgroup span="3"></colgroup><colgroup class="objective-kmeans"></colgroup>
+      <thead>
+        <tr><th rowspan="2" scope="col">Pretraining</th><th colspan="3" scope="colgroup">Retrieval rAP ↑</th><th scope="col">k-means</th></tr>
+        <tr><th scope="col">@5</th><th scope="col">@10</th><th scope="col">@20</th><th scope="col">mIoU ↑</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Mask prediction</th><td>51.5</td><td>58.8</td><td>65.9</td><td>24.9</td></tr>
+        <tr><th scope="row">Contrastive</th><td>75.5</td><td>81.4</td><td>85.9</td><td>35.7</td></tr>
+      </tbody>
+    </table>
+    <table aria-describedby="objective-protocol">
+      <caption>S3DIS <span>· Area 5</span></caption>
+      <colgroup class="objective-arm"></colgroup><colgroup span="3"></colgroup><colgroup class="objective-kmeans"></colgroup>
+      <thead>
+        <tr><th rowspan="2" scope="col">Pretraining</th><th colspan="3" scope="colgroup">Retrieval rAP ↑</th><th scope="col">k-means</th></tr>
+        <tr><th scope="col">@5</th><th scope="col">@10</th><th scope="col">@20</th><th scope="col">mIoU ↑</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Mask prediction</th><td>58.0</td><td>64.3</td><td>69.8</td><td>26.1</td></tr>
+        <tr><th scope="row">Contrastive</th><td>78.6</td><td>84.3</td><td>88.6</td><td>27.9</td></tr>
+      </tbody>
+    </table>
+    <table aria-describedby="objective-protocol">
+      <caption>ScanNet++ <span>· semantic validation</span></caption>
+      <colgroup class="objective-arm"></colgroup><colgroup span="3"></colgroup><colgroup class="objective-kmeans"></colgroup>
+      <thead>
+        <tr><th rowspan="2" scope="col">Pretraining</th><th colspan="3" scope="colgroup">Retrieval rAP ↑</th><th scope="col">k-means</th></tr>
+        <tr><th scope="col">@5</th><th scope="col">@10</th><th scope="col">@20</th><th scope="col">mIoU ↑</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Mask prediction</th><td>51.9</td><td>59.5</td><td>66.3</td><td>14.8</td></tr>
+        <tr><th scope="row">Contrastive</th><td>70.3</td><td>76.1</td><td>80.5</td><td>19.2</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="objective-cohort">ScanNet200 uses the same scans and frozen features as ScanNet, with retrieval and clustering evaluated on the ScanNet200 target instances. ScanNet++ retrieval includes only targets with enough points for 20 distinct clicks. Its clustering score includes all eligible targets.</p>
+</details>
+
+</div></section>
+
+<section class="chapter"><div class="wide">
+<nav id="examples" class="example-index" aria-labelledby="examples-heading">
+  <h2 id="examples-heading">Interactive examples</h2>
+  <ul>
+    <li><a class="example-card" href="#rooms" aria-labelledby="example-room-title" aria-describedby="example-room-description">
+      <div class="example-preview" aria-hidden="true">
+        <div><span>Input RGB</span><img src="static/figures/rgb.webp" width="1080" height="778" alt="" loading="lazy" decoding="async"></div>
+        <div><span>Point similarity</span><img src="static/figures/loc3d-similarity.webp" width="1080" height="778" alt="" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="example-copy">
+        <h3 id="example-room-title">Explore a room</h3>
+        <p id="example-room-description">Orbit a 3D scan and click any surface to see where else similar features appear.</p>
+        <span class="example-action">Open 3D viewer <span aria-hidden="true">→</span></span>
+      </div>
+    </a></li>
+    <li><a class="example-card" href="#parts" aria-labelledby="example-parts-title" aria-describedby="example-parts-description">
+      <div class="example-preview" aria-hidden="true">
+        <div><span>Whole chair</span><img src="static/studies/office-loc3d-1.webp" width="627" height="786" alt="" loading="lazy" decoding="async"></div>
+        <div><span>Seat only</span><img src="static/studies/office-loc3d-2.webp" width="627" height="786" alt="" loading="lazy" decoding="async"></div>
+      </div>
+      <div class="example-copy">
+        <h3 id="example-parts-title">From objects to parts</h3>
+        <p id="example-parts-description">Replay positive and negative clicks to select a whole object or isolate a part, such as a chair seat.</p>
+        <span class="example-action">Replay the clicks <span aria-hidden="true">→</span></span>
+      </div>
+    </a></li>
+  </ul>
+</nav>
+</div></section>
+
+<section class="chapter"><div class="wide">
+<div class="chapter-intro" id="rooms"><h2>Explore a room</h2><p>Choose a scene and drag to rotate it. Click or tap a point in <strong>Input RGB</strong> to highlight similar points in <strong>Point similarity</strong>. Try <strong>Feature PCA</strong> or <strong>K-means clusters</strong> for a different view of how the points group.</p></div>
+<div class="room-switch" role="group" aria-label="Room exploration mode" data-default="native"><button type="button" data-room="native">Explore in 3D</button><button type="button" data-room="gallery">Paper gallery <span>15</span></button></div>
+<div data-room-panel="native"><div data-native-explorer aria-label="Native 3D scene explorer"><p role="status">Loading the 3D explorer…</p></div></div>
+<div data-room-panel="gallery" hidden><div id="scene-gallery"></div></div>
+<noscript><p>Enable JavaScript to query the scene or switch views. The paper text and figures are available on this page.</p></noscript>
+</div></section>
+
+<section class="chapter tinted" id="parts"><div class="wide">
+<div class="chapter-intro"><h2>From objects to parts</h2><p>Compare LOC3D and Segment3D on the same positive and negative clicks. Select a whole chair, isolate its seat, or exclude a table’s pedestal.</p></div>
+<div id="part-study"></div>
+</div></section>
+
+<section class="chapter" id="objects" aria-labelledby="objects-heading"><div class="wide">
+<div class="chapter-intro"><h2 id="objects-heading">Comparison of LOC3D features against Utonia</h2><p>Semantic 3D features blend neighboring objects of the same category. With the same click on one of four identical armchairs, Utonia-S lights up all four, while LOC3D lights up only the clicked one. LOC3D’s k-means clusters also keep the four chairs apart.</p></div>
+<figure class="clip-figure">
+  <div class="clip-frame"><video data-loop muted loop playsinline preload="none" width="1920" height="1080" poster="static/teaser/loc3d-vs-utonia.webp" aria-label="LOC3D and Utonia-S side by side on four identical armchairs: feature PCA, similarity to the same click, and k-means clusters"><source src="static/teaser/loc3d-vs-utonia.mp4" type="video/mp4"><source src="static/teaser/loc3d-vs-utonia.webm" type="video/webm"></video></div>
+  <figcaption>Frozen LOC3D and Utonia-S features on ScanNet scene0423_00, shown as feature PCA, cosine similarity to the same click, and k-means clusters (K = 5).</figcaption>
+</figure>
+</div></section>
+
+<section class="chapter" id="video"><div class="wide video-block">
+<h2>Video</h2>
+<video id="supplementary-film" width="1280" height="720" controls playsinline preload="metadata" poster="static/videos/poster.webp">
+  <source src="static/videos/loc3d.mp4" type="video/mp4">
+  <track kind="chapters" src="static/videos/chapters.vtt" srclang="en" label="Chapters" default>
+  <a href="static/videos/loc3d.mp4">Download the supplementary video</a>
+</video>
+<fieldset class="film-chapters" hidden><legend>Chapters</legend><div></div></fieldset>
+<p class="media-caption film-note"><button type="button" id="replica-cue">Replica at 2:18</button> uses mini-batch k-means on L2-normalized foreground features. The supplied film labels this sequence “spherical k-means”.</p>
+<p class="film-status" role="status"></p>
+</div></section>
+
+<section class="chapter citation-section"><div class="wide notes-grid"><div id="bibtex"><h2>Software citation</h2><div class="citation"><pre id="citation-text">@software{loc3d2026,
+  author = {de la Fuente, Neil and Yue, Yuanwen and
+            Erbach, Julius and Lenssen, Jan Eric and
+            Schindler, Konrad},
+  title = {{LOC3D}: Learning Object-Centric 3D
+           Representations from 2D Mask Relations},
+  version = {1.0.0},
+  year = {2026},
+  url = {https://github.com/Neilus03/LOC3D}
+}</pre><button id="copy" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="11" height="11" rx="2"/><path d="M13 6V3H3v10h3"/></svg> Copy</button><span id="copy-status" role="status"></span></div></div><div id="acknowledgements"><h2>Acknowledgements</h2><p>We thank the teams behind Structured3D, ScanNet, ScanNet++, S3DIS and Replica for the datasets used in this work.</p><p>For questions about LOC3D, contact <a href="mailto:nedela@ethz.ch">nedela@ethz.ch</a>.</p></div></div></section>
+</main><footer><div class="wide footer-inner"><a href="#main" class="brand"><img width="28" height="28" src="static/mark.svg" alt="">LOC3D</a><p>Project-page layout and interactions inspired by <a href="https://register-any-point.github.io/">Register Any Point</a>, <a href="https://spaceflow3d.github.io/">SpaceFlow</a> and <a href="https://multimae.epfl.ch/">MultiMAE</a>.</p></div></footer>
+</body></html>

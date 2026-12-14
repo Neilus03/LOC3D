@@ -1,0 +1,276 @@
+{
+  "version": 1,
+  "caption": "ScanNet-v2 validation · single-object replay. The LOC3D backbone and AGILE3D decoder were fine-tuned together for 1,100 epochs on 1,200 training scenes. Violet shows the predicted mask. Green + and red − mark simulated foreground and background clicks. Each correction targets an error in the previous full-scene prediction. Wall and floor triangles are hidden in these crops.",
+  "checkpoint": {
+    "pretraining_epoch": 150,
+    "finetuning_epoch": 1100,
+    "sha256": "b4bdd76f59a0383a7ecd201aa8dfc7a76efc3196efef20b1cc3c6baa8efc1b13",
+    "config_sha256": "505cfbfbf9b05fb1bbd6bd3591e7054cebc139c6a149c407e9628205ec4404ba"
+  },
+  "protocol": {
+    "sample_split": "ScanNet-v2 validation",
+    "training_split": "ScanNet-v2 training",
+    "mode": "single object, full scene, 5 cm",
+    "training_scenes": 1200,
+    "role": "qualitative examples",
+    "simulator": "released AGILE3D adaptive error-region clicks",
+    "replay_device": "CPU. The verified checkpoint was evaluated using the official simulator and decoder, a CPU sparse-convolution implementation, and PyTorch attention.",
+    "replay_validation": "All full-scene vertex IoUs at displayed click counts match the saved single-object benchmark trace within 1e-6.",
+    "visualization": "Original RGB mesh and predictions share the same orthographic camera and crop. A triangle is colored when at least two of its vertices belong to the predicted mask. Wall and floor triangles are omitted for display. The latest click has the largest marker. A broken outer ring marks a projected click occluded in this view.",
+    "reference_episode_identity_sha256": "78e610438befe213d1b9ad721537dbd0f4d35ade45f6659725ae9880595d58a3"
+  },
+  "examples": [
+    {
+      "id": "0651_02-8",
+      "label": "Chair",
+      "scene": "scene0651_02",
+      "rgb": "0651_02-8-rgb.webp",
+      "steps": [
+        {
+          "clicks": 1,
+          "image": "0651_02-8-1.webp",
+          "polarity": "positive"
+        },
+        {
+          "clicks": 2,
+          "image": "0651_02-8-2.webp",
+          "polarity": "positive"
+        },
+        {
+          "clicks": 3,
+          "image": "0651_02-8-3.webp",
+          "polarity": "positive"
+        },
+        {
+          "clicks": 4,
+          "image": "0651_02-8-4.webp",
+          "polarity": "positive"
+        },
+        {
+          "clicks": 5,
+          "image": "0651_02-8-5.webp",
+          "polarity": "negative"
+        }
+      ],
+      "source": {
+        "object_id": 8,
+        "official_object_list_index": 8579,
+        "official_episode_sha256": "19651500c5d9c48809d3b0279d891c0b04771177c0f9324aed09624a3d5dd6a0",
+        "mesh_sha256": "9d9b0f27d08221a29147870a36356479faa214f4a51b873637e78a5f3976801f",
+        "camera_azimuth_deg": 345,
+        "camera_elevation_deg": 24,
+        "clicks": [
+          {
+            "polarity": "positive",
+            "vertex": 95844
+          },
+          {
+            "polarity": "positive",
+            "vertex": 91764
+          },
+          {
+            "polarity": "positive",
+            "vertex": 95699
+          },
+          {
+            "polarity": "positive",
+            "vertex": 96048
+          },
+          {
+            "polarity": "negative",
+            "vertex": 91819
+          }
+        ]
+      }
+    },
+    {
+      "id": "0704_00-27",
+      "label": "Table",
+      "scene": "scene0704_00",
+      "rgb": "0704_00-27-rgb.webp",
+      "steps": [
+        {
+          "clicks": 1,
+          "image": "0704_00-27-1.webp",
+          "polarity": "positive"
+        },
+        {
+          "clicks": 2,
+          "image": "0704_00-27-2.webp",
+          "polarity": "positive"
+        },
+        {
+          "clicks": 3,
+          "image": "0704_00-27-3.webp",
+          "polarity": "positive"
+        },
+        {
+          "clicks": 4,
+          "image": "0704_00-27-4.webp",
+          "polarity": "positive"
+        },
+        {
+          "clicks": 5,
+          "image": "0704_00-27-5.webp",
+          "polarity": "positive"
+        }
+      ],
+      "source": {
+        "object_id": 27,
+        "official_object_list_index": 10328,
+        "official_episode_sha256": "af00e900980220f3484e94a6b947da63931716aa218bd19a95da9c1c7432431d",
+        "mesh_sha256": "fac014a11cf06db3726d5db1f05346e41667f1c7128bdecdbed49232943daff8",
+        "camera_azimuth_deg": 185,
+        "camera_elevation_deg": 44,
+        "clicks": [
+          {
+            "polarity": "positive",
+            "vertex": 164991
+          },
+          {
+            "polarity": "positive",
+            "vertex": 104476
+          },
+          {
+            "polarity": "positive",
+            "vertex": 102345
+          },
+          {
+            "polarity": "positive",
+            "vertex": 158734
+          },
+          {
+            "polarity": "positive",
+            "vertex": 164224
+          }
+        ]
+      }
+    },
+    {
+      "id": "0488_01-19",
+      "label": "Kitchen cabinets",
+      "scene": "scene0488_01",
+      "rgb": "0488_01-19-rgb.webp",
+      "steps": [
+        {
+          "clicks": 1,
+          "image": "0488_01-19-1.webp",
+          "polarity": "positive"
+        },
+        {
+          "clicks": 2,
+          "image": "0488_01-19-2.webp",
+          "polarity": "positive"
+        },
+        {
+          "clicks": 3,
+          "image": "0488_01-19-3.webp",
+          "polarity": "positive"
+        },
+        {
+          "clicks": 4,
+          "image": "0488_01-19-4.webp",
+          "polarity": "positive"
+        },
+        {
+          "clicks": 5,
+          "image": "0488_01-19-5.webp",
+          "polarity": "positive"
+        }
+      ],
+      "source": {
+        "object_id": 19,
+        "official_object_list_index": 5887,
+        "official_episode_sha256": "4c4480c9007d6932e85b3518e3a1c19725ab6fac3bee51b13e57f2441ef745da",
+        "mesh_sha256": "1bc17361b77391c14fbfc8b3d3f11fb05046897e27b3ec22d7750a6689e4d9fd",
+        "camera_azimuth_deg": 65,
+        "camera_elevation_deg": 24,
+        "clicks": [
+          {
+            "polarity": "positive",
+            "vertex": 102428
+          },
+          {
+            "polarity": "positive",
+            "vertex": 31523
+          },
+          {
+            "polarity": "positive",
+            "vertex": 98545
+          },
+          {
+            "polarity": "positive",
+            "vertex": 27799
+          },
+          {
+            "polarity": "positive",
+            "vertex": 85491
+          }
+        ]
+      }
+    },
+    {
+      "id": "0549_00-2",
+      "label": "Sofa",
+      "scene": "scene0549_00",
+      "rgb": "0549_00-2-rgb.webp",
+      "steps": [
+        {
+          "clicks": 1,
+          "image": "0549_00-2-1.webp",
+          "polarity": "positive"
+        },
+        {
+          "clicks": 2,
+          "image": "0549_00-2-2.webp",
+          "polarity": "negative"
+        },
+        {
+          "clicks": 3,
+          "image": "0549_00-2-3.webp",
+          "polarity": "negative"
+        },
+        {
+          "clicks": 4,
+          "image": "0549_00-2-4.webp",
+          "polarity": "positive"
+        },
+        {
+          "clicks": 5,
+          "image": "0549_00-2-5.webp",
+          "polarity": "negative"
+        }
+      ],
+      "source": {
+        "object_id": 2,
+        "official_object_list_index": 6152,
+        "official_episode_sha256": "ce8595cd2f6c69af5cb629631c7873f01d6ef44548e131ffe40277e83759e650",
+        "mesh_sha256": "b239df5862f40348bcb4c7374499750fec936dacc7bbc152dfa5eb36f998cbb3",
+        "camera_azimuth_deg": 265,
+        "camera_elevation_deg": 44,
+        "clicks": [
+          {
+            "polarity": "positive",
+            "vertex": 105331
+          },
+          {
+            "polarity": "negative",
+            "vertex": 75969
+          },
+          {
+            "polarity": "negative",
+            "vertex": 78442
+          },
+          {
+            "polarity": "positive",
+            "vertex": 80117
+          },
+          {
+            "polarity": "negative",
+            "vertex": 79363
+          }
+        ]
+      }
+    }
+  ]
+}
