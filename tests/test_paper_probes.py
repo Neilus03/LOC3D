@@ -35,6 +35,16 @@ def test_foreground_excludes_ambiguous_vertices_and_background():
     assert record["macro_iou"] == 1 and record["seed"] == 20261010
 
 
+@pytest.mark.parametrize("dataset", ["s3dis", "scannetpp"])
+def test_comparison_query_batch_sizes(dataset):
+    for method in ("mosaic3d", "segment3d", "unscene3d"):
+        assert benchmark.query_batch_size(dataset, method) == 1
+        assert benchmark.query_batch_size("scannet", method) == 8
+    for method in ("sonata", "concerto", "utonia", "pointins", None):
+        assert benchmark.query_batch_size(dataset, method) == 4
+        assert benchmark.query_batch_size("scannet", method) == 8
+
+
 def test_objective_includes_small_target_for_clustering_only(tmp_path, monkeypatch):
     name = "room"
     folder = tmp_path / "s3dis/Area_5" / name
@@ -69,6 +79,13 @@ def test_objective_includes_small_target_for_clustering_only(tmp_path, monkeypat
     assert row["objects"] == 2 and row["cluster_objects"] == 3
     assert row["rAP@5"] == 100 and row["mIoU"] == 100
     assert not list(args.output.rglob("metrics.json"))
+    args.query_batch_size = 1
+    with pytest.raises(ValueError, match="scoring protocol"):
+        benchmark.run(args)
+    args.query_batch_size = 0
+    with pytest.raises(ValueError, match="positive size"):
+        benchmark.run(args)
+    args.query_batch_size = None
     np.savez(archive, xyz=xyz, features=np.eye(3), inverse=labels - 1, model_id="other")
     with pytest.raises(ValueError, match="changed"):
         benchmark.run(args)

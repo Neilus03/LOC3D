@@ -90,6 +90,15 @@ def reduce_records(probe, records, full):
     return result
 
 
+def query_batch_size(dataset, comparison):
+    """Match the original cosine product shape, which can affect exact score ties."""
+    if dataset == "scannet":
+        return 8
+    if comparison in {"segment3d", "unscene3d", "mosaic3d"}:
+        return 1
+    return 4
+
+
 def run(args):
     dataset, probe = args.dataset, args.probe
     if probe == "pairs" and dataset != "scannet":
@@ -98,6 +107,13 @@ def run(args):
         raise ValueError("Supply --raw with scans/ and scannetv2-labels.combined.tsv")
     scenes = _scenes(dataset, args.scene)
     source = FeatureSource(args)
+    batch_size = getattr(args, "query_batch_size", None)
+    if batch_size is None:
+        batch_size = query_batch_size(dataset, source.comparison)
+    elif args.features is None or probe == "pairs" or batch_size < 1:
+        raise ValueError(
+            "--query-batch-size requires a positive size and --features for retrieval or objective"
+        )
     out = args.output / dataset / probe
     records = []
     for name, expected in scenes.items():
@@ -111,6 +127,9 @@ def run(args):
             input_sha256=digest,
             source_sha256=source.digest(name),
         )
+        # Older records always used eight queries on ScanNet and four elsewhere.
+        if batch_size != query_batch_size(dataset, None):
+            contract["query_batch_size"] = batch_size
         if source.pointins_dataset:
             contract["pointins_pooling"] = "table1-v1"
         ids = {q["id"] for q in queries}
@@ -125,7 +144,9 @@ def run(args):
         if path.exists():
             record = json.loads(path.read_text())
             if record["contract"] != contract:
-                raise ValueError(f"{name}: changed data or model, choose a new output folder")
+                raise ValueError(
+                    f"{name}: changed data, model or scoring protocol, choose a new output folder"
+                )
             source.observe(record["model"])
         else:
             native, inverse = source.extract(name, xyz, rgb, normals, scene_key(dataset, name))
@@ -144,7 +165,7 @@ def run(args):
                     counts,
                     targets,
                     queries,
-                    8 if dataset == "scannet" else 4,
+                    batch_size,
                 )
                 record["cohorts"] = {}
                 if probe == "objective":
@@ -191,6 +212,11 @@ def main():
     p.add_argument("--raw", type=Path, help="Raw ScanNet root for the ScanNet200 subset and pairs")
     p.add_argument("--scene", help="Run one validation scene without reporting a full-split score")
     p.add_argument("--output", type=Path, required=True)
+    p.add_argument(
+        "--query-batch-size",
+        type=int,
+        help="Queries per cosine product for precomputed --features (automatic for --comparison)",
+    )
     arguments(p)
     args = p.parse_args()
     torch.backends.cuda.matmul.allow_tf32 = torch.backends.cudnn.allow_tf32 = False
