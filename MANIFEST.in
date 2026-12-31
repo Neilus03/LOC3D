@@ -3,7 +3,7 @@ recursive-include configs *.yaml *.json *.txt *.list *.csv
 recursive-include scripts *.py *.sh
 recursive-include environment *.md *.txt *.def
 recursive-include docs *.md *.webp
-recursive-include reproduce *.py *.sh *.json *.md
+recursive-include reproduce *.py *.sh *.json *.md *.csv
 recursive-include examples *.py *.json *.md
 include src/loc3d/tasks/agile3d/protocol/LICENSE
 recursive-include third_party *.LICENSE

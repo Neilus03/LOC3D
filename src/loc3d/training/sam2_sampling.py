@@ -11,7 +11,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 
 from loc3d.data.contrastive_sampler_v2 import DeterministicCoverageState
-from loc3d.data.sam2_source import FRAGMENT_POLICY, SOURCE_CELL
+from loc3d.data.sam2_source import FRAGMENT_POLICY, SOURCE_CELL, maximum_points_for_policy
 from loc3d.training.contracts import stable_seed
 
 COVERAGE_POLICY = "per_fragment_persisted_cursor/v2"
@@ -48,7 +48,9 @@ def sampling_visit_for_scene(
     fragment_id = scene.crop_id
     suffix = ""
     if fragment_id is not None and fragment_id.startswith("sam2_fragment_"):
-        if tuple(cells) != (SOURCE_CELL,) or scene.source_variant_id != FRAGMENT_POLICY:
+        # Both training and fixed evaluation use the legacy rotation salt.
+        # The declared point cap only changes how the geometry is partitioned.
+        if tuple(cells) != (SOURCE_CELL,) or maximum_points_for_policy(scene.source_variant_id) is None:
             raise ValueError("SAM2 fragment coverage requires the frozen single-source geometry policy")
         position, count = _fragment_parts(fragment_id)
         expected = (stable_seed(seed, scene.scene_id, FRAGMENT_POLICY) + global_epoch) % count

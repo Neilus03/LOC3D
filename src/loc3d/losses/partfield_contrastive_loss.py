@@ -39,6 +39,9 @@ class PartFieldContrastiveCriterion(nn.Module):
         self.min_temperature = float(min_temperature)
         self.max_temperature = float(max_temperature)
         self.eps = float(eps)
+        # The frozen recipe sets this explicitly for the loss-normalization
+        # ablations. Mining remains cosine-based in both conditions.
+        self.normalize_loss_features = True
         self.symmetric_feature_hard_mining = bool(
             symmetric_feature_hard_mining
         )
@@ -96,7 +99,8 @@ class PartFieldContrastiveCriterion(nn.Module):
         if int(all_indices.min()) < 0 or int(all_indices.max()) >= embeddings.shape[0]:
             raise IndexError("Contrastive point index is outside the embedding tensor")
 
-        z = F.normalize(embeddings, dim=-1, eps=self.eps)
+        z = (F.normalize(embeddings, dim=-1, eps=self.eps)
+             if self.normalize_loss_features else embeddings)
         a = z[batch.positive_pairs[:, 0]]
         b = z[batch.positive_pairs[:, 1]]
         negative_parts_a: list[torch.Tensor] = []
@@ -108,9 +112,15 @@ class PartFieldContrastiveCriterion(nn.Module):
         if int(batch.num_feature_hard_negatives) > 0:
             assert feature_candidates is not None
             with torch.no_grad():
-                candidate_features = z.detach()[feature_candidates]
+                # Preserve the original cosine-miner policy independently of
+                # whether the differentiable loss receives normalized vectors.
+                mining_z = (z.detach() if self.normalize_loss_features else
+                            F.normalize(embeddings.detach(), dim=-1, eps=self.eps))
+                candidate_features = mining_z[feature_candidates]
+                mining_a = mining_z[batch.positive_pairs[:, 0]]
+                mining_b = mining_z[batch.positive_pairs[:, 1]]
                 candidate_similarity_a = torch.einsum(
-                    "pd,pqd->pq", a.detach(), candidate_features
+                    "pd,pqd->pq", mining_a, candidate_features
                 )
                 hard_local_a = torch.topk(
                     candidate_similarity_a,
@@ -123,7 +133,7 @@ class PartFieldContrastiveCriterion(nn.Module):
                 )
                 if self.symmetric_feature_hard_mining:
                     candidate_similarity_b = torch.einsum(
-                        "pd,pqd->pq", b.detach(), candidate_features
+                        "pd,pqd->pq", mining_b, candidate_features
                     )
                     hard_local_b = torch.topk(
                         candidate_similarity_b,
@@ -156,10 +166,23 @@ class PartFieldContrastiveCriterion(nn.Module):
         loss = 0.5 * (loss_a + loss_b)
 
         with torch.no_grad():
+            if self.normalize_loss_features:
+                diagnostic_positive = positive_cosine
+                diagnostic_negative_a, diagnostic_negative_b = negative_cosine_a, negative_cosine_b
+            else:
+                # Metrics labelled cosine retain their original interpretation;
+                # the logits and ranking below use unnormalized dot products.
+                norm_a = torch.linalg.vector_norm(a, dim=-1).clamp_min(self.eps)
+                norm_b = torch.linalg.vector_norm(b, dim=-1).clamp_min(self.eps)
+                neg_norm_a = torch.linalg.vector_norm(negatives_a, dim=-1).clamp_min(self.eps)
+                neg_norm_b = torch.linalg.vector_norm(negatives_b, dim=-1).clamp_min(self.eps)
+                diagnostic_positive = positive_cosine / (norm_a * norm_b)
+                diagnostic_negative_a = negative_cosine_a / (norm_a[:, None] * neg_norm_a)
+                diagnostic_negative_b = negative_cosine_b / (norm_b[:, None] * neg_norm_b)
             negative_cosine = 0.5 * (
-                negative_cosine_a.mean() + negative_cosine_b.mean()
+                diagnostic_negative_a.mean() + diagnostic_negative_b.mean()
             )
-            mean_positive = positive_cosine.mean()
+            mean_positive = diagnostic_positive.mean()
             ranking = 0.5 * (
                 (positive_cosine[:, None] > negative_cosine_a).float().mean()
                 + (positive_cosine[:, None] > negative_cosine_b).float().mean()

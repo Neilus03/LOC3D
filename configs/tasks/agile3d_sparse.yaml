@@ -1,0 +1,7 @@
+# Table 2. Override sparse.points with 20, 50, 100 or 200.
+extends: agile3d.yaml
+paths:
+  train_list: null
+  sparse_root: ${LOC3D_SPARSE_ROOT}
+sparse:
+  points: 20

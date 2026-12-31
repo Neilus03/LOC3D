@@ -1,5 +1,7 @@
 # Training LOC3D
 
+For the matched mask prediction control, projection head and loss variants, see [pretraining ablations](../reproduce/ablations.md).
+
 This guide covers the [Structured3D encoder recipe](../configs/pretrain/structured3d.yaml). For full-supervision ScanNet v2 training, use [Mask3D and AGILE3D](tasks.md). For evaluation with a frozen encoder, use [point retrieval](retrieval.md).
 
 ## Check the installation on a small run

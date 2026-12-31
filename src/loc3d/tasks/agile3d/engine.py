@@ -481,7 +481,15 @@ def make_loaders(
     *,
     smoke: bool = False,
 ) -> tuple[DataLoader[Any], DataLoader[Any]]:
-    train_dataset, collate_fn = make_dataset(config, paths, official, "train")
+    if "sparse" in config:
+        from .sparse import SparseDataset
+        from .protocol.datasets.InterMultiObj3DSegDataset import collation_fn as collate_fn
+        root = paths["sparse_root"]
+        data = json.loads((root / "manifest.json").read_text())
+        train_dataset = SparseDataset(root, data["scenes"], config["sparse"]["points"],
+                                      _sparse_quantize, file_hashes=data["files"])
+    else:
+        train_dataset, collate_fn = make_dataset(config, paths, official, "train")
     val_dataset, val_collate_fn = make_dataset(config, paths, official, "val")
     protocol = config["protocol"]
     train_batch_size = 1 if smoke else int(protocol["batch_size"])

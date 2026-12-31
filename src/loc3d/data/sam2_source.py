@@ -104,7 +104,8 @@ def audit_sam2_source(manifest_path: Path, *, expected_scene_id=None, verify_has
 
 
 def load_sam2_source(manifest_path: Path, *, input_features, coordinate_normalization_policy,
-                     verify_hashes, color_mean, color_std, maximum_raw_points=500_000):
+                     verify_hashes, color_mean, color_std, maximum_raw_points=500_000,
+                     load_camera_visibility=False):
     from loc3d.training.adaptation import (
         RawFrame, SceneSource, STRUCTURED3D_COORDINATE_NORMALIZATION_POLICY,
         build_input_features, canonicalize_structured3d_points_normals_to_scannet,
@@ -134,8 +135,19 @@ def load_sam2_source(manifest_path: Path, *, input_features, coordinate_normaliz
             raise ValueError(f"{cache_path}: cache identity drift")
         ids = [str(value) for value in cache["physical_frame_ids"]]
         splits = np.asarray(cache["split_codes"], dtype=np.int8)
-        # Crucial: the known union, NOT all visible camera points. Unmasked
-        # points may not become contrastive negatives.
+        # Keep the known union for positive selection and fixed evaluation.
+        # Load full camera support only for the uncovered-negative ablation.
+        camera = None
+        if load_camera_visibility:
+            if not {"visible_frame_offsets", "visible_point_indices"}.issubset(cache.files):
+                raise ValueError(f"{cache_path}: missing camera visibility")
+            camera = np.asarray(cache["visible_point_indices"], dtype=np.int64)
+            camera_offsets = np.asarray(cache["visible_frame_offsets"], dtype=np.int64)
+            if (camera.ndim != 1 or camera_offsets.shape != (len(ids) + 1,)
+                    or camera_offsets[0] != 0 or camera_offsets[-1] != len(camera)
+                    or (np.diff(camera_offsets) < 0).any()
+                    or (camera.size and (camera.min() < 0 or camera.max() >= n))):
+                raise ValueError(f"{cache_path}: invalid camera visibility")
         known_offsets = np.asarray(cache["frame_offsets"], dtype=np.int64)
         known = np.asarray(cache["eligible_point_indices"], dtype=np.int64)
         frame_offsets = np.asarray(cache["proposal_frame_offsets"], dtype=np.int64)
@@ -162,9 +174,14 @@ def load_sam2_source(manifest_path: Path, *, input_features, coordinate_normaliz
             raise ValueError(f"{cache_path}: frame split drift")
         begin, end = frame_offsets[index:index + 2]
         start, stop = offsets[begin], offsets[end]
+        camera_frame = (camera[camera_offsets[index]:camera_offsets[index+1]]
+                        if camera is not None else None)
+        known_frame = known[known_offsets[index]:known_offsets[index+1]]
+        if camera_frame is not None and not np.isin(known_frame, camera_frame).all():
+            raise ValueError(f"{cache_path}: known points outside camera visibility")
         frames.append(RawFrame(
             granularity="sam2", physical_frame_id=frame_id, split=split,
-            visible_indices=known[known_offsets[index]:known_offsets[index + 1]],
+            visible_indices=known_frame, camera_visible_indices=camera_frame,
             proposal_offsets=offsets[begin:end + 1] - start,
             # Keep every overlap relation, not only selected/trainable masks.
             proposal_point_indices=members[start:stop],
@@ -224,8 +241,12 @@ def sam2_scene_for_visit(scene, *, epoch: int, global_seed: int):
         # fragment cannot manufacture or erase a shared-membership relation.
         prefix = np.concatenate(([0], np.cumsum(keep, dtype=np.int64)))
         offsets = prefix[frame.proposal_offsets]
+        camera = frame.camera_visible_indices
+        if camera is not None:
+            camera = inverse[camera]
+            camera = camera[camera >= 0]
         frames.append(RawFrame(frame.granularity, frame.physical_frame_id, frame.split,
-                               known, offsets, mapped[keep], frame.proposal_areas))
+                               known, offsets, mapped[keep], frame.proposal_areas, camera))
     digest = hashlib.sha256(indices.tobytes()).hexdigest()[:16]
     return replace(scene, points=scene.points[indices], features=scene.features[indices],
                    colors=scene.colors[indices], normals=scene.normals[indices], raw_frames=tuple(frames),

@@ -42,11 +42,15 @@ def export_encoder(checkpoint: Path, litept_root: Path, output: Path):
     # Resumable checkpoints contain Python RNG objects. Only accept trusted
     # local files from the training command here, never downloaded model files.
     payload = torch.load(checkpoint, map_location="cpu", weights_only=False)
-    if payload.get("schema_version") != "litept_rgbn6_multigranular_pretrain_checkpoint/v2":
+    if payload.get("schema") == "loc3d.sam2_direct_mask/v1":
+        config = payload["contract"]
+    elif payload.get("schema_version") == "litept_rgbn6_multigranular_pretrain_checkpoint/v2":
+        config = payload["resolved_config"]
+    else:
         raise ValueError("Expected a local pretraining checkpoint")
     if int(payload["epoch"]) <= 0 or int(payload["update"]) <= 0:
         raise ValueError("Choose a trained checkpoint after epoch zero")
-    if payload["resolved_config"]["grid_size"] != 0.02:
+    if config["grid_size"] != 0.02:
         raise ValueError("LOC3D export expects the Structured3D 2 cm recipe")
     model = LitePTBackbone(litept_root=str(litept_root), in_channels=6,
         grid_size=0.02, litept_variant="litept_s_star", voxel_reduce="representative",

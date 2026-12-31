@@ -93,7 +93,9 @@ def _checkpoint_payload(
         )
     is_v2 = str(getattr(args, "sampling_mode", "")) == V2_SAMPLING_MODE
     flag = getattr(args, "allow_shared_proposal_negatives", False)
-    validate_negative_policy_resume(resolved, {"allow_shared_proposal_negatives": flag,
+    from loc3d.training.sampling_ablation import ablation_contract
+    validate_negative_policy_resume(resolved, {**ablation_contract(args),
+        "allow_shared_proposal_negatives": flag,
         "sam2_maximum_raw_points": getattr(args, "sam2_maximum_raw_points", 500_000)})
     auxiliary_prefixes = (
         "multiscale_projectors.",

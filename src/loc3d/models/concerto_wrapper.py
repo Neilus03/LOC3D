@@ -229,18 +229,22 @@ def agile_adapter(seed=42, *, feature_recipe=THREE_STAGE_RECIPE):
         return nn.Linear(channels[0], 72)
 
 
-def configure_direct_decoder_inputs(decoder, *, task, feature_recipe, seed=42):
+def configure_direct_decoder_inputs(decoder, *, task, feature_recipe, seed=42, channels=None):
     """Resize only task input projections after strict loading of the old head.
 
     The attention, mask and objectness tensors remain byte-identical to the
     existing template. New projections initialize on CPU with an isolated RNG,
     then move to the decoder's device, also supporting GPU engine initialization.
     """
-    if feature_recipe not in (ALL_FIVE_STAGE_RECIPE, NATIVE_STAGE_RECIPE):
+    from loc3d.models.backbones import POOLED_FINAL_RECIPE
+    if feature_recipe == POOLED_FINAL_RECIPE:
+        if channels not in ((96,) * 5, (768,) * 5):
+            raise ValueError("Expected five equal-width sparse feature levels")
+    elif feature_recipe not in (ALL_FIVE_STAGE_RECIPE, NATIVE_STAGE_RECIPE):
         raise ValueError("Direct projections require an explicit all-five feature recipe")
     if task not in ("agile3d", "mask3d") or decoder.hidden_dim != 128:
         raise ValueError("Expected AGILE3D or Mask3D with hidden width 128")
-    channels = concerto_feature_channels(feature_recipe)
+    channels = channels or concerto_feature_channels(feature_recipe)
     prefixes = (("input_adapter.",) if task == "agile3d" else
                 ("mask_features_head.", "memory_projections."))
     shared = {name: value.detach().clone() for name, value in decoder.state_dict().items()

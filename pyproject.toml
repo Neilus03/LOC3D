@@ -26,6 +26,7 @@ plots = ["matplotlib>=3.7"]
 
 dev = ["pytest>=9.0"]
 sources = ["open3d==0.19.0"]
+semantic = ["scikit-learn==1.8.0"]
 
 [project.scripts]
 loc3d = "loc3d.cli:main"

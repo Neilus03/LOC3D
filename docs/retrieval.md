@@ -1,5 +1,7 @@
 # Frozen point retrieval
 
+For custom checkpoints and the paper’s additional probes see [frozen feature evaluation](../reproduce/probes.md).
+
 A set of positive clicks specifies one object. LOC3D scores each original point by the maximum cosine similarity to the clicked descriptors. This benchmark measures how well the ranking recovers the object. It uses no trained task decoder. A click trajectory here contains only positive clicks sampled from the target. For signed corrective clicks and mask IoU see [interactive segmentation](evaluation.md).
 
 ## Results to reproduce

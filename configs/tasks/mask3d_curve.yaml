@@ -1,0 +1,4 @@
+# Figure 7. Only the validation cadence changes.
+extends: mask3d.yaml
+train:
+  evaluation_epochs: [5, 10, 15, 20, 30, 40, 50, 75, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600]

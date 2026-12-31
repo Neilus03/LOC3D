@@ -225,9 +225,22 @@ def save_decoder_template(
 
 def load_decoder_template(
     model: LitePTMask3DModel,
-    template_path: str | Path,
+    template_path: str | Path | None,
+    *,
+    paired: bool = True,
 ) -> dict[str, Any]:
-    """Strictly load a paired fresh decoder and verify its stored hash."""
+    """Use the constructor state for indoor transfer, or load the paired template."""
+    if not paired:
+        if template_path is not None:
+            raise ValueError("Constructor initialization cannot also load a decoder template")
+        return {"origin": "after_backbone", "decoder_state_sha256": model.decoder_state_hash()}
+    if template_path is None:
+        from .model import LitePTMask3DDecoder
+        with torch.random.fork_rng(devices=[]):
+            torch.random.default_generator.manual_seed(42)
+            decoder = LitePTMask3DDecoder(eval_queries=100)
+        model.decoder.load_state_dict(decoder.state_dict(), strict=True)
+        return {"downstream_seed": 42, "decoder_state_sha256": model.decoder_state_hash()}
     path = Path(template_path).expanduser().resolve(strict=True)
     payload = _torch_load(path)
     if not isinstance(payload, Mapping) or payload.get("schema") != (
@@ -263,6 +276,7 @@ def initialize_litept_mask3d_arm(
     backbone_source: str,
     backbone_checkpoint: str | Path | None = None,
     freeze_backbone: bool = False,
+    paired_decoder: bool = True,
 ) -> dict[str, Any]:
     """Initialize one matched arm without ever accepting official Mask3D weights."""
     source = str(backbone_source)
@@ -275,15 +289,7 @@ def initialize_litept_mask3d_arm(
     if source in _PRETRAINED_BACKBONE_SOURCES and backbone_checkpoint is None:
         raise ValueError(f"{source} backbone arm requires a checkpoint")
 
-    if decoder_template is None:
-        from .model import LitePTMask3DDecoder
-        with torch.random.fork_rng(devices=[]):
-            torch.random.default_generator.manual_seed(42)
-            decoder = LitePTMask3DDecoder(eval_queries=100)
-        model.decoder.load_state_dict(decoder.state_dict(), strict=True)
-        decoder_report = {"downstream_seed": 42, "decoder_state_sha256": model.decoder_state_hash()}
-    else:
-        decoder_report = load_decoder_template(model, decoder_template)
+    decoder_report = load_decoder_template(model, decoder_template, paired=paired_decoder)
     backbone_report = None
     if source in _PRETRAINED_BACKBONE_SOURCES:
         backbone_report = load_litept_backbone_checkpoint(

@@ -15,6 +15,11 @@
       "url": "https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_large.pt",
       "sha256": "2647878d5dfa5098f2f8649825738a9345572bae2d4350a2468587ece47dd318",
       "license": "Apache-2.0"
+    },
+    "utonia_small": {
+      "url": "https://huggingface.co/Pointcept/Utonia/resolve/9457f025e36c7001ee962a542f0d27a5b600e1e7/utonia_small.pth",
+      "sha256": "3d7afb731771556ebdf20abd1b6a1f022d9b9f105db8446f5eff02037f7fceb9",
+      "license": "CC-BY-NC-4.0"
     }
   }
 }

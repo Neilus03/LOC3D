@@ -173,7 +173,9 @@ def _run(args=None) -> None:
     if args is None:
         args = parse_args()
     from loc3d.training.sampling_ablation import NegativeBudget, negative_budget, ablation_contract, validate_ablation_args
+    from loc3d.training.sampling_ablation import configure_objective, uncovered_negative_visibility
     validate_ablation_args(args)
+    uncovered = args.ablation_variant == "allow_uncovered_negatives"
     sampling_ablation = ablation_contract(args)
     train_allow_shared = bool(args.allow_shared_proposal_negatives) and args.ablation_variant != "overlap_veto"
     # Keep the training/sampling seed independent from the immutable artifacts
@@ -847,6 +849,7 @@ def _run(args=None) -> None:
                 load_scene_source(
                     path,
                     sam2_maximum_raw_points=args.sam2_maximum_raw_points,
+                    load_camera_visibility=uncovered,
                     input_features=args.input_features,
                     coordinate_normalization_policy=(
                         args.coordinate_normalization_policy
@@ -869,6 +872,7 @@ def _run(args=None) -> None:
             local_scenes = _preload_sources(
                 scene_ids=local_scene_ids,
                 sam2_maximum_raw_points=args.sam2_maximum_raw_points,
+                load_camera_visibility=uncovered,
                 source_root=args.source_root,
                 smoke_manifest=None,
                 expected_manifest_hashes=expected_manifest_hashes,
@@ -1029,6 +1033,7 @@ def _run(args=None) -> None:
         )
         if initial_report["seed"] != int(args.initialization_seed):
             raise ValueError("Initialization seed differs from --initialization-seed")
+        configure_objective(model, args.ablation_variant)
         if args.normalization_policy == "sync_batchnorm":
             model = torch.nn.SyncBatchNorm.convert_sync_batchnorm(model)
             model = model.to(device)
@@ -1358,6 +1363,8 @@ def _run(args=None) -> None:
                               else "rotating_6_5_5_without_replacement"),
                     "loss_group": "physical_frame_local",
                     "negative_known_support": (
+                        "fully_visible_tokens_outside_selected_proposal_including_uncovered"
+                        if uncovered else
                         "visible_intersection_same_frame_selected_granularity_relation_union"
                         if single_granularity
                         else "visible_intersection_same_frame_all_granularity_relation_union"
@@ -2542,6 +2549,7 @@ def _run(args=None) -> None:
                     group_scenes = _load_logical_scene_group(
                         scene_indices=[index for _, index in pending_visits],
                         sam2_maximum_raw_points=args.sam2_maximum_raw_points,
+                        load_camera_visibility=uncovered,
                         scene_ids=local_scene_ids,
                         source_root=args.source_root,
                         expected_manifest_hashes=expected_manifest_hashes,
@@ -2625,7 +2633,11 @@ def _run(args=None) -> None:
                                 feature_candidate_pool=int(
                                     sampling.feature_candidate_pool
                                 ),
-                                require_negative_proposal_membership=True,
+                                require_negative_proposal_membership=not uncovered,
+                                preselection_require_negative_proposal_membership=True,
+                                negative_visible_indices_by_frame=(
+                                    uncovered_negative_visibility(scene, device=device) if uncovered else None
+                                ),
                                 allow_shared_proposal_negatives=train_allow_shared,
                                 require_hierarchy_routes=not single_granularity,
                                 grid_size=args.grid_size,

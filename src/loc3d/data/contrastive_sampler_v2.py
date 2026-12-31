@@ -2008,6 +2008,8 @@ def sample_multigranular_frame_group_plan(
     num_feature_hard_negatives: int = 128,
     feature_candidate_pool: int = 1024,
     require_negative_proposal_membership: bool = False,
+    preselection_require_negative_proposal_membership: bool | None = None,
+    negative_visible_indices_by_frame: Mapping[str, torch.Tensor] | None = None,
     allow_shared_proposal_negatives: bool = False,
     require_hierarchy_routes: bool = True,
     grid_size: float = 0.02,
@@ -2045,6 +2047,20 @@ def sample_multigranular_frame_group_plan(
     same deterministic per-position cache after selection without changing the
     selected rows, cursor, or any training semantics.
     """
+    # A coverage ablation can widen negative support while preserving the
+    # reference proposal queue and exact native-dec0 positive pair payload.
+    preselection_membership = (require_negative_proposal_membership
+        if preselection_require_negative_proposal_membership is None
+        else bool(preselection_require_negative_proposal_membership))
+    if preselection_membership != require_negative_proposal_membership:
+        if (not preselection_membership or not defer_token_loss
+                or not allow_shared_proposal_negatives or require_hierarchy_routes):
+            raise ValueError('Separate preselection support requires deferred selected-proposal dec0 coverage ablation')
+    if negative_visible_indices_by_frame is not None and (
+            require_negative_proposal_membership or not preselection_membership
+            or not defer_token_loss or not allow_shared_proposal_negatives or require_hierarchy_routes):
+        raise ValueError('Camera visibility override is reserved for the uncovered-negative ablation')
+
 
     ordered_cells = tuple(str(cell) for cell in cells)
     if set(frames_by_cell) != set(ordered_cells):
@@ -2364,9 +2380,7 @@ def sample_multigranular_frame_group_plan(
                 granularity=cell.rsplit("/", 1)[-1],
                 ancestry=planning_ancestry,
                 frame_support=frame_support,
-                require_negative_proposal_membership=(
-                    require_negative_proposal_membership
-                ),
+                require_negative_proposal_membership=preselection_membership,
                 require_hierarchy_routes=require_hierarchy_routes,
                 allow_shared_proposal_negatives=allow_shared_proposal_negatives,
                 catalog_context=catalog_context,
@@ -2609,6 +2623,18 @@ def sample_multigranular_frame_group_plan(
             if catalog_key not in device_catalog_cache:
                 relation_context = device_relation_cache[frame_id]
                 visible = torch.unique(frame.visible_indices.long(), sorted=True)
+                if negative_visible_indices_by_frame is not None:
+                    if frame_id not in negative_visible_indices_by_frame:
+                        raise ValueError('Missing negative camera visibility for selected frame')
+                    expanded = negative_visible_indices_by_frame[frame_id]
+                    if (expanded.ndim != 1 or expanded.dtype not in (torch.int32, torch.int64)
+                            or expanded.device != points.device or not expanded.numel()
+                            or int(expanded.min()) < 0 or int(expanded.max()) >= int(points.shape[0])):
+                        raise ValueError('Invalid negative camera visibility')
+                    expanded = torch.unique(expanded.long(), sorted=True)
+                    if not bool(torch.isin(visible, expanded).all()):
+                        raise ValueError('Negative camera visibility must contain reference support')
+                    visible = expanded
                 known_indices = visible[
                     torch.isin(visible, relation_context["relation_points"])
                 ]
@@ -2617,8 +2643,10 @@ def sample_multigranular_frame_group_plan(
                     "visible": visible,
                     "known": known_indices,
                     "valid": planning_frame.valid_proposal_indices().to(points.device),
-                    "safety_visible": torch.unique(
-                        planning_frame.visible_indices.long(), sorted=True
+                    "safety_visible": (
+                        visible.detach().to(planning_frame.visible_indices.device)
+                        if negative_visible_indices_by_frame is not None
+                        else torch.unique(planning_frame.visible_indices.long(), sorted=True)
                     ),
                 }
             prepared = device_catalog_cache[catalog_key]
@@ -2641,7 +2669,7 @@ def sample_multigranular_frame_group_plan(
                 call_start = phase_start()
                 batch, sampler_metadata = sample_safe_overlapping_proposal_triplets(
                     num_scene_points=int(points.shape[0]),
-                    visible_indices=frame.visible_indices,
+                    visible_indices=prepared["visible"],
                     proposal_offsets=frame.proposal_offsets,
                     proposal_point_indices=frame.proposal_point_indices,
                     selected_proposal_indices=selected_tensor,

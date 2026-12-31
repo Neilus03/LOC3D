@@ -13,12 +13,13 @@ from .records import file_sha256, write_json
 
 def source_main(argv):
     parser = argparse.ArgumentParser(description="Fetch a pinned optional backbone/teacher source.")
-    parser.add_argument("--source", choices=("litept", "concerto", "sonata", "sam2"), required=True)
+    root = Path(__file__).resolve().parent / "assets"
+    sources = json.loads((root / "sources.lock.json").read_text())["sources"]
+    parser.add_argument("--source", choices=tuple(sources), required=True)
     parser.add_argument("--mirror", type=Path, help="Local Git mirror. The commit and patch are still verified.")
     parser.add_argument("--destination", type=Path, required=True, help="Fresh source checkout directory.")
     args = parser.parse_args(argv)
-    root = Path(__file__).resolve().parent / "assets"
-    record = json.loads((root / "sources.lock.json").read_text())["sources"][args.source]
+    record = sources[args.source]
     if args.destination.exists():
         raise FileExistsError("Use a fresh destination; source setup preserves existing checkouts")
     source = str(args.mirror.expanduser().resolve(strict=True)) if args.mirror else record["url"]

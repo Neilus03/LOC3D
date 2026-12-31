@@ -1,5 +1,7 @@
 # Reproduce the validation results
 
+The [paper experiment index](../reproduce/README.md) maps every table to its training inputs, commands and reference values.
+
 These are reference values from the original runs. [Machine-readable references](../reproduce/references.json) use percentage points except for click counts. The main models are evaluated without training. Prepare [retrieval inputs](retrieval.md) or [ScanNet task inputs](tasks.md) and follow the [installation checks](installation.md) first.
 
 ## Frozen point retrieval

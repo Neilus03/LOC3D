@@ -8,7 +8,7 @@ from torch import nn
 
 from loc3d.evaluation.agile3d_decoder import load_initialization, state_sha256
 from loc3d.evaluation.backbone_batchnorm import normalized_encoder_forward
-from loc3d.models.backbones import backbone_name, build_ptv3_backbone, ptv3_recipe, ptv3_direct_inputs
+from loc3d.models.backbones import backbone_name, build_comparison_backbone, ptv3_recipe, ptv3_direct_inputs
 from loc3d.models.concerto_wrapper import agile_adapter, configure_direct_decoder_inputs, tensor_hash
 from loc3d.models.litept_wrapper import LitePTBackbone, LitePTBackboneOutput
 from .engine import load_frozen_backbone
@@ -41,7 +41,7 @@ class Agile3DModel(nn.Module):
             self.adapters = nn.Identity()
             native_width = 72
         else:
-            self.backbone = build_ptv3_backbone(config, frozen=self.frozen_encoder, grid_size=grid)
+            self.backbone = build_comparison_backbone(config, frozen=self.frozen_encoder, grid_size=grid)
             self.encoder_checkpoint_report = self.backbone.load_report
             self.adapters = (nn.Identity() if ptv3_direct_inputs(config) else
                              agile_adapter(config["seed"], feature_recipe=ptv3_recipe(config)))
@@ -50,7 +50,7 @@ class Agile3DModel(nn.Module):
             "hidden_dim", "num_heads", "dim_feedforward", "num_decoders", "num_bg_queries",
             "dropout", "pre_norm", "max_click_events", "normalize_pos_enc", "gauss_scale", "aux")}
         # All models share the exact 72D fresh decoder template. Only input
-        # projections change for the direct 992D/896D PTv3 interfaces.
+        # projections change for the direct PTv3 interfaces.
         kwargs["feature_dim"] = 72
         if paths.get("decoder_initialization"):
             self.decoder, self.decoder_initialization_report = load_initialization(
@@ -67,6 +67,7 @@ class Agile3DModel(nn.Module):
         if name != "litept_s_star" and ptv3_direct_inputs(config):
             projection_report = configure_direct_decoder_inputs(
                 self.decoder, task="agile3d", feature_recipe=ptv3_recipe(config),
+                channels=self.backbone.feature_channels,
                 seed=config[name].get("adapter_seed", config["seed"]))
         if int(settings.get("feature_dim", native_width)) != native_width:
             raise ValueError("Configured decoder input width differs from the selected readout")

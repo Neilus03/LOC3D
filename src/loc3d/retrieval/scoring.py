@@ -68,14 +68,19 @@ def pool_features(features, native, common, counts):
     return np.asarray(matrix @ features, dtype=np.float32)
 
 
-def normalize(pooled, device):
-    """Reproduce the float32 preprocessing and float64 cosine scoring passes."""
+def unit_features(pooled, device):
+    """Float32 normalization shared with the spherical clustering probe."""
     lengths = np.linalg.norm(pooled, axis=1, keepdims=True)
     if not np.isfinite(lengths).all() or np.any(lengths <= 1e-8):
         raise ValueError("Cannot compute cosine similarities with nonfinite or zero descriptors")
     feats = torch.as_tensor(pooled / lengths, device=device, dtype=torch.float32)
     feats /= feats.norm(dim=1, keepdim=True).clamp_min(1e-12)
-    values = feats.double()
+    return feats
+
+
+def normalize(pooled, device):
+    """Reproduce the float32 preprocessing and float64 cosine scoring passes."""
+    values = unit_features(pooled, device).double()
     return values / torch.linalg.vector_norm(values, dim=1, keepdim=True)
 
 
@@ -96,6 +101,18 @@ def grouped_ap(scores, cell_counts, positives):
     return ((true - previous).double() * true / counts * end).sum(1) / total
 
 
+def cumulative_scores(features, common, batch, rounds=ROUNDS):
+    """Score every common cell, preserving the shared trajectory batch order."""
+    device = features.device
+    cells = common[np.array([row["clicks"][:rounds] for row in batch])]
+    query_cells = torch.as_tensor(cells, device=device, dtype=torch.long)
+    scores = None
+    for k in range(rounds):
+        cosine = (features @ features[query_cells[:, k]].T).T.contiguous()
+        scores = cosine if scores is None else torch.maximum(scores, cosine)
+        yield scores
+
+
 @torch.inference_mode()
 def score_queries(features, common, counts, positives, queries, batch_size):
     """Rank the complete scene by maximum cosine over all clicks so far."""
@@ -110,13 +127,8 @@ def score_queries(features, common, counts, positives, queries, batch_size):
             for row in batch
         ])
         targets = torch.as_tensor(targets, device=device, dtype=torch.int64)
-        cells = common[np.array([row["clicks"] for row in batch])]
-        query_cells = torch.as_tensor(cells, dtype=torch.int64, device=device)
-        scores = None
         aps = []
-        for k in range(ROUNDS):
-            cosine = (features @ features[query_cells[:, k]].T).T.contiguous()
-            scores = cosine if scores is None else torch.maximum(scores, cosine)
+        for scores in cumulative_scores(features, common, batch):
             aps.append(grouped_ap(scores, totals, targets))
         for row, values in zip(batch, torch.stack(aps, dim=1).cpu().tolist(), strict=True):
             row["ap"] = values

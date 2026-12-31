@@ -35,6 +35,14 @@ def test_real_100k_visits_cover_scene_without_replacement():
     partitions = sam2_source.geometry_fragments(scene.points, 100000)
     position = stable_seed(42, scene.scene_id, sam2_source.FRAGMENT_POLICY) % len(partitions)
     np.testing.assert_array_equal(visits[0].points, scene.points[partitions[position]])
+    from loc3d.training.sam2_sampling import sampling_visit_for_scene
+    for epoch, visit in enumerate(visits):
+        stream = sampling_visit_for_scene(visit, global_epoch=epoch, seed=42,
+                                          cells=(sam2_source.SOURCE_CELL,), saved_states={})
+        assert stream.epoch == 0 and stream.operation.endswith("/" + visit.crop_id)
+    with pytest.raises(ValueError, match="geometry policy"):
+        sampling_visit_for_scene(replace(visits[0], source_variant_id="other"), global_epoch=0,
+                                 seed=42, cells=(sam2_source.SOURCE_CELL,), saved_states={})
     legacy = replace(scene, source_variant_id=sam2_source.FRAGMENT_POLICY)
     assert scene_source_for_visit(legacy, epoch=0, global_seed=42) is legacy
 

@@ -1,15 +1,16 @@
 <h1 align="center">LOC3D<br>Learning Object-Centric 3D Representations<br>from 2D Mask Relations</h1>
 
-<p align="center"><a href="https://neilus03.github.io/">Neil de la Fuente</a><sup>1</sup> · <a href="https://ywyue.github.io/">Yuanwen Yue</a><sup>1</sup> · <a href="https://juliuserbach.github.io/">Julius Erbach</a><sup>1,2</sup> · <a href="https://janericlenssen.github.io/">Jan Eric Lenssen</a><sup>2,3</sup> · <a href="https://prs.igp.ethz.ch/group/people/person-detail.schindler.html">Konrad Schindler</a><sup>1</sup></p>
+<p align="center"><a href="https://neilus03.github.io/">Neil de la Fuente</a><sup>1</sup> · <a href="https://ywyue.github.io/">Yuanwen Yue</a><sup>1,†</sup> · <a href="https://juliuserbach.github.io/">Julius Erbach</a><sup>1,2,†</sup> · <a href="https://janericlenssen.github.io/">Jan Eric Lenssen</a><sup>2,3</sup> · <a href="https://prs.igp.ethz.ch/group/people/person-detail.schindler.html">Konrad Schindler</a><sup>1</sup></p>
 
-<p align="center"><sup>1</sup> ETH Zürich &nbsp; <sup>2</sup> Max Planck Institute for Informatics &nbsp; <sup>3</sup>&nbsp;Saarland&nbsp;University</p>
+<p align="center"><sup>1</sup> ETH Zürich &nbsp; <sup>2</sup> Max Planck Institute for Informatics &nbsp; <sup>3</sup>&nbsp;Saarland&nbsp;University<br><sup>†</sup> Equal supervision</p>
 
 <p align="center">
   <a href="https://neilus03.github.io/LOC3D/">Project page</a> ·
   <a href="https://neilus03.github.io/LOC3D/#rooms">3D viewer</a> ·
   <a href="https://neilus03.github.io/LOC3D/#video">Video</a> ·
   <a href="#pretrained-models">Weights</a> ·
-  <a href="#training-and-evaluation">Training</a>
+  <a href="#training-and-evaluation">Training</a> ·
+  <a href="reproduce/README.md">Paper experiments</a>
 </p>
 
 <p align="center">
@@ -147,7 +148,7 @@ loc3d train \
 
 </details>
 
-For help reproducing experiments with fewer labeled scenes or sparse point annotations, please [contact the authors](mailto:nedela@ethz.ch).
+[Reproduce the paper](reproduce/README.md) with commands for each table and a checker for the reported scores. Start with [limited ScanNet labels](reproduce/scannet.md), [indoor and KITTI-360 transfer](reproduce/transfer.md), [pretraining ablations](reproduce/ablations.md), [frozen feature probes](reproduce/probes.md) or [mask-assisted semantic segmentation](reproduce/semantic.md).
 
 ## Citation and credits
 

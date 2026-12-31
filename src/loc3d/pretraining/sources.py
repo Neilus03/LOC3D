@@ -52,6 +52,7 @@ class RawFrame:
     proposal_point_indices: np.ndarray
     # Original image mask areas survive geometry fragmentation unchanged.
     proposal_areas: np.ndarray | None = None
+    camera_visible_indices: np.ndarray | None = None
 
 
 @dataclass(frozen=True)
@@ -544,6 +545,7 @@ def load_scene_source(
     manifest_path: Path,
     *,
     sam2_maximum_raw_points: int = 500_000,
+    load_camera_visibility: bool = False,
     input_features: str = "rgbn6",
     coordinate_normalization_policy: str = "native",
     verify_hashes: bool = True,
@@ -575,6 +577,7 @@ def load_scene_source(
             coordinate_normalization_policy=coordinate_normalization_policy,
             verify_hashes=verify_hashes, color_mean=color_mean, color_std=color_std,
             maximum_raw_points=sam2_maximum_raw_points,
+            load_camera_visibility=load_camera_visibility,
         )
     if initial_manifest.get("schema_version") == CLEAN_TRAINING_SOURCE_SCHEMA:
         return _load_clean_multicrop_scene_source(

@@ -1,0 +1,51 @@
+diff --git a/setup.py b/setup.py
+index 452ea57..d769193 100644
+--- a/setup.py
++++ b/setup.py
+@@ -121,4 +121,4 @@ def _argparse(pattern, argv, is_flag=True, is_list=False):
+ 
+-run_command("rm", "-rf", "build")
+-run_command("pip", "uninstall", "MinkowskiEngine", "-y")
++# This isolated research build must never uninstall packages from an existing
++# environment.  The build directory belongs exclusively to this checkout.
+ 
+diff --git a/src/3rdparty/concurrent_unordered_map.cuh b/src/3rdparty/concurrent_unordered_map.cuh
+index ed8e1b2..b4c0504 100644
+--- a/src/3rdparty/concurrent_unordered_map.cuh
++++ b/src/3rdparty/concurrent_unordered_map.cuh
+@@ -29,2 +29,3 @@
+ #include <thrust/count.h>
++#include <thrust/execution_policy.h>
+ 
+diff --git a/src/coordinate_map_gpu.cu b/src/coordinate_map_gpu.cu
+index fb7325d..91553dc 100644
+--- a/src/coordinate_map_gpu.cu
++++ b/src/coordinate_map_gpu.cu
+@@ -34,2 +34,4 @@
+ #include <thrust/copy.h>
++#include <thrust/remove.h>
++#include <thrust/unique.h>
+ #include <thrust/execution_policy.h>
+diff --git a/src/coordinate_map_gpu.cuh b/src/coordinate_map_gpu.cuh
+index 15228c4..5dccf5e 100644
+--- a/src/coordinate_map_gpu.cuh
++++ b/src/coordinate_map_gpu.cuh
+@@ -138,5 +138,7 @@ public:
+                 "for concurrent_unordered_map of size", size);
+-      m_map = map_type::create(
++      auto created_map = map_type::create(
+           compute_hash_table_size(size, m_hashtable_occupancy),
+           m_unused_element, m_unused_key, m_hasher, m_equal, m_map_allocator);
++      auto created_map_deleter = created_map.get_deleter();
++      m_map = std::shared_ptr<map_type>(created_map.release(), created_map_deleter);
+       LOG_DEBUG("Done concurrent_unordered_map creation");
+diff --git a/src/spmm.cu b/src/spmm.cu
+index 8891a56..3815139 100644
+--- a/src/spmm.cu
++++ b/src/spmm.cu
+@@ -30,2 +30,5 @@
+ #include <cusparse.h>
++#include <thrust/execution_policy.h>
++#include <thrust/sort.h>
++#include <thrust/reduce.h>
+ 

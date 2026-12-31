@@ -33,6 +33,12 @@ def main(argv=None):
     preview.add_argument("--resume", type=Path)
     preview.add_argument("--resume-sha256")
     preview.add_argument("--resume-into-fresh-attempt", action="store_true", default=None, help="Resume from a previous output directory into a new one.")
+    from loc3d.training.sampling_ablation import VARIANTS
+    preview.add_argument("--ablation-variant", choices=VARIANTS)
+    preview.add_argument("--ablation-activation-update", type=int)
+    preview.add_argument("--expected-world-size", type=int)
+    preview.add_argument("--scenes-per-rank-per-update", type=int)
+    preview.add_argument("--pause-after-update", type=int)
     known, _ = preview.parse_known_args(argv)
     if known.show_config:
         from loc3d.runtime.config import load_config

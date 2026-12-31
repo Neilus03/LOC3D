@@ -101,6 +101,8 @@ def make_sources(folder):
             physical_frame_ids=np.array(["0:0", "0:1"]), split_codes=np.array([0, 1], dtype=np.int8),
             frame_offsets=np.array([0, count, 2 * count], dtype=np.int64),
             eligible_point_indices=np.tile(np.arange(count, dtype=np.int64), 2),
+            visible_frame_offsets=np.array([0, count, 2 * count], dtype=np.int64),
+            visible_point_indices=np.tile(np.arange(count, dtype=np.int64), 2),
             proposal_frame_offsets=np.array([0, len(proposals), 2 * len(proposals)], dtype=np.int64),
             proposal_point_offsets=offsets,
             proposal_point_indices=np.tile(np.concatenate(proposals).astype(np.int64), 2))

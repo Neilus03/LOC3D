@@ -38,9 +38,6 @@ def task_config(task, name, tmp_path, frozen):
     decoder_main(["--task", task, "--output", str(template)])
     source = Path(os.environ.get("LOC3D_LITEPT_ROOT", Path(__import__("sys").prefix) / "share/loc3d/LitePT")).parent
     config["model"]["litept_root"] = str(source / "LitePT")
-    if name != "litept":
-        config[name]["source_root"] = str(source / ("Concerto" if name == "concerto" else "Sonata"))
-        config[name]["checkpoint"] = str(source / "weights" / (name + "_small.pth"))
     if task == "mask3d":
         config["initialization"].update(backbone_source="scratch", backbone_checkpoint=None,
             freeze_backbone=frozen, decoder_template=str(template))
@@ -48,14 +45,42 @@ def task_config(task, name, tmp_path, frozen):
         if name == "litept":
             config["encoder_initialization"].update(kind="scratch", checkpoint=None)
         config["model"]["freeze_encoder"] = frozen
+    if name != "litept":
+        from loc3d.models.backbones import comparison_config
+        from loc3d.runtime.config import expand_environment
+        comparison_config(config, name)
+        config[name] = expand_environment(config[name])
     config["_config_sha256"] = config_sha256(config)
     return config, {"litept_root": source / "LitePT", "decoder_initialization": template}
 
 
-@pytest.mark.parametrize("name", ["litept"])
+@pytest.mark.parametrize(("task", "readout", "frozen"), [
+    ("mask3d", "dec0", False), ("mask3d", "dec0", True), ("mask3d", "dec0_3", True),
+    ("agile3d", None, False), ("agile3d", None, True),
+])
+def test_task_native_forward_loss_optimizer_and_freezing(task, readout, frozen, tmp_path):
+    task_step("litept", task, readout, frozen, tmp_path)
+
+
+@pytest.mark.skipif(os.environ.get("LOC3D_COMPARISON_CHECKS") != "1", reason="External comparison models")
 @pytest.mark.parametrize("task", ["mask3d", "agile3d"])
-@pytest.mark.parametrize("frozen", [False, True])
-def test_task_native_forward_loss_optimizer_and_freezing(name, task, frozen, tmp_path):
+@pytest.mark.parametrize(("name", "frozen"), [
+    ("sonata", False), ("concerto", False), ("utonia", False), ("utonia", True),
+])
+def test_comparison_task_step(name, frozen, task, tmp_path):
+    task_step(name, task, "dec0", frozen, tmp_path)
+
+
+@pytest.mark.skipif(os.environ.get("LOC3D_SPARSE_CHECKS") != "1", reason="External sparse convolutions")
+@pytest.mark.parametrize(("name", "frozen", "task"), [
+    ("segment3d", False, "mask3d"), ("segment3d", True, "mask3d"), ("mosaic3d", True, "mask3d"),
+    ("segment3d", False, "agile3d"), ("segment3d", True, "agile3d"),
+])
+def test_sparse_task_step(name, frozen, task, tmp_path):
+    task_step(name, task, "dec0", frozen, tmp_path)
+
+
+def task_step(name, task, readout, frozen, tmp_path):
     from loc3d.tasks.agile3d.engine import state_sha256
     config, paths = task_config(task, name, tmp_path, frozen)
     points, features = cloud()
@@ -66,7 +91,11 @@ def test_task_native_forward_loss_optimizer_and_freezing(name, task, frozen, tmp
         from loc3d.tasks.mask3d.factory import build_model
         from loc3d.tasks.mask3d.losses.mask3d_segment_loss import Mask3DSegmentSetCriterion
         from loc3d.tasks.mask3d.data.segment_targets import build_segment_instance_targets
+        config["model"]["mask_readout"] = readout
         model, _ = build_model(config, torch.device("cuda"))
+        from loc3d.models.backbones import TASK_COMPARISONS
+        width = TASK_COMPARISONS.get(name, 540 if readout == "dec0_3" else 72)
+        assert model.decoder.mask_features_head.in_features == width
         groups = model.parameter_groups(backbone_lr=1e-4, decoder_lr=1e-4)
         optimizer = torch.optim.AdamW(groups)
         model.train()
@@ -111,8 +140,10 @@ def test_task_native_forward_loss_optimizer_and_freezing(name, task, frozen, tmp
     del model, optimizer, loss
 
 
-@pytest.mark.parametrize("recipe", ["sam2"])
-def test_native_pretraining_objectives(recipe, tmp_path):
+@pytest.mark.parametrize("variant", ["full", "no_projection", "no_loss_normalization"])
+def test_native_pretraining_objectives(variant, tmp_path):
+    from loc3d.training.sampling_ablation import configure_objective
+    recipe = "sam2"
     from loc3d.pretraining.model import LitePTContrastiveModel
     from loc3d.pretraining.sources import SceneSource, RawFrame
     from loc3d.pretraining.sampling import training_batch
@@ -146,6 +177,7 @@ def test_native_pretraining_objectives(recipe, tmp_path):
     model = LitePTContrastiveModel(litept_root=Path(os.environ["LOC3D_LITEPT_ROOT"]), grid_size=grid_size,
         token_pure_dec0=recipe != "multiscale", token_pure_cells=cells,
         multiscale_supervision=recipe == "multiscale", hierarchy_supervision=recipe == "hierarchy").cuda().train()
+    configure_objective(model, variant)
     result = model(points.cuda(), features.cuda(), batch, source_cell=cell, frame_groups=groups,
         supervision_step=21, supervision_total_steps=100, hierarchy_ramp_fraction=1.)
     loss = result["loss_total"]
@@ -255,3 +287,19 @@ def test_public_task_train_evaluate_and_resume(task, tmp_path, recovery_algorith
         for name,value in state.items():
             torch.testing.assert_close(resumed[optimizer_key]["state"][index][name],value,rtol=1e-5,atol=1e-6)
     assert json.loads((recovered/"status.json").read_text())["complete"]
+
+
+@pytest.mark.parametrize("dataset, expected", [
+    ("s3dis", "96407cbeed2b178687446344b270ab24b94e77c58c17c23789ca1daebfad7dab"),
+    ("kitti360", "b4f788330ca04ede09364b2be2695d45aefc6d254c475f8db4515a308702e571"),
+])
+def test_transfer_decoder_initialization(dataset, expected):
+    """Tables 4 and 14 use different initializations of the 540-D Mask3D readout."""
+    from loc3d.runtime.config import load_config
+    from loc3d.tasks.agile3d.engine import set_seed
+    from loc3d.transfer import mask
+
+    set_seed(42)
+    config = load_config(ROOT / "configs/tasks/mask3d.yaml", expand_env=False)
+    model = mask.build(config, os.environ["LOC3D_LITEPT_ROOT"], None, True, "cuda", dataset=dataset)
+    assert model.decoder_state_hash() == expected

@@ -32,6 +32,39 @@
     "sam2": {
       "url": "https://github.com/facebookresearch/sam2.git",
       "commit": "2b90b9f5ceec907a1c18123530e92e794ad901a4"
+    },
+    "utonia": {
+      "url": "https://github.com/Pointcept/Utonia.git",
+      "commit": "de1f9deef4ee65e508d74347f8d0eb848d878abb"
+    },
+    "segment3d": {
+      "url": "https://github.com/LeapLabTHU/Segment3D.git",
+      "commit": "c510d89a66c372c5358384d6d619f713506214db"
+    },
+    "mosaic3d": {
+      "url": "https://github.com/NVlabs/Mosaic3D.git",
+      "commit": "39c9d9db8a5e3f9b00b23c4da3aa3ae2fe079709"
+    },
+    "unscene3d": {
+      "url": "https://github.com/RozDavid/UnScene3D.git",
+      "commit": "7719000ceba13f1b83240c3acc29649fd512d41b"
+    },
+    "pointcept": {
+      "url": "https://github.com/Pointcept/Pointcept.git",
+      "commit": "041f5f6a143a8326dd03e28931a0909a91608562"
+    },
+    "minkowski": {
+      "url": "https://github.com/NVIDIA/MinkowskiEngine.git",
+      "commit": "02fc608bea4c0549b0a7b00ca1bf15dee4a0b228",
+      "patch": "minkowski-cuda124.patch",
+      "patch_sha256": "e32aea1aa73423f4b1f35aefdc7a24d758d54b67cab0e5b47f4ca889c2c6601d",
+      "patched_files_sha256": {
+        "setup.py": "93a5692f588aa1b5c7623f75ffddd59e4975b1bf8d898834986dc21fdc3c56cb",
+        "src/3rdparty/concurrent_unordered_map.cuh": "2bebfe79e9c717be9ef6727a4727581ff59cc95ea0b3b8333b75e892f3c1785a",
+        "src/coordinate_map_gpu.cu": "71e6b61ee9e37facc6c0de69c6ddf655865d86ba74f8ca7578e6767f3b5cb541",
+        "src/coordinate_map_gpu.cuh": "9f5945452897bb1641e090cc981806ebb8db557ff167eb138a9831fcc15e76c6",
+        "src/spmm.cu": "6e35ecf55d451ed19502a8b2f9bf682156121787de8daf8038819514fb237c8b"
+      }
     }
   }
 }

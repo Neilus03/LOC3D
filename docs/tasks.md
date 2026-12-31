@@ -1,5 +1,7 @@
 # Full-supervision ScanNet tasks
 
+For the other ScanNet runs, see [scene fractions, sparse labels, frozen decoders and learning curves](../reproduce/scannet.md). For new datasets see [transfer](../reproduce/transfer.md).
+
 [Installation](installation.md) · [Model weights](models.md) · [Evaluation](evaluation.md)
 
 Use these recipes for full-scene ScanNet v2 training and validation. The [viewer](inference.md) needs only the appropriate model and an input point cloud.
@@ -72,7 +74,7 @@ loc3d evaluate --model loc3d-agile3d-scannet-e1100 --dataset scannet \
 
 Each run records a JSON report (`evaluation_epoch_0600.json` or `evaluation_epoch_1100.json`) with the checkpoint SHA-256 and evaluation inputs. The reference scores above come from the original validation runs. For Mask3D use `metrics.raw_queries`. AP pools all eligible ScanNet20 instances into one foreground class and scores up to 100 raw queries on original vertices. This differs from class-aware ScanNet leaderboard AP. Display masks can be filtered and recolored independently. For AGILE3D use `multi_object` or `single_object.metrics`. Scores are stored as fractions. Multiply by 100 for the table.
 
-Both tasks set the backbone to `train_no_update` during evaluation. This computes BatchNorm statistics on each scene while keeping stochastic layers in evaluation mode. A before-and-after state check verifies that evaluation preserves every parameter and running buffer. Changing scene order, quantization, click policy or normalization may change the scores.
+Both released fine-tuned models use `train_no_update` during evaluation. This computes BatchNorm statistics on each scene while keeping stochastic layers in evaluation mode. A before-and-after state check verifies that evaluation preserves every parameter and running buffer. Changing scene order, quantization, click policy or normalization may change the scores.
 
 ### Quick checks
 

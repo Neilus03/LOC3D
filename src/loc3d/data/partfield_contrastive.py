@@ -414,8 +414,8 @@ class DeferredTokenLossPlan:
 
     def __post_init__(self) -> None:
         negative_policy_name(self.allow_shared_proposal_negatives)
-        if self.allow_shared_proposal_negatives and not self.require_negative_proposal_membership:
-            raise ValueError("Selected-proposal negatives require known proposal membership")
+        # The uncovered-negative control relaxes membership while preserving
+        # selected-mask exclusion. Fixed evaluation enforces both separately.
         counts = (
             self.requested_positive_pairs_per_proposal,
             self.requested_uniform_negatives_per_pair,
@@ -524,8 +524,8 @@ class ContrastiveTripletBatch:
 
     def __post_init__(self) -> None:
         negative_policy_name(self.allow_shared_proposal_negatives)
-        if self.allow_shared_proposal_negatives and not self.require_negative_proposal_membership:
-            raise ValueError("Selected-proposal negatives require known proposal membership")
+        # The uncovered-negative control relaxes membership while preserving
+        # selected-mask exclusion. Fixed evaluation enforces both separately.
         payload_fields = (
             self.token_positive_pair_offsets,
             self.token_positive_pair_indices,

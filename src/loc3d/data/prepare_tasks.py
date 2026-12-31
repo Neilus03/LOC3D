@@ -15,6 +15,13 @@ NORMAL_POLICIES = {
 }
 
 
+def scannet_labels(root):
+    """Support the documented metadata folder and the original ScanNet layout."""
+    filename = "scannetv2-labels.combined.tsv"
+    metadata = Path(root) / "metadata" / filename
+    return metadata if metadata.is_file() else Path(root) / filename
+
+
 def mesh_arrays(raw, scene, task):
     """Reproduce the different vertex-normal conventions of the two tasks."""
     from plyfile import PlyData

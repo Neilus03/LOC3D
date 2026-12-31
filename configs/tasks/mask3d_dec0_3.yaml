@@ -1,0 +1,8 @@
+# Frozen 540-dimensional readout for Table 3. The attention memories stay native.
+extends: mask3d.yaml
+model:
+  mask_readout: dec0_3
+initialization:
+  freeze_backbone: true
+eval:
+  backbone_batchnorm_policy: eval

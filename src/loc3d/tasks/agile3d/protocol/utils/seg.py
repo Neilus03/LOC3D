@@ -169,7 +169,7 @@ def measure_error_size(discrete_coords, unique_labels):
 
     return pairwise_distances
 
-def get_simulated_clicks(pred_qv, labels_qv, coords_qv, current_num_clicks=None, training=True):
+def get_simulated_clicks(pred_qv, labels_qv, coords_qv, current_num_clicks=None, training=True, *, distance_fn=measure_error_size):
     """Sample simulated clicks. 
     The simulation samples next clicks from the top biggest error regions in the current iteration.
     """
@@ -202,7 +202,7 @@ def get_simulated_clicks(pred_qv, labels_qv, coords_qv, current_num_clicks=None,
 
     for cluster_id in error_cluster_ids:
         error = error_cluster_ids_mask == cluster_id
-        pairwise_distances = measure_error_size(coords_qv, error)
+        pairwise_distances = distance_fn(coords_qv, error)
 
         error_distances[int(cluster_id)] = pairwise_distances
         error_sizes[int(cluster_id)] = torch.max(pairwise_distances).tolist()
@@ -236,4 +236,3 @@ def extend_clicks(current_clicks, current_clicks_time, new_clicks, new_click_tim
         current_clicks_time[obj_id].extend([t+current_click_num for t in new_click_time[obj_id]])
 
     return current_clicks, current_clicks_time
-

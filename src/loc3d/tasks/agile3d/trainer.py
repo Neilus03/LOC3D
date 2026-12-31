@@ -87,6 +87,9 @@ def train(model, config, paths, device, *, resume=None):
     optimizer = optimizer_for(model, config)
     scheduler = torch.optim.lr_scheduler.MultiStepLR(optimizer, milestones=config["protocol"]["lr_drop"])
     train_loader, val_loader = engine.make_loaders(config, paths, official)
+    train_batch = engine.train_batch
+    if "sparse" in config:
+        from .sparse import train_batch
     start, step, payload = 0, 0, None
     if resume:
         payload = load_checkpoint(resume, config, resume=True)
@@ -118,7 +121,18 @@ def train(model, config, paths, device, *, resume=None):
 
     every = int(config["protocol"]["val_epochs"])
     epochs = int(config["protocol"]["epochs"])
-    if payload and (start % every == 0 or start == epochs) and not payload["validation_completed"]:
+    validation = config["protocol"].get("evaluation_epochs")
+    if validation is not None and (not isinstance(validation, list) or not validation
+            or any(type(e) is not int or not 1 <= e <= epochs for e in validation)
+            or validation != sorted(set(validation)) or validation[-1] != epochs):
+        raise ValueError("Evaluation epochs must be sorted, unique, and include the final epoch")
+
+    def scheduled(number):
+        if validation is not None:
+            return number in validation
+        return number % every == 0 or number == epochs
+
+    if payload and scheduled(start) and not payload["validation_completed"]:
         validate(start - 1)
     if start >= epochs:
         write_json(output / "status.json", {"completed_epochs": start, "steps": step, "complete": True})
@@ -128,7 +142,7 @@ def train(model, config, paths, device, *, resume=None):
         rows, started = [], time.monotonic()
         for index, batch in enumerate(train_loader, 1):
             engine.set_seed(engine.paired_training_seed(config["seed"], epoch, index))
-            rows.append(engine.train_batch(model, optimizer, batch, config, official, device))
+            rows.append(train_batch(model, optimizer, batch, config, official, device))
             step += 1
             if index == 1 or index % 10 == 0:
                 print(json.dumps({"epoch": epoch + 1, "batch": index, "step": step, **rows[-1]}), flush=True)
@@ -138,9 +152,10 @@ def train(model, config, paths, device, *, resume=None):
             save_checkpoint(output / f"checkpoints/checkpoint{epoch + 1:04d}.pth", model, optimizer, scheduler, epoch, step, config)
         log({"split": "train", "epoch": epoch + 1, "step": step,
              **{key: sum(row[key] for row in rows) / len(rows) for key in ("loss", "loss_bce", "loss_dice")},
+             "optimizer_updates_this_epoch": sum(row.get("optimizer_step", 1) for row in rows),
              "learning_rates": {group["name"]: group["lr"] for group in optimizer.param_groups},
              "seconds": time.monotonic() - started})
-        if (epoch + 1) % every == 0 or epoch + 1 == epochs:
+        if scheduled(epoch + 1):
             validate(epoch)
         write_json(output / "status.json", {"completed_epochs": epoch + 1, "steps": step, "complete": epoch + 1 == epochs})
         limit = config.get("_stop_after_epoch")

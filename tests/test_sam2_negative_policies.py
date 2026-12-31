@@ -237,13 +237,20 @@ def compare(a, b):
         assert a == b
 
 
-@pytest.mark.parametrize("flag", [False, True])
-def test_training_fixed_evaluation_and_full_optimizer_recovery(flag, tmp_path, monkeypatch):
+@pytest.mark.parametrize("flag,variant", [
+    (False, "full"), (True, "full"), (True, "no_projection"),
+    (True, "no_loss_normalization"), (True, "no_hard"), (True, "no_feature_hard"),
+    (True, "allow_uncovered_negatives"),
+])
+def test_training_fixed_evaluation_and_full_optimizer_recovery(flag, variant, tmp_path, monkeypatch):
+    from loc3d.training.sampling_ablation import ablation_contract, configure_objective
     monkeypatch.setattr("loc3d.pretraining.model.LitePTBackbone", CPUBackbone)
     scene = nested_scene()
     def model():
-        return adaptation.LitePTContrastiveModel(litept_root=tmp_path, token_pure_dec0=True,
-                                                 token_pure_cells=(CELL,), grid_size=.02)
+        net = adaptation.LitePTContrastiveModel(litept_root=tmp_path, token_pure_dec0=True,
+                                               token_pure_cells=(CELL,), grid_size=.02)
+        configure_objective(net, variant)
+        return net
     torch.manual_seed(42)
     continuous = model()
     optimizer = torch.optim.AdamW(continuous.parameters(), lr=.0001)
@@ -262,8 +269,10 @@ def test_training_fixed_evaluation_and_full_optimizer_recovery(flag, tmp_path, m
     states = update(continuous, optimizer, 0)
     args = argparse.Namespace(seed=42, sampling_mode="coverage_multigranular_v2",
                               source_granularity="sam2", allow_shared_proposal_negatives=flag,
+                              ablation_variant=variant, ablation_activation_update=6106,
+                              proposal_area_cutoff=None,
                               sam2_maximum_raw_points=100000 if flag else 500000)
-    resolved = {"allow_shared_proposal_negatives": flag, "negative_policy": negative_policy_name(flag),
+    resolved = {**ablation_contract(args), "allow_shared_proposal_negatives": flag, "negative_policy": negative_policy_name(flag),
                 "sam2_maximum_raw_points": args.sam2_maximum_raw_points,
                 "initialization": {"public_checkpoint_used": False}}
     checkpoint = _checkpoint_payload(epoch=1, update=1, model=continuous, optimizer=optimizer,

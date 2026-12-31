@@ -26,6 +26,9 @@ dist/
 *.pdf
 *.svg
 *.csv
+!reproduce/paper.csv
+!reproduce/figure2.csv
+!reproduce/figure7.csv
 *.jsonl
 *.log
 *.out

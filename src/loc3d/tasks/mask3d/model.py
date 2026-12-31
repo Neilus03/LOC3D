@@ -302,6 +302,22 @@ class SceneLitePTPyramid:
     point_xyz: torch.Tensor
 
 
+def decoder_stage_features(pyramid: SceneLitePTPyramid) -> torch.Tensor:
+    """Gather dec0 through dec3 on the finest grid using exact child-to-parent maps."""
+    if len(pyramid.parent_maps) != 4 or len(pyramid.memory_features) != 4:
+        raise ValueError("Expected four levels in the native LitePT pyramid")
+    parts = [pyramid.finest_features]
+    index = None
+    # Memories are ordered enc4, dec3, dec2, dec1. Attention still uses all four.
+    for i in range(3):
+        parent = pyramid.parent_maps[i].long()
+        index = parent if index is None else parent[index]
+        parts.append(pyramid.memory_features[-1 - i][index])
+    if tuple(part.shape[1] for part in parts) != (72, 72, 144, 252):
+        raise ValueError("Unexpected dec0–3 widths")
+    return torch.cat(parts, dim=1)
+
+
 def split_feature_pyramid(
     pyramid: LitePTFeaturePyramid,
 ) -> list[SceneLitePTPyramid]:
@@ -472,6 +488,7 @@ class LitePTMask3DDecoder(nn.Module):
         self.sample_sizes = tuple(int(value) for value in sample_sizes)
         self.attention_threshold = float(attention_threshold)
 
+        self.concat_decoder_stages = False
         self.mask_features_head = nn.Linear(72, hidden_dim)
         self.query_projection = _Mask3DQueryProjection(hidden_dim)
         self.mask_embed_head = nn.Sequential(
@@ -575,7 +592,8 @@ class LitePTMask3DDecoder(nn.Module):
         if voxel_to_segment.shape != (pyramid.finest_features.shape[0],):
             raise ValueError("voxel_to_segment shape does not match finest voxels")
 
-        mask_features = self.mask_features_head(pyramid.finest_features)
+        inputs = decoder_stage_features(pyramid) if self.concat_decoder_stages else pyramid.finest_features
+        mask_features = self.mask_features_head(inputs)
         segment_mask_features = _scatter_mean(
             mask_features, voxel_to_segment, int(num_segments)
         )

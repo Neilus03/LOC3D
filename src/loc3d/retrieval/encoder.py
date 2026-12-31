@@ -50,7 +50,7 @@ def center_points(points):
     return xyz - np.array([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, lo[2]], np.float32)
 
 
-def scene_inputs(points, colors, normals):
+def scene_inputs(points, colors, normals, *, normalize_normals=True):
     centered = center_points(points)
     rgb = np.asarray(colors, dtype=np.float32)
     normal = np.asarray(normals, dtype=np.float32)
@@ -60,16 +60,17 @@ def scene_inputs(points, colors, normals):
         raise ValueError("Expected RGB between 0 and 255 and finite normals")
     if np.issubdtype(np.asarray(colors).dtype, np.floating) and rgb.max() <= 1:
         rgb = rgb * 255
-    normal = normal / np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-8)
+    if normalize_normals:
+        normal = normal / np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-8)
     return centered, np.concatenate((rgb / 255, normal), axis=1)
 
 
 @torch.inference_mode()
-def encode_scene(model, points, colors, normals, scene_id="example"):
+def encode_scene(model, points, colors, normals, scene_id="example", *, normalize_normals=True):
     """Return raw float32 [V,72] features and original point → token indices [N]."""
     if any(m.training for m in model.modules()):
         raise ValueError("Retrieval requires eval mode on all modules")
-    xyz, features = scene_inputs(points, colors, normals)
+    xyz, features = scene_inputs(points, colors, normals, normalize_normals=normalize_normals)
     device = next(model.parameters()).device
     # LitePT shuffles serialization orders even during inference. Reuse the
     # same seed for a scene, independent of traversal order and sharding.

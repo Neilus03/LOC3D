@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 from pathlib import Path
+from loc3d.models.backbones import TASK_COMPARISONS
 
 from loc3d.runtime.config import expand_environment, load_config
 from loc3d.runtime.records import config_sha256, file_sha256, write_json
@@ -26,6 +27,9 @@ def validate_resume_frontier(latest, resume, payload):
 
 def resolved_task_config(args, action=None):
     config = load_config(args.config, expand_env=False)
+    if getattr(args, "comparison", None):
+        from loc3d.models.backbones import comparison_config
+        comparison_config(config, args.comparison)
     if config["task"] == "mask3d":
         for key in ("train_split", "val_split"):
             path = config["data"][key]
@@ -39,7 +43,7 @@ def resolved_task_config(args, action=None):
             config["paths"]["output_root"] = str(args.output)
     if args.backbone_checkpoint is not None:
         name = config["model"].get("backbone_name", "litept_s_star")
-        if name in {"concerto", "sonata"}:
+        if name in TASK_COMPARISONS:
             config[name]["checkpoint"] = str(args.backbone_checkpoint)
         elif config["task"] == "mask3d":
             config["initialization"].update(backbone_source="structured3d", backbone_checkpoint=str(args.backbone_checkpoint))
@@ -65,6 +69,7 @@ def resolved_task_config(args, action=None):
             config["initialization"].update(backbone_source="scratch", backbone_checkpoint=None, decoder_template=None)
         else:
             config["paths"]["train_list"] = None
+            config["paths"].pop("sparse_root", None)
             config["encoder_initialization"].update(kind="scratch", checkpoint=None)
             config["paths"]["decoder_initialization"] = None
     if config["task"] == "agile3d" and (action == "train" or args.protocol == "mo"):
@@ -80,7 +85,9 @@ def agile_paths(config, *, training=True, object_index=None):
     from .agile3d import protocol
     paths = {key: Path(value).expanduser().resolve() for key, value in config["paths"].items() if value is not None}
     paths["agile3d_root"] = Path(protocol.__file__).parent
-    for key in ("scan_folder", "val_list", "normal_root") + (("train_list",) if training else ()):
+    sparse = training and "sparse" in config
+    train_key = "sparse_root" if sparse else "train_list"
+    for key in ("scan_folder", "val_list", "normal_root") + ((train_key,) if training else ()):
         if not paths[key].exists():
             raise FileNotFoundError(f"{key}: {paths[key]}")
     policy = config.get("evaluation", {}).get("backbone_batchnorm_policy")
@@ -91,7 +98,10 @@ def agile_paths(config, *, training=True, object_index=None):
     if config["protocol"].get("coordinate_contract") != "official_agile3d_per_axis_minimum":
         raise ValueError("Unknown AGILE3D coordinate convention")
     from .data_identity import agile3d_data_identity
-    config["_data_identity"] = agile3d_data_identity(paths, training=training, object_index=object_index)
+    config["_data_identity"] = agile3d_data_identity(paths, training=training and not sparse, object_index=object_index)
+    if sparse:
+        from .agile3d.limited import sparse_identity
+        config["_data_identity"]["sparse"] = sparse_identity(paths, config["sparse"]["points"])
     return paths
 
 
@@ -102,6 +112,8 @@ def run_task(action, argv=None):
     parser.add_argument("--set", action="append", default=[], metavar="SECTION.KEY=VALUE")
     parser.add_argument("--output", type=Path)
     parser.add_argument("--backbone-checkpoint", type=Path)
+    parser.add_argument("--comparison", choices=tuple(TASK_COMPARISONS),
+                        help="Use a comparison backbone with matched decoder inputs.")
     parser.add_argument("--checkpoint", type=Path, help="Full task checkpoint for evaluation.")
     parser.add_argument("--resume", type=Path, help="Full task checkpoint including optimizer/RNG for continuation.")
     parser.add_argument("--device", default="cuda")

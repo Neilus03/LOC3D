@@ -4,7 +4,7 @@ import torch
 from torch import nn
 from loc3d.models.concerto_wrapper import ConcertoBackbone, ConcertoMaskAdapters
 from loc3d.training.concerto_contract import (concerto_feature_recipe, concerto_input_projection, DIRECT_INPUT_PROJECTION)
-from loc3d.models.backbones import build_ptv3_backbone, ptv3_recipe, ptv3_direct_inputs
+from loc3d.models.backbones import build_comparison_backbone, ptv3_recipe, ptv3_direct_inputs
 
 def ptv3_model_type(config, instances):
     from loc3d.tasks.mask3d.model import (
@@ -17,7 +17,7 @@ def ptv3_model_type(config, instances):
                 raise ValueError("Changed downstream voxel/input contract")
             feature_recipe = ptv3_recipe(config)
             self.direct_inputs = ptv3_direct_inputs(config)
-            self.backbone = build_ptv3_backbone(
+            self.backbone = build_comparison_backbone(
                 config, frozen=config["initialization"]["freeze_backbone"],
                 grid_size=float(backbone_kwargs["grid_size"]))
             self.adapters = (nn.Identity() if self.direct_inputs else
