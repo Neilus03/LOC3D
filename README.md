@@ -1,6 +1,6 @@
 # LOC3D project page
 
-[Project page](https://neilus03.github.io/LOC3D/) · [Code and weights](https://github.com/Neilus03/LOC3D) · [Software citation](https://github.com/Neilus03/LOC3D/blob/main/CITATION.cff)
+[Project page](https://neilus03.github.io/LOC3D/) · [Code and weights](https://github.com/Neilus03/LOC3D) · [Reproduce the paper](https://github.com/Neilus03/LOC3D/tree/main/reproduce) · [Software citation](https://github.com/Neilus03/LOC3D/blob/main/CITATION.cff)
 
 This branch serves the static LOC3D project page. To preview locally, run
 `python3 -m http.server 8000 --bind 127.0.0.1` from this directory and open
@@ -16,6 +16,6 @@ The viewer uses 32-dimensional quantized features for live similarity queries an
 
 The layout and interactions draw on [Register Any Point](https://register-any-point.github.io/), [SpaceFlow](https://spaceflow3d.github.io/) and [MultiMAE](https://multimae.epfl.ch/). The self-hosted Inter typeface uses the [SIL Open Font License](static/fonts/inter-OFL.txt).
 
-The datasets retain their respective terms. See [Structured3D](https://structured3d-dataset.org/), [ScanNet](https://github.com/ScanNet/ScanNet#scannet-data), [ScanNet++](https://scannetpp.mlsg.cit.tum.de/scannetpp/), [S3DIS](https://3dsemantics.stanford.edu/) and [Replica](https://github.com/facebookresearch/Replica-Dataset/blob/main/LICENSE). Please cite the relevant dataset authors when using their work.
+The datasets retain their respective terms. See [Structured3D](https://structured3d-dataset.org/), [ScanNet](https://github.com/ScanNet/ScanNet#scannet-data), [ScanNet++](https://scannetpp.mlsg.cit.tum.de/scannetpp/), [S3DIS access instructions](https://github.com/Pointcept/Pointcept#s3dis) and [Replica](https://github.com/facebookresearch/Replica-Dataset/blob/main/LICENSE). Please cite the relevant dataset authors when using their work.
 
 Contact [Neil de la Fuente](mailto:nedela@ethz.ch).
