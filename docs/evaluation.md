@@ -37,7 +37,7 @@ Each command writes an evaluation JSON record. [Check a single scene or the READ
 | LOC3D + AGILE3D, epoch 1,100 | 312 scenes | Multi-object IoU@5 83.66 · IoU@10 85.77 |
 | Same AGILE3D model | 10,357 objects | Single-object IoU@5 81.12 · IoU@10 84.54 |
 
-Use the raw class-agnostic query scores for Mask3D. The viewer's confidence slider and exclusive colors do not enter AP. The interactive protocols simulate signed clicks. They use a separate decoder and normalization policy from frozen retrieval.
+Use the raw class-agnostic query scores for Mask3D. See [validation order and GPU results](tasks.md#matching-the-final-mask3d-validation) when comparing AP across machines. The viewer's confidence slider and exclusive colors do not enter AP. The interactive protocols simulate signed clicks. They use a separate decoder and normalization policy from frozen retrieval.
 
 ## Compare a run
 

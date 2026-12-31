@@ -76,13 +76,20 @@ Each run records a JSON report (`evaluation_epoch_0600.json` or `evaluation_epoc
 
 Both released fine-tuned models use `train_no_update` during evaluation. This computes BatchNorm statistics on each scene while keeping stochastic layers in evaluation mode. A before-and-after state check verifies that evaluation preserves every parameter and running buffer. Changing scene order, quantization, click policy or normalization may change the scores.
 
-### Quick checks
-
 ### Matching the final Mask3D validation
 
 LitePT-S* shuffles the order in which it processes voxels, even during validation. The published Mask3D score was measured immediately after training epoch 600. With the registered model and the ordered 312-scene split, the evaluator restores that point in the random sequence. It starts with seed 642, advances past the training loader and sampler seeds, then replays two four-order permutations per training batch. The 1,201 scenes form 241 batches of up to five scenes. This step needs only the split list.
 
 Check for `serialization_order.mode` equal to `final_training_epoch` in the JSON report. A different checkpoint or split uses standalone evaluation. To measure the standalone variant explicitly, use `loc3d evaluate-task` with `--set eval.replay_epoch_order=false`. A single scene can yield different predictions when processed outside the full split. Record the GPU, software versions and evaluation mode with each comparison.
+
+The A100 run reproduced the paper’s 56.70 AP. These two full validations used the same installed package, PyTorch 2.4.1 with CUDA 12.4, checkpoint, inputs and serialization order. Scores are percentages from `metrics.raw_queries`.
+
+| GPU | AP25 | AP50 | AP |
+| --- | ---: | ---: | ---: |
+| NVIDIA A100 80 GB PCIe | 89.40 | 77.58 | 56.70 |
+| NVIDIA GeForce RTX 4090 | 89.34 | 77.41 | 56.54 |
+
+### Quick checks
 
 For a one-scene Mask3D run, provide a one-line split. The second command replays the chair in the README, official single-object index 8579 in `scene0651_02`. Clicks are simulated on the full scene. The first four are positive and the fifth is negative.
 
