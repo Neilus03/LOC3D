@@ -1,0 +1,32 @@
+#objects .object-examples {
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:2rem;
+}
+#objects .object-examples > * {min-width:0}
+#objects .object-examples p {
+  color:var(--muted);
+  font-size:clamp(.96rem, 1.24vw, 1.08rem);
+  line-height:1.55;
+  margin:.7rem 0 1.3rem;
+  max-width:68ch;
+  text-wrap:pretty;
+}
+#objects .clip-figure {width:100%}
+#objects .clip-figure figcaption {max-width:86ch;text-wrap:balance}
+#objects figcaption span {white-space:nowrap}
+@media (min-width:981px) {
+  #objects .object-examples {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:0 clamp(32px, 3.4vw, 58px);
+  }
+  #objects .object-examples p {text-wrap:balance}
+  @supports (grid-template-rows:subgrid) {
+    #objects .object-examples > * {
+      display:grid;
+      grid-row:span 3;
+      grid-template-rows:subgrid;
+    }
+    #objects .clip-figure {align-self:start}
+  }
+}

@@ -7,6 +7,7 @@
 <link rel="preload" as="font" href="static/fonts/inter-latin.woff2" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="static/css/site.css?v=1.0.0">
 <link rel="stylesheet" href="static/css/studies.css?v=20261210-results"><link rel="stylesheet" href="static/css/evidence.css?v=20261210-results"><link rel="stylesheet" href="static/css/method.css?v=20261210-captions"><link rel="stylesheet" href="static/css/native.css?v=20261210-explorer">
+<link rel="stylesheet" href="static/css/objects.css">
 <script src="static/js/site.js?v=20261211-teaser-clips" defer></script>
 <script type="module" src="static/js/studies.js?v=20261210-results"></script><script src="static/js/evidence.js" defer></script><script src="static/js/method.js?v=20261210-captions" defer></script><script type="module" src="static/js/native.js?v=1.0.0"></script></head>
 <body><a class="skip" href="#main">Skip to content</a>
@@ -269,13 +270,32 @@
 <div id="part-study"></div>
 </div></section>
 
-<section class="chapter" id="objects" aria-labelledby="objects-heading"><div class="wide">
-<div class="chapter-intro"><h2 id="objects-heading">Comparison of LOC3D features against Utonia</h2><p>Semantic 3D features blend neighboring objects of the same category. With the same click on one of four identical armchairs, Utonia-S lights up all four, while LOC3D lights up only the clicked one. LOC3D’s k-means clusters also keep the four chairs apart.</p></div>
-<figure class="clip-figure">
-  <div class="clip-frame"><video data-loop muted loop playsinline preload="none" width="1920" height="1080" poster="static/teaser/loc3d-vs-utonia.webp" aria-label="LOC3D and Utonia-S side by side on four identical armchairs: feature PCA, similarity to the same click, and k-means clusters"><source src="static/teaser/loc3d-vs-utonia.mp4" type="video/mp4"><source src="static/teaser/loc3d-vs-utonia.webm" type="video/webm"></video></div>
-  <figcaption>Frozen LOC3D and Utonia-S features on ScanNet scene0423_00, shown as feature PCA, cosine similarity to the same click, and k-means clusters (K = 5).</figcaption>
-</figure>
-</div></section>
+<section class="chapter" id="objects" aria-labelledby="objects-heading">
+<div class="wide object-examples">
+  <div class="object-comparison">
+    <h2 id="objects-heading">LOC3D vs. Utonia-S</h2>
+    <p>The same click highlights one of four identical armchairs with LOC3D (left) and all four with Utonia-S (right).</p>
+    <figure class="clip-figure">
+      <div class="clip-frame"><video data-loop controls muted loop playsinline preload="none" width="1920" height="1080" poster="static/teaser/loc3d-vs-utonia.webp" aria-label="LOC3D and Utonia-S side by side on four identical armchairs: feature PCA, similarity to the same click, and k-means clusters"><source src="static/teaser/loc3d-vs-utonia.mp4" type="video/mp4"><source src="static/teaser/loc3d-vs-utonia.webm" type="video/webm"></video></div>
+      <figcaption>Frozen features on ScanNet scene0423_00, shown as feature PCA, cosine similarity to the clicked point and <span>k-means clusters (K = 5)</span>.</figcaption>
+    </figure>
+  </div>
+  <aside id="street" aria-labelledby="street-heading">
+    <h2 id="street-heading">LOC3D on KITTI-360</h2>
+    <p>Follow the white car on the right. It appears cyan in the feature view and red in the cluster view.</p>
+    <figure class="clip-figure">
+      <div class="clip-frame"><video data-loop muted loop playsinline controls preload="none" width="1280" height="720" poster="static/teaser/loc3d-street.webp" aria-label="Three cars on KITTI-360 in input RGB, LOC3D feature PCA and foreground spherical k-means with K = 3.">
+        <source media="(max-width: 600px), (min-width: 981px) and (max-width: 1200px)" src="static/teaser/loc3d-street-small.mp4" type='video/mp4; codecs="avc1.64001F"'>
+        <source media="(max-width: 600px), (min-width: 981px) and (max-width: 1200px)" src="static/teaser/loc3d-street-small.webm" type='video/webm; codecs="vp9"'>
+        <source src="static/teaser/loc3d-street.mp4" type='video/mp4; codecs="avc1.64001F"'>
+        <source src="static/teaser/loc3d-street.webm" type='video/webm; codecs="vp9"'>
+        <a href="static/teaser/loc3d-street.mp4">Watch the KITTI-360 video</a>
+      </video></div>
+      <figcaption>We fit PCA and spherical <span>k-means (K = 3)</span> to frozen features on the three annotated cars at one instant. Motion comes from aligning the scans.</figcaption>
+    </figure>
+  </aside>
+</div>
+</section>
 
 <section class="chapter" id="video"><div class="wide video-block">
 <h2>Video</h2>
@@ -298,6 +318,7 @@
   version = {1.0.0},
   year = {2026},
   url = {https://github.com/Neilus03/LOC3D}
-}</pre><button id="copy" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="11" height="11" rx="2"/><path d="M13 6V3H3v10h3"/></svg> Copy</button><span id="copy-status" role="status"></span></div></div><div id="acknowledgements"><h2>Acknowledgements</h2><p>We thank the teams behind Structured3D, ScanNet, ScanNet++, S3DIS and Replica for the datasets used in this work.</p><p>For questions about LOC3D, contact <a href="mailto:nedela@ethz.ch">nedela@ethz.ch</a>.</p></div></div></section>
+}</pre><button id="copy" type="button"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="11" height="11" rx="2"/><path d="M13 6V3H3v10h3"/></svg> Copy</button><span id="copy-status" role="status"></span></div></div><div id="acknowledgements"><h2>Acknowledgements</h2><p>We thank the teams behind Structured3D, ScanNet, ScanNet++, S3DIS and Replica for the datasets used in this work.</p><p>Street video adapted from Yiyi Liao, Jun Xie and Andreas Geiger’s <a href="https://www.cvlibs.net/datasets/kitti-360/">KITTI-360</a> under <a href="https://creativecommons.org/licenses/by-nc-sa/3.0/">CC BY-NC-SA 3.0</a>.</p>
+<p>For questions about LOC3D, contact <a href="mailto:nedela@ethz.ch">nedela@ethz.ch</a>.</p></div></div></section>
 </main><footer><div class="wide footer-inner"><a href="#main" class="brand"><img width="28" height="28" src="static/mark.svg" alt="">LOC3D</a><p>Project-page layout and interactions inspired by <a href="https://register-any-point.github.io/">Register Any Point</a>, <a href="https://spaceflow3d.github.io/">SpaceFlow</a> and <a href="https://multimae.epfl.ch/">MultiMAE</a>.</p></div></footer>
 </body></html>
