@@ -15,7 +15,7 @@ from loc3d.registry import for_mode, verify
 from .data import load_scene, scene_key, split
 from .encoder import center_points, encode_scene, load_encoder
 from .scoring import (
-    STARTS, common_cells, make_queries, normalize, pool_features, query_hash,
+    STARTS, common_cells, limited_batch_sizes, make_queries, normalize, pool_features, query_hash,
     score_queries, summarize,
 )
 
@@ -113,6 +113,7 @@ def evaluate(dataset, root, weights, output, *, scene=None, device="cuda", shard
     if not 0 <= shard < shards <= len(scenes):
         raise ValueError("Expected 0 <= shard < shards <= number of selected scenes")
     selected = list(scenes.items())[shard::shards]
+    batch_size = 8 if dataset == "scannet" else 4
     info = for_mode("features")
     verify(Path(weights), info)
     model = None
@@ -125,11 +126,14 @@ def evaluate(dataset, root, weights, output, *, scene=None, device="cuda", shard
             start = time.perf_counter()
             path = out / f"{name}.json"
             points, colors, normals, targets, queries, digest = _inputs(root, dataset, name, expected)
+            sizes = limited_batch_sizes(targets, queries, batch_size)
             if path.exists():
                 record = json.loads(path.read_text())
                 _check(record, dataset, name, expected, info.sha256)
                 if record["input_sha256"] != digest:
                     raise ValueError(f"{name}: input changed. Choose a new output directory.")
+                if record.get("query_batch_sizes") != sizes:
+                    raise ValueError(f"{name}: query batching changed. Choose a new output directory.")
                 continue
             if model is None:
                 model = load_encoder(weights, device=device)
@@ -145,7 +149,7 @@ def evaluate(dataset, root, weights, output, *, scene=None, device="cuda", shard
             pooled = pool_features(native, inverse, common, counts)
             del native, inverse
             features = normalize(pooled, device)
-            score_queries(features, common, counts, targets, queries, 8 if dataset == "scannet" else 4)
+            score_queries(features, common, counts, targets, queries, batch_size)
             del features, pooled
             record = dict(
                 protocol=PROTOCOL, dataset=dataset, scene=name, weights_sha256=info.sha256,
@@ -155,6 +159,8 @@ def evaluate(dataset, root, weights, output, *, scene=None, device="cuda", shard
                 peak_cuda_bytes=torch.cuda.max_memory_allocated(device) if cuda else 0,
                 queries=queries,
             )
+            if sizes:
+                record["query_batch_sizes"] = sizes
             _check(record, dataset, name, expected, info.sha256)
             _save(path, record)
             print(f"{dataset} {index}/{len(selected)} {name} {record['seconds']:.2f}s", flush=True)

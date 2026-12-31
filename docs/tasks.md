@@ -25,7 +25,7 @@ AGILE3D encodes click order with a fixed 200 × 128 sinusoidal table. CPU math l
 
 Run these commands from the checkout with the installed environment active. The example paths assume your licensed datasets are under `$PWD/data`. Adjust the roots for your installation. Keep raw inputs separate from generated outputs.
 
-Obtain ScanNet v2 from the [dataset provider](http://www.scan-net.org/). The raw scans directory should contain a directory per scene, including the cleaned triangle mesh (`*_vh_clean_2.ply`), segmentation, aggregation and annotation files. Place the official `scannetv2-labels.combined.tsv` under the metadata root. Point to the LitePT source prepared during installation if the installer did not set it automatically.
+Obtain ScanNet v2 from the [dataset provider](https://github.com/ScanNet/ScanNet#scannet-data). The raw scans directory should contain a directory per scene, including the cleaned triangle mesh (`*_vh_clean_2.ply`), segmentation, aggregation and annotation files. Place the official `scannetv2-labels.combined.tsv` under the metadata root. Point to the LitePT source prepared during installation if the installer did not set it automatically.
 
 ```bash
 export LOC3D_SCANNET_ROOT="$PWD/data/scannet/scans"

@@ -114,15 +114,38 @@ def cumulative_scores(features, common, batch, rounds=ROUNDS):
         yield scores
 
 
+def query_batches(positives, queries, batch_size):
+    """Preserve the reference product shapes, including the padded point limit."""
+    if batch_size < 1:
+        raise ValueError("Expected a positive query batch size")
+    batch = []
+    width = 0
+    for row in queries:
+        size = len(positives[row["id"]])
+        if batch and (len(batch) == batch_size or max(width, size) * (len(batch) + 1) > 1_500_000):
+            yield batch
+            batch = []
+            width = 0
+        batch.append(row)
+        width = max(width, size)
+    if batch:
+        yield batch
+
+
+def limited_batch_sizes(positives, queries, batch_size):
+    """Mark only scenes whose grouping differs from earlier fixed-size batches."""
+    sizes = [len(batch) for batch in query_batches(positives, queries, batch_size)]
+    return sizes if any(n < batch_size for n in sizes[:-1]) else None
+
+
 @torch.inference_mode()
 def score_queries(features, common, counts, positives, queries, batch_size):
     """Rank the complete scene by maximum cosine over all clicks so far."""
-    if batch_size < 1 or len(features) != len(counts):
-        raise ValueError("Invalid batch size or cell count")
+    if len(features) != len(counts):
+        raise ValueError("Invalid cell count")
     device = features.device
     totals = torch.as_tensor(counts, dtype=torch.int64, device=device)
-    for begin in range(0, len(queries), batch_size):
-        batch = queries[begin:begin + batch_size]
+    for batch in query_batches(positives, queries, batch_size):
         targets = np.stack([
             np.bincount(common[positives[row["id"]]], minlength=len(counts))
             for row in batch

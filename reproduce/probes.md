@@ -25,7 +25,7 @@ For Table 8 replace `--weights` with the [epoch-50 exports](ablations.md), give 
 
 ## Objective comparison
 
-For Table 5 run both [matched checkpoints](ablations.md#direct-mask-prediction). The ScanNet pass also filters its retrieval trajectories to the 7,966 ScanNet200 foreground objects. The clustering routine fits spherical k-means to the foreground cells using the ground-truth instance count for K. It selects one of five restarts by mean cosine similarity, then matches instances on original points with a one-to-one Hungarian assignment. The reported mIoU is a mean of per-scene object means.
+For Table 5 run both [matched checkpoints](ablations.md#direct-mask-prediction). The `objective` command scores up to eight queries per batch on all three datasets. The ScanNet pass also filters its retrieval trajectories to the 7,966 ScanNet200 foreground objects. The clustering routine fits spherical k-means to the foreground cells using the ground-truth instance count for K. It selects one of five restarts by mean cosine similarity, then matches instances on original points with a one-to-one Hungarian assignment. The reported mIoU is a mean of per-scene object means.
 
 ```bash
 for method in mask contrastive; do

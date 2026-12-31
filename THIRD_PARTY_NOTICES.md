@@ -40,7 +40,7 @@ The installer obtains LitePT separately. PyTorch, NumPy, SciPy, OpenCV, Pillow, 
 
 The [LOC3D project](https://neilus03.github.io/LOC3D/) illustrations in the README show ScanNet v2 geometry in the armchair, facing sofas and interactive chair examples. The seat and whole-chair example uses Structured3D. The LOC3D license grants no rights to datasets or illustrations. Consult the respective providers for access, attribution and redistribution terms.
 
-- [ScanNet v2](http://www.scan-net.org/) and the [AGILE3D benchmark](https://github.com/ywyue/AGILE3D/tree/b73638da41edbabe52a1b578d52ddeb8fa552173/benchmark)
+- [ScanNet v2](https://github.com/ScanNet/ScanNet#scannet-data) and the [AGILE3D benchmark](https://github.com/ywyue/AGILE3D/tree/b73638da41edbabe52a1b578d52ddeb8fa552173/benchmark)
 - [Structured3D](https://structured3d-dataset.org/)
 - [Stanford 3D Indoor Semantics Dataset (S3DIS)](http://buildingparser.stanford.edu/)
 - [ScanNet++](https://kaldir.vc.in.tum.de/scannetpp/)

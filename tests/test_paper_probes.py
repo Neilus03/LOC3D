@@ -37,6 +37,7 @@ def test_foreground_excludes_ambiguous_vertices_and_background():
 
 @pytest.mark.parametrize("dataset", ["s3dis", "scannetpp"])
 def test_comparison_query_batch_sizes(dataset):
+    assert benchmark.query_batch_size(dataset, None, "objective") == 8
     for method in ("mosaic3d", "segment3d", "unscene3d"):
         assert benchmark.query_batch_size(dataset, method) == 1
         assert benchmark.query_batch_size("scannet", method) == 8
@@ -79,6 +80,8 @@ def test_objective_includes_small_target_for_clustering_only(tmp_path, monkeypat
     assert row["objects"] == 2 and row["cluster_objects"] == 3
     assert row["rAP@5"] == 100 and row["mIoU"] == 100
     assert not list(args.output.rglob("metrics.json"))
+    contract = json.loads(next(args.output.rglob("scenes/*.json")).read_text())["contract"]
+    assert contract["query_batch_size"] == 8
     args.query_batch_size = 1
     with pytest.raises(ValueError, match="scoring protocol"):
         benchmark.run(args)

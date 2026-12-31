@@ -87,16 +87,23 @@ Table 9 gives the full supervision schedules. Mask3D uses 600 epochs and a OneCy
 
 ## Projection head summary
 
-For each Table 6 encoder use three [retrieval reports](probes.md#point-retrieval), the eight frozen AGILE3D runs above and the standard frozen 72-D Mask3D run. Keep the projected and [unprojected](ablations.md#projection-head) encoders in separate directories. Point `LOC3D_BACKBONE_CHECKPOINT` at the corresponding exported encoder before training each set of heads. A sample layout for the standard model follows.
+For each Table 6 encoder use three [retrieval reports](probes.md#point-retrieval), the eight frozen AGILE3D runs above and the standard frozen 72-D Mask3D run. Keep the projected and [unprojected](ablations.md#projection-head) encoders in separate directories. Point `LOC3D_BACKBONE_CHECKPOINT` at the corresponding exported encoder before training each set of heads.
+
+Both Table 6 runs used up to eight queries per batch on all three datasets. The following example evaluates the standard encoder and combines its 12 reports.
 
 ```bash
+for dataset in scannet s3dis scannetpp; do
+  python -m loc3d.probes.benchmark retrieval --dataset "$dataset" \
+    --root "$LOC3D_RETRIEVAL_ROOT" --weights "$LOC3D_BACKBONE_CHECKPOINT" \
+    --query-batch-size 8 --output results/table6/projection
+done
 python reproduce/paper.py 6/projection \
-  results/retrieval/{scannet,s3dis,scannetpp}/metrics.json \
+  results/table6/projection/{scannet,s3dis,scannetpp}/retrieval/metrics.json \
   results/loc3d/frozen/{1pct,5pct,10pct,20pct,20pts,50pts,100pts,200pts}/evaluation_epoch_1100.json \
   results/loc3d/frozen/mask3d/evaluation_epoch_0600.json
 ```
 
-For `6/no_projection` use the other encoder’s reports. The three retrieval entries are rAP@5. AGILE3D is the unweighted mean of the eight IoU@5 scores. Mask3D is AP across IoU thresholds from 0.50 through 0.90.
+For `6/no_projection`, use the other encoder’s reports for all 12 inputs. The three retrieval entries are rAP@5. AGILE3D is the unweighted mean of the eight IoU@5 scores. Mask3D is AP across IoU thresholds from 0.50 through 0.90.
 
 ## Learning curves
 

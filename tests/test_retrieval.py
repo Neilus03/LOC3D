@@ -104,6 +104,20 @@ def test_query_scoring_includes_clicks_and_background():
     assert summarize(rows)["Hit80"] == 100
 
 
+def test_reference_batches_limit_padding_without_dropping_queries():
+    from loc3d.retrieval.scoring import limited_batch_sizes, query_batches
+
+    targets = {0: range(375000), 1: range(375001), 2: range(750001)}
+    rows = [{"id": rid, "start": i} for i, rid in enumerate([0]*4 + [1]*4 + [2]*2)]
+    batches = list(query_batches(targets, rows, 4))
+    assert [q for batch in batches for q in batch] == rows
+    assert limited_batch_sizes(targets, rows, 4) == [4, 3, 1, 1, 1]
+    assert limited_batch_sizes(targets, rows[:7], 4) is None
+    assert limited_batch_sizes(targets, rows, 1) is None
+    with pytest.raises(ValueError, match="positive"):
+        list(query_batches(targets, rows, 0))
+
+
 def test_first_crossing_and_capped_failures():
     scores = [{"ap": v} for v in (
         [.8] + [.1] * 19, [.79] * 19 + [.8], [.2] * 20,
@@ -170,6 +184,9 @@ def test_fresh_scene_resume_and_corruption(tmp_path, monkeypatch):
     assert engine.evaluate("scannet", tmp_path, "sample", tmp_path, device="cpu") == result
     assert path.stat().st_mtime_ns == first
     row = json.loads(path.read_text())
+    path.write_text(json.dumps(dict(row, query_batch_sizes=[2, 1])))
+    with pytest.raises(ValueError, match="query batching"):
+        engine.evaluate("scannet", tmp_path, "sample", tmp_path, device="cpu")
     row["queries"][1]["clicks"][0] = 100
     path.write_text(json.dumps(row))
     with pytest.raises(ValueError, match="click sequences"):

@@ -19,6 +19,7 @@ from loc3d.retrieval.encoder import center_points
 from loc3d.retrieval.engine import _inputs, _save, _scenes
 from loc3d.retrieval.scoring import (
     common_cells,
+    limited_batch_sizes,
     normalize,
     pool_features,
     query_hash,
@@ -90,9 +91,9 @@ def reduce_records(probe, records, full):
     return result
 
 
-def query_batch_size(dataset, comparison):
+def query_batch_size(dataset, comparison, probe="retrieval"):
     """Match the original cosine product shape, which can affect exact score ties."""
-    if dataset == "scannet":
+    if dataset == "scannet" or probe == "objective":
         return 8
     if comparison in {"segment3d", "unscene3d", "mosaic3d"}:
         return 1
@@ -109,10 +110,10 @@ def run(args):
     source = FeatureSource(args)
     batch_size = getattr(args, "query_batch_size", None)
     if batch_size is None:
-        batch_size = query_batch_size(dataset, source.comparison)
-    elif args.features is None or probe == "pairs" or batch_size < 1:
+        batch_size = query_batch_size(dataset, source.comparison, probe)
+    elif source.comparison or probe == "pairs" or batch_size < 1:
         raise ValueError(
-            "--query-batch-size requires a positive size and --features for retrieval or objective"
+            "--query-batch-size requires a positive size and --features or --weights for retrieval or objective"
         )
     out = args.output / dataset / probe
     records = []
@@ -130,6 +131,8 @@ def run(args):
         # Older records always used eight queries on ScanNet and four elsewhere.
         if batch_size != query_batch_size(dataset, None):
             contract["query_batch_size"] = batch_size
+        if probe != "pairs" and (sizes := limited_batch_sizes(targets, queries, batch_size)):
+            contract["query_batch_sizes"] = sizes
         if source.pointins_dataset:
             contract["pointins_pooling"] = "table1-v1"
         ids = {q["id"] for q in queries}
@@ -215,7 +218,7 @@ def main():
     p.add_argument(
         "--query-batch-size",
         type=int,
-        help="Queries per cosine product for precomputed --features (automatic for --comparison)",
+        help="Maximum queries per cosine product for --features or --weights (automatic for --comparison)",
     )
     arguments(p)
     args = p.parse_args()
