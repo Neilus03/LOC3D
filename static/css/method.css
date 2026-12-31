@@ -116,6 +116,6 @@
 #lm-svg .lm-token{fill:var(--lm-ink);stroke:var(--lm-surface);stroke-width:2;opacity:0;transition:opacity .15s}
 #lm-svg .lm-token.on{opacity:1}
 #lm-svg.lm-instant,#lm-svg.lm-instant *{transition:none!important}
-@media(max-width:1080px){.lm-swipe{display:inline}}
+@media(max-width:1080px){.lm-swipe{display:block}}
 @media(max-width:620px){.lm-steps span{display:none}.lm-steps button{padding:4px}.lm-caption{font-size:.84rem;padding:10px 12px}.lm-bar{padding:8px}}
 @media(prefers-reduced-motion:reduce){#lm-svg,#lm-svg *{transition:none!important}}

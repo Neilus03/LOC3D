@@ -282,8 +282,7 @@ function mountParts(root) {
     const button = action('', () => { current = displayedExample; step = i; render(); });
     button.append(el('strong'), el('small')); timeline.append(button);
   }
-  root.append(exampleBar, toolbar, screen.node, legend, timeline, note,
-    caption('Supplementary Fig. 10 · ScanNet. Both AGILE3D heads use frozen backbones and all 1,200 ScanNet training scenes. The figure uses epoch 1,100 for LOC3D and 1,024 for Segment3D. Both methods receive the same clicks. Each new query clears the earlier clicks.'));
+  root.append(exampleBar, toolbar, screen.node, legend, timeline, note);
   labelSteps(current);
   render();
 }
