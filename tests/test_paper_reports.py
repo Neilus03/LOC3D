@@ -144,6 +144,105 @@ def test_ward_splits_share_one_surface_tree_and_keep_larger_child_color():
         figure9.hierarchy(np.eye(6), inverse, xyz, faces, np.array([0, 1]))
 
 
+def test_mask_display_rules_are_separate_from_average_precision():
+    import numpy as np
+    import torch
+
+    spec = importlib.util.spec_from_file_location("instances", ROOT / "reproduce/instances.py")
+    demo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(demo)
+    logits = torch.full((4, 200), -1.0)
+    logits[0, :150] = 2
+    logits[1, 50:] = 1
+    logits[1, 99] = 5
+    logits[2] = logits[0]
+    logits[3, :99] = 10
+    obj = torch.tensor([[3.0, -3.0]]).repeat(4, 1)
+    pred = {"mask_logits": logits, "object_logits": obj}
+    # The first two masks have IoU exactly 0.5. Drop the duplicate and the tiny mask.
+    early = demo.display(pred, 6)
+    assert early["query_indices"].tolist() == [0, 1]
+    assert early["instance"].tolist() == [1] * 150 + [2] * 50
+    # Query 1 has a lower overall score but wins the overlap at vertex 99.
+    logits[1, 50:] = 1.8
+    logits[1, 99] = 5
+    gallery = demo.display(pred, 11)
+    assert gallery["query_indices"].tolist() == [0, 1]
+    assert np.flatnonzero(gallery["instance"] != early["instance"]).tolist() == [99]
+    logits.fill_(-1)
+    assert not demo.display(pred, 11)["instance"].any()
+    assert not demo.display(pred, 6)["query_indices"].size
+
+
+def test_figure10_resets_queries_and_lifts_clicks_to_all_vertices():
+    import numpy as np
+    import torch
+
+    spec = importlib.util.spec_from_file_location("figure10", ROOT / "reproduce/figure10.py")
+    replay = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(replay)
+    events = []
+
+    class Decoder:
+        max_click_events = 20
+
+        def __call__(self, features, xyz, *, clicks, click_times):
+            events.append((clicks, click_times))
+            return {"pred_masks": torch.tensor([[2, 1], [1, 2], [2, 1]])}
+
+    masks = replay.decode(Decoder(), None, None, np.array([0, 0, 1, 1, 2]), [(1, -2), (4,)])
+    assert masks.tolist() == [[True, True, False, False, False], [False, False, True, True, True]]
+    assert events[0] == ({0: [1], 1: [0]}, {0: [1], 1: [0]})
+    assert events[1] == ({0: [], 1: [2]}, {0: [], 1: [0]})
+
+
+def test_figure12_interactive_and_automatic_outputs(tmp_path):
+    import numpy as np
+    import torch
+
+    spec = importlib.util.spec_from_file_location("figure12", ROOT / "reproduce/figure12.py")
+    demo = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(demo)
+    xyz = np.repeat([[1, 2, 3], [2, 3, 4], [3, 4, 5]], 100, axis=0).astype("f")
+    data = dict(coord=xyz, color=np.zeros_like(xyz, dtype="u1"), normal=np.zeros_like(xyz))
+    target = (xyz[:, 0] == 1).astype("i8")
+    path = tmp_path / "points.npz"
+    np.savez(path, **data, label=target)
+    row = dict(path=path.name, sha256=demo.sha(path), scene="test", object_id="0")
+
+    class Interactive:
+        def encode_batch(self, grid, xyz, features, offsets):
+            return [features], [xyz]
+
+        def decode(self, tokens, xyz, clicks, times):
+            return {"pred_masks": torch.tensor([[0, 1], [1, 0], [1, 0]])}
+
+    fields = demo.interactive(Interactive(), tmp_path, row, "cpu")
+    assert fields["first_click"] == 0
+    assert np.array_equal(fields["masks"], np.stack([target, target]))
+    assert fields["iou"].tolist() == [1, 1]
+
+    class Automatic(torch.nn.Module):
+        def __init__(self):
+            super().__init__()
+            self.backbone = torch.nn.Identity()
+
+        def forward(self, xyz, features, ids):
+            return [{
+                "object_logits": torch.tensor([[4, -4], [4, -4], [-4, 4]]),
+                "mask_logits": torch.tensor([[1, 1, -2], [-2, 4, -2], [-2, -2, 1]]),
+            }]
+
+    np.savez(path, **data, instance=np.repeat([12, 18, 0], 100))
+    tile = dict(folder=".", scene="test", objects=2, sha256=demo.sha(path))
+    fields = demo.automatic(Automatic(), tmp_path, tile, "cpu")
+    assert fields["query_indices"].tolist() == [1, 0]
+    assert fields["colors"].tolist() == [2, 1]
+    assert np.array_equal(fields["instance"], fields["target"])
+    other = demo.display(np.array([1, 0]), np.array([[False, True]]), [{"score": 0.5, "query_id": 0}])
+    assert other["instance"].tolist() == [0, 2]
+
+
 def test_gallery_panels_and_overlap():
     import numpy as np
 

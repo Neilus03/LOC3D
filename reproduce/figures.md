@@ -32,9 +32,50 @@ Each `<scene>-<model>.npz` contains normalized features at 5 cm, one row per occ
 
 **Figures 3 and 4** illustrate [mask lifting](../docs/data.md) and [training](../docs/training.md). The overview uses Structured3D `scene_00473`. **Figure 7** has its own [curve data and plotting script](scannet.md#learning-curves).
 
-**Figure 6** uses `scene0552_00` at epoch 50 of [joint Mask3D training](scannet.md#automatic-segmentation) for LOC3D and Utonia-S. For display, keep masks with score ≥ 0.25 and at least 100 points. In descending score order, suppress duplicate masks at 0.5 IoU and keep up to 20. The highest scoring mask wins overlaps. These filters do not apply to the AP computation.
+**Figure 6** uses `scene0552_00` at epoch 50 of [joint Mask3D training](scannet.md#automatic-segmentation). Use the saved epoch-50 checkpoints if available. To train just this portion of the 600-epoch schedule, first configure the [ScanNet task data](../docs/tasks.md) and [Utonia-S](comparisons.md).
 
-**Figure 8** uses the [same-category probe](probes.md#same-category-pairs). Panel (a) shows `scene0575_01` with target 5, distractor 6, repeat 0 and clicks 105436, 104039, 106432, 100762 and 99939. Use all 4,610 directed pairs for the comparison in panel (b). For **Figure 9**, see [object hierarchies](probes.md#object-hierarchies).
+```bash
+export LOC3D_BACKBONE_CHECKPOINT="$(loc3d download loc3d-encoder-e150)"
+loc3d train --config configs/tasks/mask3d.yaml --stop-after-epoch 50 \
+  --output runs/loc3d/joint/mask3d
+loc3d train --config configs/tasks/mask3d.yaml --stop-after-epoch 50 \
+  --comparison utonia --output runs/utonia/joint/mask3d
+for method in loc3d utonia; do
+  python reproduce/instances.py --figure 6 --method "$method" \
+    --checkpoint "runs/$method/joint/mask3d/checkpoints/epoch_0050.pt" \
+    --output results/figure6
+done
+```
+
+For display, keep masks with score ≥ 0.25 and at least 100 points. In descending score order, discard masks with IoU > 0.5 against any retained mask and keep up to 20. The highest scoring mask wins overlaps. These filters do not apply to the AP computation.
+
+**Figure 8** uses the [same-category probe](probes.md#same-category-pairs). Panel (a) shows `scene0575_01` with target 5, distractor 6, repeat 0 and clicks 105436, 104039, 106432, 100762 and 99939. For panel (b), run both Table 10 evaluations and install [Matplotlib](scannet.md#learning-curves). Match the pairs by identity and compute all 4,610 differences before restricting the visible range. In the paper 38 targets fall outside that range.
+
+```bash
+python - <<'PY'
+import json
+from pathlib import Path
+import matplotlib.pyplot as plt
+
+def scores(method):
+    path = Path("results") / method / "scannet/pairs/pairs.json"
+    rows = json.loads(path.read_text())
+    result = {(r["scene"], r["target_id"], r["distractor_id"]): r["ap"] for r in rows}
+    assert len(result) == len(rows) == 4610
+    return result
+
+a, b = scores("loc3d"), scores("segment3d")
+assert a.keys() == b.keys()
+delta = [100 * (a[key] - b[key]) for key in a]
+fig, ax = plt.subplots()
+ax.hist(delta, bins=range(-100, 101, 5), rwidth=0.86, color="#7898aa")
+ax.axvline(0, ls="--", color="black")
+ax.set(xlim=(-30, 30), xlabel="LOC3D − Segment3D AP@5 (pp)", ylabel="Targets")
+fig.savefig("results/figure8b.pdf", bbox_inches="tight")
+PY
+```
+
+For **Figure 9**, see [object hierarchies](probes.md#object-hierarchies).
 
 **Figure 10** uses two AGILE3D heads trained on all 1,200 dense ScanNet scenes with frozen encoders. The illustration uses different training snapshots. Run the following with [task data](../docs/tasks.md) and [Segment3D](comparisons.md) configured.
 
@@ -47,7 +88,16 @@ loc3d train "${args[@]}" --comparison segment3d --stop-after-epoch 1024 \
   --output runs/parts/segment3d
 ```
 
-Apply each complete click list to the full scene with the corresponding trained decoder. The signs indicate foreground and background. Each list starts empty. Positions are zero-based original mesh vertices. Crop only for display.
+Use both training checkpoints with the [ScanNet retrieval inputs](../docs/retrieval.md). The [replay script](figure10.py) runs the frozen encoders on the full, centered scene using native 5 cm cells and the first vertex per cell. The quantitative AGILE3D benchmark uses a different coordinate origin.
+
+```bash
+for method in loc3d segment3d; do
+  python reproduce/figure10.py --method "$method" --root "$LOC3D_RETRIEVAL_ROOT" \
+    --checkpoint "runs/parts/$method/checkpoints/checkpoint.pth" --output results/figure10
+done
+```
+
+Each `<scene>-<method>.npz` contains `xyz`, `rgb` and three Boolean `masks` in original vertex order. Each panel starts a new query. Positive and negative signs below mark foreground and background clicks. The script enforces their labels on the corresponding 5 cm cells. Positions are zero-based original vertex indices. Crop only for display.
 
 | Scene | First panel | Second panel | Third panel |
 | --- | --- | --- | --- |
@@ -55,6 +105,54 @@ Apply each complete click list to the full scene with the corresponding trained 
 | `scene0278_00` | +39612 | +40837 | +40837 −39612 |
 | `scene0316_00` | +22005 | +22005 −18904 | +22005 −18904 +21417 |
 
-**Figure 11** shows `scene0549_00`, `scene0651_02`, `scene0633_01`, `scene0423_01` and `scene0488_01`. The archived qualitative exports used a separate epoch-100 pretraining run followed by 600 Mask3D epochs. For a comparison on these rooms with the released Table 3 checkpoint, use [instance inference](../docs/inference.md) with `--threshold 0.5`. Expect some masks to differ.
+**Figure 11** shows `scene0549_00`, `scene0651_02`, `scene0633_01`, `scene0423_01` and `scene0488_01`. The paper gallery used a separate encoder at pretraining epoch 100 followed by 600 Mask3D epochs. That earlier run allowed up to **500,000 points** per training visit and excluded negatives that shared another proposal with the anchor. It used the same policy for fixed validation. Keep the 150-epoch learning rate schedule and pause at update 24,420.
+
+Start from the sealed [Structured3D packs](../docs/data.md), the environment variables in [training](../docs/training.md#train-on-structured3d) and the [ScanNet task data](../docs/tasks.md). Use a new validation directory. Setting the policy only in the training sampler would leave the wrong validation pairs.
+
+```bash
+(
+  set -e
+  export LOC3D_FIXED_EVAL="$PWD/data/structured3d/figure11_eval"
+  export LOC3D_OUTPUT_DIR="$PWD/runs/figure11-pretraining"
+  loc3d prepare --action fixed-eval --teacher sam2 --grid-size 0.02 \
+    --source-root "$LOC3D_SOURCE_ROOT" --holdout-split configs/splits/structured3d_val.txt \
+    --no-allow-shared-proposal-negatives --output "$LOC3D_FIXED_EVAL"
+  torchrun --standalone --nproc_per_node=2 --module loc3d pretrain \
+    --config configs/pretrain/structured3d.yaml --no-allow-shared-proposal-negatives \
+    --sam2-maximum-raw-points 500000 --pause-after-update 24420
+  loc3d export --checkpoint "$LOC3D_OUTPUT_DIR/checkpoints/epoch_0100.pt" \
+    --output "$LOC3D_OUTPUT_DIR/encoder.safetensors"
+  export LOC3D_BACKBONE_CHECKPOINT="$LOC3D_OUTPUT_DIR/encoder.safetensors"
+  loc3d train --config configs/tasks/mask3d.yaml --output runs/figure11-mask3d
+  python reproduce/instances.py --figure 11 \
+    --checkpoint runs/figure11-mask3d/checkpoints/epoch_0600.pt --output results/figure11
+)
+```
+
+For a comparison with the released Table 3 model initialized from the epoch-150 encoder, apply the same display rule to the released checkpoint.
+
+```bash
+python reproduce/instances.py --figure 11 \
+  --checkpoint "$(loc3d download loc3d-mask3d-scannet-e600)" --output results/figure11-e150
+```
+
+Keep queries with confidence ≥ 0.5 and positive mask logits on at least 100 original vertices. Confidence is the foreground class probability times the mean sigmoid probability over those vertices. At each vertex with overlapping positive masks, maximize confidence times that vertex’s sigmoid probability. Break ties by lower query index and leave unassigned vertices gray. The [interactive viewer](../docs/inference.md) keeps small masks and resolves overlaps by confidence alone.
+
+For both Figures 6 and 11 the [export script](instances.py) uses seed 42 per scene and per-scene BatchNorm without updating buffers. Only load trusted local training checkpoints. Each `<scene>-<method>.npz` stores `xyz` and `instance` in mesh vertex order. A positive label `i` refers to `query_indices[i-1]` and `scores[i-1]`. Zero means unassigned. Retraining and differences in GPU or voxel ordering can change the predictions.
 
 **Figure 12** uses the [Table 14 split](transfer.md#kitti-360). The zero-based entries in `episodes.json` are 1938 (traffic sign), 432 (box) and 939 (garage). Show the first and fifth click. Both models start at the same point, then receive corrections based on their own errors. The parked cars and truck are entries 2609 and 586 in `val.json`. For display, use Mask3D scores ≥ 0.50 and match colors by IoU. The quantitative evaluation retains lower-scoring predictions.
+
+
+After training the four frozen task models, set the [Utonia-S paths](comparisons.md) and run one process per model. The following assumes each Table 14 run was saved under `runs/transfer/kitti360/<method>/<task>`.
+
+```bash
+for method in loc3d utonia; do
+  for task in agile3d mask3d; do
+    python reproduce/figure12.py --data data/transfer/kitti360 \
+      --method "$method" --task "$task" \
+      --checkpoint "runs/transfer/kitti360/$method/$task/checkpoint.pt" --output results/figure12
+  done
+done
+```
+
+The [exporter](figure12.py) writes the point coordinates, RGB, reference labels (`target`) and masks before surface fitting or cropping for display. Interactive files include `first_click` as a point index and `masks` and `iou` at clicks 1 and 5. Automatic files contain the selected `query_indices`, `scores`, `masks` and per-query `colors`. Use the same palette for `target` and the final `instance` labels. Zero denotes unassigned points. Highest confidence wins overlaps, and predictions without a matching object get a new color. These display choices leave the quantitative records unchanged.
