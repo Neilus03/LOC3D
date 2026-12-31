@@ -26,6 +26,8 @@ python -m loc3d.tasks.agile3d.limited sparse --raw data/scannet \
   --points data/points.zip --output "$LOC3D_SPARSE_ROOT"
 ```
 
+The [preparation script](../src/loc3d/tasks/agile3d/limited.py) preserves the original XYZ and RGB precision. Fifteen training scenes used float64 and the remaining 1,186 used float32. Normals are float32 throughout. The precision matters because the loader rotates the coordinates before assigning 5 cm voxels. If your sparse inputs predate this change, rerun the command in a new output directory.
+
 The loader sees all geometry and only the selected labels. Keep duplicate indices as supplied. Conflicting labels in one voxel become unknown. Only observed voxels contribute training clicks, corrections and losses. A batch with no observed foreground skips the optimizer update.
 
 **Run one budget.** This trains the frozen 5% model used again in Table 12. For a point run change `budget` to `20pts`, `50pts`, `100pts` or `200pts` after preparing the sparse inputs. The choice of encoder and optimization mode is shared by preparation-independent training and evaluation.

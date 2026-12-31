@@ -84,3 +84,29 @@ def test_sparse_loader_uses_interactive_collation(tmp_path, monkeypatch):
     cfg = load_config(preset("tasks/agile3d_sparse.yaml"), expand_env=False)
     train, _ = engine.make_loaders(cfg, {"sparse_root": tmp_path}, {}, smoke=True)
     assert train.collate_fn is collation_fn and isinstance(train.dataset, sparse.SparseDataset)
+
+
+def test_sparse_geometry_retains_original_precision(tmp_path):
+    pytest.importorskip("plyfile")
+    train = preset("splits/scannet_train.txt").read_text().split()
+    assert len(limited.SPARSE_FLOAT64) == 15 and limited.SPARSE_FLOAT64 < set(train)
+    for scene, dtype in (("scene0016_00", np.float32), ("scene0016_01", np.float64)):
+        raw = tmp_path / "scans" / scene
+        raw.mkdir(parents=True)
+        (raw / f"{scene}_vh_clean_2.ply").write_text(
+            "ply\nformat ascii 1.0\nelement vertex 3\n"
+            "property float x\nproperty float y\nproperty float z\n"
+            "property uchar red\nproperty uchar green\nproperty uchar blue\n"
+            "element face 1\nproperty list uchar int vertex_indices\nend_header\n"
+            "0 0 0 7 0 0\n1 0 0 0 8 0\n0 1 0 0 0 9\n3 0 1 2\n"
+        )
+        (raw / f"{scene}_vh_clean_2.0.010000.segs.json").write_text('{"segIndices":[1,1,1]}')
+        (raw / f"{scene}.aggregation.json").write_text('{"segGroups":[]}')
+        limited.one_scene(tmp_path, tmp_path, scene, {}, {})
+        with np.load(tmp_path / "geometry" / f"{scene}.npz") as data:
+            assert data["points"].dtype == data["colors"].dtype == dtype
+            assert data["colors"][0, 0] == dtype(7 / 255)
+            assert data["normals"].dtype == np.float32
+    (tmp_path / "manifest.json").write_text(json.dumps({"scenes": sorted(train)}))
+    with pytest.raises(ValueError, match="precision"):
+        limited.sparse_identity({"sparse_root": tmp_path}, 20)

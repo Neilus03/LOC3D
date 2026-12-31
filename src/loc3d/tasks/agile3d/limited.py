@@ -22,6 +22,28 @@ POINTS_SHA256 = "c265f249c446155d32e751576288f599caed46ee11a32ecaccd51e037d14cbd
 THING_NYU40 = frozenset((3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 14, 16, 24, 28, 33, 34, 36, 39))
 VALID_NYU40 = THING_NYU40 | {1, 2}
 
+# These original sparse training packs use float64 for XYZ and RGB. The
+# loader rotates before voxelization, so rounding earlier can change cells.
+SPARSE_FLOAT64 = frozenset(
+    (
+        "scene0016_01",
+        "scene0016_02",
+        "scene0017_00",
+        "scene0017_01",
+        "scene0027_02",
+        "scene0028_00",
+        "scene0029_00",
+        "scene0029_01",
+        "scene0029_02",
+        "scene0160_02",
+        "scene0160_03",
+        "scene0160_04",
+        "scene0259_01",
+        "scene0260_00",
+        "scene0260_01",
+    )
+)
+
 
 def select_annotations(indices, vertex_count, segment_ids, groups, label_map):
     """Preparation-only boundary: export labels at EXACT official vertices.
@@ -114,7 +136,8 @@ def point_lists(archive, scenes):
 def one_scene(raw, output, scene, label_map, allocations):
     folder = raw / "scans" / scene
     # Sparse supervision used the same RGBN6 mesh features as the Mask3D packs.
-    xyz, rgb, normals, _ = mesh_arrays(folder, scene, "mask3d")
+    dtype = np.float64 if scene in SPARSE_FLOAT64 else np.float32
+    xyz, rgb, normals, _ = mesh_arrays(folder, scene, "mask3d", geometry_dtype=dtype)
     segments = json.loads((folder / f"{scene}_vh_clean_2.0.010000.segs.json").read_text())["segIndices"]
     groups = json.loads((folder / f"{scene}.aggregation.json").read_text())["segGroups"]
     files = {}
@@ -156,7 +179,10 @@ def sparse_points(raw, archive, output):
             files.update(one_scene(raw, output, scene, label_map, allocations))
             if index % 25 == 0:
                 print("Prepared", index, len(scenes), flush=True)
-        write_json(output / "manifest.json", dict(scenes=scenes, files=files))
+        write_json(
+            output / "manifest.json",
+            dict(scenes=scenes, files=files, float64_scenes=sorted(SPARSE_FLOAT64)),
+        )
 
 
 def sparse_identity(paths, budget):
@@ -165,6 +191,10 @@ def sparse_identity(paths, budget):
     manifest = json.loads((root / "manifest.json").read_text())
     scenes = sorted(preset("splits/scannet_train.txt").read_text().split())
     require(budget in BUDGETS and manifest["scenes"] == scenes, "Wrong ScanNet LA split or budget")
+    require(
+        manifest.get("float64_scenes") == sorted(SPARSE_FLOAT64),
+        "Sparse geometry precision changed. Regenerate the inputs in a new directory.",
+    )
     for scene in scenes:
         for rel in (f"geometry/{scene}.npz", f"train_annotations/{budget}/{scene}.npz"):
             require(

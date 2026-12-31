@@ -22,7 +22,7 @@ def scannet_labels(root):
     return metadata if metadata.is_file() else Path(root) / filename
 
 
-def mesh_arrays(raw, scene, task):
+def mesh_arrays(raw, scene, task, *, geometry_dtype=np.float32):
     """Reproduce the different vertex-normal conventions of the two tasks."""
     from plyfile import PlyData
     from loc3d.retrieval.data import mesh_normals
@@ -30,9 +30,13 @@ def mesh_arrays(raw, scene, task):
     path = raw / f"{scene}_vh_clean_2.ply"
     ply = PlyData.read(str(path), known_list_len={"face": {"vertex_indices": 3}})
     vertices = ply["vertex"].data
-    points = np.column_stack([vertices[key] for key in ("x", "y", "z")]).astype(np.float32)
-    colors = np.column_stack([vertices[key] for key in ("red", "green", "blue")]).astype(np.float32) / 255
-    faces = np.stack(ply["face"].data["vertex_indices"], axis=0)
+    points = np.column_stack([vertices[key] for key in ("x", "y", "z")]).astype(geometry_dtype)
+    colors = np.column_stack([vertices[key] for key in ("red", "green", "blue")]).astype(geometry_dtype) / 255
+    # Binary ScanNet PLYs already expose a triangle matrix. Stacking a
+    # memory map row by row creates hundreds of thousands of Python objects.
+    faces = np.ascontiguousarray(ply["face"].data["vertex_indices"])
+    if faces.dtype == object:  # Variable-length lists, including ASCII PLY.
+        faces = np.stack(faces)
     if faces.ndim != 2 or faces.shape[1] != 3 or np.any(faces < 0) or np.any(faces >= len(points)):
         raise ValueError(f"Invalid triangles in {scene}")
     if task == "agile3d":

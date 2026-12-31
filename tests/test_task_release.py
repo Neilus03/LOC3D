@@ -144,7 +144,8 @@ def test_encoder_export_accepts_plain_weights(tmp_path):
             assert torch.equal(model.backbone.state_dict()[key], expected)
 
 
-def test_prepare_geometry_matches_both_normal_policies(tmp_path):
+@pytest.mark.parametrize("binary", [False, True], ids=["ascii", "binary"])
+def test_prepare_geometry_matches_both_normal_policies(tmp_path, binary):
     import numpy as np
 
     pytest.importorskip("plyfile")
@@ -159,6 +160,12 @@ def test_prepare_geometry_matches_both_normal_policies(tmp_path):
         "element face 1\nproperty list uchar int vertex_indices\nend_header\n"
         "0 0 0 255 0 0\n0.001 0 0 0 255 0\n0 0.001 0 0 0 255\n3 0 1 2\n"
     )
+    if binary:
+        from plyfile import PlyData
+
+        ply = PlyData.read(path)
+        ply.text = False
+        ply.write(path)
     xyz, rgb, mask, _ = mesh_arrays(tmp_path, "example", "mask3d")
     coords, _, agile, _ = mesh_arrays(tmp_path, "example", "agile3d")
     np.testing.assert_array_equal(xyz, coords)
