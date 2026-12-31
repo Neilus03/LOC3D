@@ -18,11 +18,13 @@ from loc3d.models.concerto_wrapper import CHECKPOINT_SHA256
 from loc3d.models.sparse_comparison import CHECKPOINTS as SPARSE
 from loc3d.models.sparse_comparison import SparseEncoder, source_package
 from loc3d.models.utonia_wrapper import UTONIA_CHECKPOINT_SHA256
+from loc3d.retrieval.data import split
 from loc3d.retrieval.encoder import scene_inputs
 from loc3d.runtime.records import file_sha256
 from loc3d.training.sonata_contract import SONATA_CHECKPOINT_SHA256
 
 POINTINS_PLUGIN = "b57960d35f29dd95ce13fc384163786234eca5a61b44cc8e209c83907ec67ee0"
+POINTINS_SEED = 20261110
 POINTINS_CHANNELS = (48, 96, 192, 384, 512)
 DIGESTS = dict(
     SPARSE,
@@ -174,17 +176,45 @@ def pointins_inputs(centered, features, device):
     ), inverse
 
 
+def pointins_retrieval(settings, device, dataset):
+    """Table 1. PointINS shuffles four serialization orders in each pooling layer."""
+    with torch.random.fork_rng(devices=[]):
+        torch.default_generator.manual_seed(POINTINS_SEED)
+        model, _ = load("pointins", settings, device)
+        initial = torch.get_rng_state()
+    orders = {}
+    if dataset == "scannet":
+        # The first scene was evaluated separately and reused. Each subsequent scene
+        # advanced the CPU stream with a 2 cm pass and a 5 cm clustering pass.
+        generator = torch.Generator().set_state(initial)
+        for i, scene in enumerate(split(dataset)):
+            orders[scene] = dict(seed=POINTINS_SEED, cpu_state=generator.get_state())
+            if i:
+                for _ in range(2 * (len(POINTINS_CHANNELS) - 1)):
+                    torch.randperm(4, generator=generator)
+    else:
+        for scene in split(dataset):
+            key = f"pointins-cross-v1|{dataset}|{scene}|0.02"
+            seed = int.from_bytes(hashlib.sha256(key.encode()).digest()[:8], "big") % (2**32)
+            orders[scene] = dict(seed=seed)
+    return model, orders
+
+
 @contextmanager
-def seeded(scene, device):
-    seed = int.from_bytes(
-        hashlib.sha256(("feature-segmentation-input:" + scene).encode()).digest()[:4], "big"
-    )
+def seeded(scene, device, *, seed=None, cpu_state=None):
+    if seed is None:
+        seed = int.from_bytes(
+            hashlib.sha256(("feature-segmentation-input:" + scene).encode()).digest()[:4], "big"
+        )
     py, np_state = random.getstate(), np.random.get_state()
     try:
         with torch.random.fork_rng(devices=[device.index] if device.type == "cuda" else []):
             random.seed(seed)
             np.random.seed(seed)
-            torch.default_generator.manual_seed(seed)
+            if cpu_state is None:
+                torch.default_generator.manual_seed(seed)
+            else:
+                torch.set_rng_state(cpu_state)
             if device.type == "cuda":
                 with torch.cuda.device(device):
                     torch.cuda.manual_seed(seed)
@@ -195,10 +225,10 @@ def seeded(scene, device):
 
 
 @torch.inference_mode()
-def extract(name, model, transform, xyz, colors, normals, scene, normalize_normals):
+def extract(name, model, transform, xyz, colors, normals, scene, normalize_normals, *, rng=None):
     centered, rgbn = scene_inputs(xyz, colors, normals, normalize_normals=normalize_normals)
     device = next(model.parameters()).device
-    with seeded(scene, device):
+    with seeded(scene, device, **(rng or {})):
         if name in SPARSE:
             rgb = rgbn[:, :3]
             if name == "unscene3d":
@@ -237,7 +267,7 @@ def extract(name, model, transform, xyz, colors, normals, scene, normalize_norma
         inverse.shape != (len(xyz),)
         or inverse.min() < 0
         or inverse.max() >= len(values)
-        or not torch.isfinite(values).all()
+        or not torch.stack([torch.isfinite(block).all() for block in values.split(8192)]).all()
     ):
         raise ValueError("Invalid comparison descriptors or point-to-voxel mapping")
     return values.float().cpu().numpy(), inverse.astype(np.int64, copy=False)

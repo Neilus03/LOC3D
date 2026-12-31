@@ -165,3 +165,20 @@ def test_indoor_initialization_preserves_constructor_weights():
     assert report["decoder_state_sha256"] == "constructor"
     with pytest.raises(ValueError, match="decoder template"):
         load_decoder_template(model, "unexpected.pt", paired=False)
+
+
+def test_s3dis_crop_uses_separate_coordinate_precisions(tmp_path, monkeypatch):
+    from plyfile import PlyData, PlyElement
+
+    dtype = [(k, "f8") for k in "xyz"] + [(k, "u1") for k in "RGB"] + [("label", "i1")]
+    vertices = np.zeros(2, dtype=dtype)
+    vertices["label"][1] = 1
+    vertices["x"] = [1.00000001, 1.00000002]
+    path = tmp_path / "crop.ply"
+    PlyData([PlyElement.describe(vertices, "vertex")]).write(str(path))
+    monkeypatch.setattr(indoor, "crop_normals", lambda xyz: xyz)
+    data = indoor.s3dis_crop(path)
+    assert data["coord"].dtype == np.float64
+    assert np.array_equal(data["coord"][:, 0], vertices["x"])
+    assert data["normal"].dtype == np.float32
+    assert np.array_equal(data["normal"], data["coord"].astype(np.float32))

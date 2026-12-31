@@ -81,7 +81,8 @@ def unit_features(pooled, device):
 def normalize(pooled, device):
     """Reproduce the float32 preprocessing and float64 cosine scoring passes."""
     values = unit_features(pooled, device).double()
-    return values / torch.linalg.vector_norm(values, dim=1, keepdim=True)
+    # The float64 copy is private. Avoid a second scene-sized allocation on large scans.
+    return values.div_(torch.linalg.vector_norm(values, dim=1, keepdim=True))
 
 
 def grouped_ap(scores, cell_counts, positives):

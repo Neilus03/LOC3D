@@ -65,6 +65,11 @@ class FeatureSource:
             from .comparisons import assets
 
             self.settings, self.checkpoint = assets(self.comparison)
+        self.pointins_dataset = (
+            args.dataset
+            if self.comparison == "pointins" and getattr(args, "probe", None) == "retrieval"
+            else None
+        )
         self.model = None
         self.signature = None
 
@@ -81,7 +86,14 @@ class FeatureSource:
             identity, features, inverse = load_external(self.features / (name + ".npz"), xyz)
         else:
             if self.model is None:
-                if self.comparison:
+                if self.pointins_dataset:
+                    from .comparisons import pointins_retrieval
+
+                    self.model, self.orders = pointins_retrieval(
+                        self.settings, self.device, self.pointins_dataset
+                    )
+                    self.transform = None
+                elif self.comparison:
                     from .comparisons import load
 
                     self.model, self.transform = load(self.comparison, self.settings, self.device)
@@ -100,6 +112,7 @@ class FeatureSource:
                     normals,
                     scene_id,
                     normalize_normals,
+                    rng=self.orders[name] if self.pointins_dataset else None,
                 )
             else:
                 features, inverse = encode_scene(

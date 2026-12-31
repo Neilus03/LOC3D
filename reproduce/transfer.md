@@ -14,7 +14,7 @@ python -m loc3d.transfer kitti360 agile3d --plan
 
 Use the following dataset layouts. See [retrieval preparation](../docs/retrieval.md) for the data providers. Transfer needs the train split as well as validation.
 
-- **S3DIS** uses Pointcept rooms under `Area_1/` through `Area_6/` with `coord.npy`, `color.npy`, `normal.npy`, `instance.npy` and `segment.npy`. Keep the original point order. Area 5 is validation. For interactive evaluation also supply the [AGILE3D benchmark](https://github.com/ywyue/AGILE3D/tree/b73638da41edbabe52a1b578d52ddeb8fa552173/benchmark) S3DIS folder with `single/object_ids.npy` and `single/crops/`.
+- **S3DIS** uses Pointcept rooms under `Area_1/` through `Area_6/` with `coord.npy`, `color.npy`, `normal.npy`, `instance.npy` and `segment.npy`. Keep the original point order. Area 5 is validation. For interactive evaluation also supply the [AGILE3D benchmark](https://github.com/ywyue/AGILE3D/tree/b73638da41edbabe52a1b578d52ddeb8fa552173/benchmark) S3DIS folder with `single/object_ids.npy` and `single/crops/`. Keep the PLY coordinates at native precision through centering. For the 30-neighbor Open3D normals, the original preprocessing rounds coordinates to float32 first. Regenerate S3DIS crops in a fresh preparation directory if you used the earlier float64 normal estimation.
 - **ScanNet++** uses the original 856/50 split. Supply `splits/nvs_sem_{train,val}.txt`, `metadata/semantic_benchmark/{top100_instance.txt,map_benchmark.csv}` and `data/<scene>/scans/{mesh_aligned_0.05.ply,segments.json,segments_anno.json}`. The loader keeps overlapping instance memberships.
 
 Use CUDA for the training inputs. `--device cpu` is for diagnostics. Keep each prepared dataset and its manifests together.

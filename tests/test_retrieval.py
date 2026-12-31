@@ -190,3 +190,14 @@ def test_custom_encoder_requires_opt_in(tmp_path, monkeypatch):
     assert not model.training
     assert not any(p.requires_grad for p in model.parameters())
     assert torch.equal(model.weight, state["weight"])
+
+
+def test_normalize_preserves_input_and_float64_similarity():
+    from loc3d.retrieval.scoring import unit_features
+
+    features = np.random.default_rng(12).normal(size=(23, 1232)).astype(np.float32)
+    original = features.copy()
+    values = unit_features(features, "cpu").double()
+    expected = values / torch.linalg.vector_norm(values, dim=1, keepdim=True)
+    assert torch.equal(normalize(features, "cpu"), expected)
+    assert np.array_equal(original, features)

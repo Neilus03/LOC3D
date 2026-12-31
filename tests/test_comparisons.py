@@ -144,3 +144,36 @@ def test_unscene_quantizer_receives_contiguous_coordinates(monkeypatch):
     values, inverse = model.native(xyz, torch.eye(3))
     assert inverse.tolist() == [0, 0, 1]
     torch.testing.assert_close(values, torch.eye(3)[[0, 2]])
+
+
+def test_pointins_retrieval_replays_original_streams(monkeypatch):
+    from loc3d.probes import comparisons
+    from loc3d.retrieval.data import split
+
+    original = torch.get_rng_state()
+    monkeypatch.setattr(comparisons, "load", lambda *args: (torch.rand(7), None))
+    model, orders = comparisons.pointins_retrieval({}, "cpu", "scannet")
+    assert torch.equal(original, torch.get_rng_state())
+    generator = torch.Generator().manual_seed(20261110)
+    assert torch.equal(model, torch.rand(7, generator=generator))
+    scenes = list(split("scannet"))
+    expected = {}
+    for i, scene in enumerate(scenes):
+        if i > 1:
+            for _ in range(4):
+                torch.randperm(4, generator=generator)
+        if i == 1:
+            generator.manual_seed(20261110)
+            torch.rand(7, generator=generator)
+        expected[scene] = [torch.randperm(4, generator=generator) for _ in range(4)]
+    for scene in (scenes[-1], scenes[0], scenes[2], scenes[1], scenes[2]):
+        with seeded(scene, torch.device("cpu"), **orders[scene]):
+            assert all(torch.equal(torch.randperm(4), value) for value in expected[scene])
+    assert torch.equal(original, torch.get_rng_state())
+    for dataset, scene, seed in [
+        ("s3dis", "office_25", 2418402782),
+        ("scannetpp", "09c1414f1b", 2906191708),
+    ]:
+        _, orders = comparisons.pointins_retrieval({}, "cpu", dataset)
+        assert orders[scene] == {"seed": seed}
+    assert torch.equal(original, torch.get_rng_state())

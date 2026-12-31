@@ -73,6 +73,8 @@ python reproduce/paper.py "1/scannet/$method" "results/$method/scannet/retrieval
 
 Retrieval uses 2 cm single-scene inference. The PTv3 comparisons concatenate all five stages through the native inverse maps. Segment3D and UnScene3D use their respective color normalization and sparse quantization. Mosaic3D uses its ScanNet condition and native color pooling. All methods pool native tokens into common cells using original vertex multiplicities.
 
+PointINS still permutes serialization orders inside its pooling layers. On ScanNet, Table 1 used seed `20261110` before construction. The first scene ran separately and was reused. Each subsequent scene consumed four CPU permutations per forward, first at 2 cm and then at 5 cm for clustering. The loader reconstructs these states in split order so `--scene` and restarts agree with a complete run. On S3DIS and ScanNet++ it seeds each scene independently using the low 32 bits of the first eight SHA-256 bytes of `pointins-cross-v1|<dataset>|<scene>|0.02` (big endian, bare scene name). Use a fresh output folder for PointINS retrieval if you ran the earlier generic seeding recipe.
+
 **Precomputed inputs.** To run in separate environments, use `--features DIR` in place of the encoder option. Supply `DIR/<scene>.npz` for each scene, exactly one model per directory. For S3DIS use the room name without the Area 5 prefix. No pickled arrays are accepted.
 
 ```python

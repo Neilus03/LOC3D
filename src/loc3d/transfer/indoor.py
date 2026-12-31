@@ -262,9 +262,20 @@ def prepare_room(root, dest, dataset, scene, split, device, taxonomy, mapping):
     return record
 
 
-def prepare_s3dis_crops(root, dest, rooms):
+def s3dis_crop(ply):
     from plyfile import PlyData
 
+    vertices = PlyData.read(ply)["vertex"]
+    xyz = np.column_stack([vertices[k] for k in "xyz"])
+    rgb = np.column_stack([vertices[k] for k in "RGB"])
+    labels = np.asarray(vertices["label"], dtype=np.int64)
+    require(np.all(np.isin(labels, [0, 1])) and labels.any(), "Expected binary crop labels")
+    # Normal estimation rounded the PLY first. AGILE3D centers the original coordinates first.
+    normal = crop_normals(xyz.astype(np.float32))
+    return dict(coord=xyz, color=rgb, normal=normal, label=labels)
+
+
+def prepare_s3dis_crops(root, dest, rooms):
     ids = np.load(root / "single/object_ids.npy", allow_pickle=False)
     require(
         ids.shape == (2330, 2) and len(set(map(tuple, ids))) == 2330,
@@ -275,14 +286,7 @@ def prepare_s3dis_crops(root, dest, rooms):
         require("Area_5/" + scene in rooms and obj.isdigit(), "Unexpected validation crop")
         key = f"{scene}_crop_{obj}"
         ply = root / "single/crops" / scene / (key + ".ply")
-        vertices = PlyData.read(ply)["vertex"]
-        xyz = np.column_stack([vertices[k] for k in "xyz"])
-        rgb = np.column_stack([vertices[k] for k in "RGB"])
-        labels = np.asarray(vertices["label"], dtype=np.int64)
-        require(np.all(np.isin(labels, [0, 1])) and labels.any(), "Expected binary crop labels")
-        asset = save_arrays(
-            dest, "crops/" + key + ".npz", coord=xyz, color=rgb, normal=crop_normals(xyz), label=labels
-        )
+        asset = save_arrays(dest, "crops/" + key + ".npz", **s3dis_crop(ply))
         yield dict(scene=scene, object_id=obj, **asset)
 
 

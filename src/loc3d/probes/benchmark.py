@@ -111,6 +111,8 @@ def run(args):
             input_sha256=digest,
             source_sha256=source.digest(name),
         )
+        if source.pointins_dataset:
+            contract["pointins_pooling"] = "table1-v1"
         ids = {q["id"] for q in queries}
         groups = {dataset: targets}
         if dataset == "scannet" and probe != "retrieval":
