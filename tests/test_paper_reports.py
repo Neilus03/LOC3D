@@ -100,9 +100,30 @@ def test_transfer_reports():
         objects=2330,
         metrics={"IoU@5": 76.5, "IoU@10": 84.3, "IoU@15": 86.7, "NoC@80": 6.7, "NoC@90": 11.9},
     )
+    with pytest.raises(ValueError, match="click simulator"):
+        paper.compare("12/s3dis/loc3d", [report])
+    recipe["click_distance"] = "dense"
     assert paper.compare("12/s3dis/loc3d", [report])["NoC@90"]["delta"] == 0
     with pytest.raises(ValueError):
         paper.compare("4/s3dis/loc3d/frozen/agile3d", [report])
+    recipe["dataset"] = "scannetpp"
+    report["objects"] = 2661
+    with pytest.raises(ValueError, match="blocked_4096"):
+        paper.compare("12/scannetpp/loc3d", [report])
+    recipe["click_distance"] = "blocked_4096"
+    assert paper.compare("12/scannetpp/loc3d", [report])["NoC@90"]["value"] == 11.9
+    with pytest.raises(ValueError, match="model"):
+        paper.compare("12/scannetpp/segment3d", [report])
+    recipe.update(click_distance="dense_then_blocked_4096", dense_episodes=1914)
+    assert paper.compare("12/scannetpp/loc3d", [report])["NoC@90"]["value"] == 11.9
+    recipe["comparison"] = "segment3d"
+    with pytest.raises(ValueError, match="episode count"):
+        paper.compare("12/scannetpp/segment3d", [report])
+    recipe["dense_episodes"] = 1882
+    assert paper.compare("12/scannetpp/segment3d", [report])["NoC@90"]["value"] == 11.9
+    recipe["comparison"] = "utonia"
+    with pytest.raises(ValueError, match="episode count"):
+        paper.compare("12/scannetpp/utonia", [report])
 
 
 def test_frozen_probes():

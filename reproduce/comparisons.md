@@ -73,6 +73,8 @@ python reproduce/paper.py "1/scannet/$method" "results/$method/scannet/retrieval
 
 Retrieval uses 2 cm single-scene inference. The PTv3 comparisons concatenate all five stages through the native inverse maps. Segment3D and UnScene3D use their respective color normalization and sparse quantization. Mosaic3D uses its ScanNet condition and native color pooling. All methods pool native tokens into common cells using original vertex multiplicities.
 
+For Sonata-S, Concerto-S and Utonia-S, keep the NumPy build and CPU instruction set consistent across scenes. The native `GridSample` transform sorts equal voxel keys before picking a point with a fixed seed. With NumPy 2.4.3 on an AMD EPYC 9654, the default sort reproduced the archived point selections in all 118 ScanNet++ and S3DIS scenes. In a four-scene test, disabling AVX-512 on that CPU changed 242,490 of 390,622 selections, even though the voxel assignments and random draws stayed identical. Record `numpy.show_runtime()` with your results and use a fresh output folder after changing environments.
+
 The Table 1 scorer groups up to eight click sequences per cosine product on ScanNet. On S3DIS and ScanNet++ it scores one sequence at a time for Segment3D, UnScene3D and Mosaic3D, and up to four for the other encoders. With `--features`, add `--query-batch-size 1` for those six runs. The `--comparison` commands select the correct sizes automatically.
 
 The original scorer also starts a new batch whenever adding a query would make the largest target size times the query count exceed 1,500,000 points. This preserves the matrix shapes that can affect rounding and the order of nearly tied scores. Use a fresh output folder for S3DIS and ScanNet++ if you ran the earlier fixed-size implementation.

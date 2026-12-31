@@ -120,6 +120,21 @@ def transfer(row, report):
         (recipe.get("source") == "scannet") == source and recipe["epochs"] == (0 if source else epochs),
         "Check the head initialization and schedule",
     )
+    if source:
+        model = row[2]
+        require(recipe.get("comparison", "loc3d") == model, "Wrong Table 12 model")
+        expected = "dense" if dataset == "s3dis" else "blocked_4096"
+        count = recipe.get("dense_episodes", 0)
+        if count:
+            require(
+                dataset == "scannetpp" and count == {"loc3d": 1914, "segment3d": 1882}.get(model),
+                "Wrong Table 12 dense episode count",
+            )
+            expected = "dense_then_blocked_4096"
+        require(
+            recipe.get("click_distance") == expected,
+            f"Table 12 requires the {expected} click simulator for {dataset}. Rerun in a fresh directory.",
+        )
     scenes, objects, episodes = TRANSFER[dataset]
     if task == "mask3d":
         require((report["scenes"], report["objects"]) == (scenes, objects), "Incomplete instance split")

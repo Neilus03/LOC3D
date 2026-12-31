@@ -16,24 +16,35 @@ from .episodes import Rooms, Tiles, geometry, target_labels
 from .io import checked_npz, require
 
 
-def bounded_distances(coords, region):
+def bounded_distances(coords, region, *, block=2048, match_dense=False):
     """Exact nearest-complement distances without a quadratic allocation."""
     foreground, background = coords[region == 1], coords[region == 0]
     if len(background) == 0:
         return torch.zeros(len(foreground), device=coords.device, dtype=coords.dtype)
+    # Choose the cdist kernel from the full problem, including for short last blocks.
+    mode = "use_mm_for_euclid_dist"
+    if match_dense and max(len(foreground), len(background)) <= 25:
+        mode = "donot_use_mm_for_euclid_dist"
     chunks = []
-    for targets in foreground.split(2048):
+    for targets in foreground.split(block):
         best = torch.full((len(targets),), float("inf"), device=coords.device, dtype=coords.dtype)
-        for sources in background.split(2048):
-            distances = torch.cdist(sources, targets, compute_mode="use_mm_for_euclid_dist")
+        for sources in background.split(block):
+            distances = torch.cdist(sources, targets, compute_mode=mode)
             best = torch.minimum(best, distances.min(dim=0).values)
         chunks.append(best)
     return torch.cat(chunks)
 
 
-def components(outdoor=False):
+def components(outdoor=False, *, zero_shot=None):
     official = base.protocol_functions()
-    original = partial(official["get_simulated_clicks"], distance_fn=bounded_distances)
+    # Table 12 used the original simulator on S3DIS crops and its memory-bounded
+    # reduction on ScanNet++ meshes. Target training uses 2,048-point blocks.
+    if zero_shot == "s3dis":
+        return official
+    distance = bounded_distances
+    if zero_shot == "scannetpp":
+        distance = partial(bounded_distances, block=4096, match_dense=True)
+    original = partial(official["get_simulated_clicks"], distance_fn=distance)
 
     def simulate(pred, labels, xyz, count, training):
         if outdoor and count == 0 and bool(torch.all(labels == 1)):
@@ -201,12 +212,30 @@ def evaluate_case(model, full, geometry, official, device, *, encoded=None):
     }, encoded
 
 
-def evaluate(root, rows, model, dataset, device):
+# Table 12 retained the first completed ScanNet++ episodes after the distance
+# matrix stopped fitting in memory. The boundary is specific to each model.
+DENSE_EPISODES = {"loc3d": 1914, "segment3d": 1882, "utonia": 0}
+SCANNETPP_ORDER = "56e4248371dd64b5f150c526c8c8efb53ed1a41254361e9ea164678f482b5176"
+
+
+def check_scannetpp_order(rows):
+    order = "".join(f"{row['scene']} {row['object_id']}\n" for row in rows)
+    require(
+        hashlib.sha256(order.encode()).hexdigest() == SCANNETPP_ORDER,
+        "The original distance schedule requires the Table 12 ScanNet++ episode order",
+    )
+
+
+def evaluate(root, rows, model, dataset, device, *, from_scannet=False, dense_episodes=0):
     model.eval()
-    official = components(dataset == "kitti360")
+    official = components(dataset == "kitti360", zero_shot=dataset if from_scannet else None)
+    dense = None
+    if dense_episodes:
+        require(from_scannet and dataset == "scannetpp", "Mixed distances require ScanNet++ transfer")
+        dense = base.protocol_functions()
     results = []
     previous = None
-    for row in rows:
+    for index, row in enumerate(rows):
         key = row["path"], row["sha256"]
         if previous != key:
             arrays = checked_npz(root / row["path"], row["sha256"])
@@ -214,7 +243,8 @@ def evaluate(root, rows, model, dataset, device):
             previous = key
         full = target_labels(row, arrays)
         base.set_seed(episode_seed(dataset, row["scene"], row["object_id"]))
-        result, _ = evaluate_case(model, full, geom, official, device)
+        simulator = dense if index < dense_episodes else official
+        result, _ = evaluate_case(model, full, geom, simulator, device)
         results.append(dict(scene=row["scene"], object_id=row["object_id"], **result))
         if len(results) % 100 == 0:
             print("Evaluated", len(results), len(rows), flush=True)

@@ -174,6 +174,7 @@ def run(args):
             "Table 12 requires a frozen ScanNet AGILE3D model and an indoor target",
         )
         recipe.update(epochs=0, steps_per_epoch=0, updates=0, source="scannet")
+        recipe["click_distance"] = "dense" if args.dataset == "s3dis" else "blocked_4096"
     comparison = getattr(args, "comparison", None)
     if comparison:
         if comparison == "segment3d":
@@ -183,6 +184,14 @@ def run(args):
                 args.dataset == "kitti360" or args.from_scannet, "Utonia transfer is in Tables 12 and 14"
             )
         recipe["comparison"] = comparison
+    if getattr(args, "original_scannetpp_distances", False):
+        require(
+            args.from_scannet and args.dataset == "scannetpp",
+            "--original-scannetpp-distances requires ScanNet++ and --from-scannet",
+        )
+        count = agile.DENSE_EPISODES[comparison or "loc3d"]
+        if count:
+            recipe.update(click_distance="dense_then_blocked_4096", dense_episodes=count)
     if args.plan:
         print(json.dumps(recipe, indent=2))
         return
@@ -197,6 +206,8 @@ def run(args):
     torch.backends.cudnn.allow_tf32 = True
     engine.set_seed(42)
     train_rows, val_rows = manifests(args.data, args.dataset, args.task, args.smoke)
+    if recipe.get("dense_episodes") and not args.smoke:
+        agile.check_scannetpp_order(val_rows)
     cfg_path = preset(f"tasks/{args.task}.yaml")
     config = load_config(cfg_path, expand_env=False)
     if comparison:
@@ -245,10 +256,16 @@ def run(args):
         if interactive and args.dataset == "kitti360":
             # The final KITTI-360 click evaluation explicitly disabled cuDNN TF32.
             torch.backends.cudnn.allow_tf32 = False
-        if args.dataset == "kitti360":
+        if args.dataset == "kitti360" or args.from_scannet:
             model.eval().requires_grad_(False)
-        module = agile if interactive else mask
-        metrics, records = module.evaluate(args.data, val_rows, model, args.dataset, device)
+        if interactive:
+            metrics, records = agile.evaluate(
+                args.data, val_rows, model, args.dataset, device,
+                from_scannet=bool(args.from_scannet),
+                dense_episodes=recipe.get("dense_episodes", 0),
+            )
+        else:
+            metrics, records = mask.evaluate(args.data, val_rows, model, args.dataset, device)
         report = dict(recipe=recipe, **metrics)
         save(args.output / "records.json", records)
         save(args.output / "metrics.json", report)
@@ -273,6 +290,11 @@ def main():
         "--from-scannet",
         type=Path,
         help="Evaluate a trained ScanNet AGILE3D checkpoint without adaptation",
+    )
+    parser.add_argument(
+        "--original-scannetpp-distances",
+        action="store_true",
+        help="Replay the Table 12 switch from dense to blocked distances (higher GPU memory use)",
     )
     parser.add_argument(
         "--plan", action="store_true", help="Print the paper schedule without data or a GPU"

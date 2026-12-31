@@ -68,6 +68,20 @@ for dataset in s3dis scannetpp; do
 done
 ```
 
+Run each dataset and [comparison model](comparisons.md) in a fresh Python process, as above. Reusing one process across datasets changed Utonia-S features in a controlled test, even with the same per-object seed.
+
+The simulator measures each error point’s distance to the nearest point outside the error region. Table 12 uses a full distance matrix on S3DIS crops. On ScanNet++ the default reduces distances in 4,096-point blocks to fit large scenes in GPU memory. This reproduced all 15 printed ScanNet++ scores with the original checkpoints. Floating-point ties can change individual clicks and subsequent masks.
+
+For the **original ScanNet++ distance schedule**, add `--original-scannetpp-distances` and choose a new output folder. The original evaluation retained 1,914 LOC3D and 1,882 Segment3D episodes computed with the full matrix before switching to blocks. Utonia-S used blocks throughout. The full matrix can require substantially more GPU memory. The example below prints the schedule. To evaluate it, remove `--plan`.
+
+```bash
+python -m loc3d.transfer scannetpp agile3d --data data/transfer/scannetpp \
+  --from-scannet runs/loc3d/frozen/5pct/checkpoints/checkpoint.pth \
+  --original-scannetpp-distances --output results/zero-shot-original/scannetpp/loc3d --plan
+```
+
+The evaluator checks the episode order before switching methods. The Table 12 checker verifies the model, `recipe.click_distance` and the number of dense episodes for mixed runs. Rerun evaluations that predate these fields in a fresh directory.
+
 ## KITTI-360
 
 For Table 14 obtain the original [KITTI-360](https://www.cvlibs.net/datasets/kitti-360/) static semantics ZIP, including the train and validation lists under `data_3d_semantics/train/`. Keep the archive intact. The preparation step reads static PLY windows, partitions them into tiles and constructs the single-object validation crops. Adjust `--workers` to available memory. Omit crop preparation with `--skip-crops` only if evaluating Mask3D alone.

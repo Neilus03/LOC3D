@@ -1,5 +1,6 @@
 """Small CPU fixtures for the target transfer protocols."""
 
+import json
 from types import SimpleNamespace
 
 import numpy as np
@@ -7,7 +8,7 @@ import pytest
 import torch
 from loc3d.tasks.mask3d.model import decoder_stage_features
 from loc3d.transfer import agile, episodes, indoor, mask
-from loc3d.transfer.__main__ import schedule
+from loc3d.transfer.__main__ import run, schedule
 from loc3d.transfer.io import checked_npz
 from torch import nn
 
@@ -155,6 +156,98 @@ def test_bounded_distances_and_degenerate_first_click():
     controls = agile.components(outdoor=True)
     click, *_ = controls["get_simulated_clicks"](labels * 0, labels, xyz[:5], 0, True)
     assert click == {"1": [0]}
+
+
+@pytest.mark.parametrize("dataset,expected", [("s3dis", "dense"), ("scannetpp", "blocked_4096")])
+def test_zero_shot_plan(dataset, expected, capsys):
+    args = SimpleNamespace(
+        task="agile3d", dataset=dataset, mode="frozen", from_scannet="model.pth", plan=True
+    )
+    run(args)
+    recipe = json.loads(capsys.readouterr().out)
+    assert recipe["source"] == "scannet" and recipe["click_distance"] == expected
+    assert recipe["epochs"] == recipe["steps_per_epoch"] == recipe["updates"] == 0
+
+
+@pytest.mark.parametrize("model,count", [(None, 1914), ("segment3d", 1882), ("utonia", 0)])
+def test_original_scannetpp_plan(model, count, capsys):
+    args = SimpleNamespace(
+        task="agile3d", dataset="scannetpp", mode="frozen", from_scannet="model.pth",
+        comparison=model, plan=True, original_scannetpp_distances=True,
+    )
+    run(args)
+    recipe = json.loads(capsys.readouterr().out)
+    assert recipe.get("dense_episodes", 0) == count
+    assert recipe["click_distance"] == ("dense_then_blocked_4096" if count else "blocked_4096")
+    args.dataset = "s3dis"
+    with pytest.raises(ValueError, match="original-scannetpp-distances"):
+        run(args)
+
+
+def test_original_scannetpp_switch(tmp_path, monkeypatch):
+    asset = indoor.save_arrays(
+        tmp_path, "one.npz", coord=np.eye(3, dtype="f"), color=np.zeros((3, 3), "f"),
+        normal=np.ones((3, 3), "f"), indices=np.arange(3), offsets=np.arange(4),
+    )
+    rows = [dict(scene="a", object_id=str(i), column=i, **asset) for i in range(3)]
+    with pytest.raises(ValueError, match="episode order"):
+        agile.check_scannetpp_order(rows)
+
+    class Background(nn.Module):
+        def encode_batch(self, grid, xyz, features, offsets):
+            return [features], [xyz]
+
+        def decode(self, tokens, xyz, clicks, times):
+            return {"pred_masks": torch.zeros(len(tokens), 2)}
+
+    # A single positive point is corrected with the first click of each episode.
+    modes = []
+    cdist = torch.cdist
+
+    def observe(a, b, **kwargs):
+        modes.append(kwargs.get("compute_mode"))
+        return cdist(a, b, **kwargs)
+
+    monkeypatch.setattr(torch, "cdist", observe)
+    result, records = agile.evaluate(
+        tmp_path, rows, Background(), "scannetpp", "cpu", from_scannet=True, dense_episodes=2
+    )
+    assert result["objects"] == 3
+    assert all(row["iou"] == [0.0] + [1.0] * 20 for row in records)
+    assert modes == [None, None, "donot_use_mm_for_euclid_dist"]
+    with pytest.raises(ValueError, match="Mixed distances"):
+        agile.evaluate(tmp_path, rows, Background(), "s3dis", "cpu", dense_episodes=2)
+
+
+def test_zero_shot_click_distances(monkeypatch):
+    # A few targets and a long complement keep the test small while exercising
+    # the final short block of both the supervised and zero-shot reductions.
+    cdist = torch.cdist
+    calls = []
+
+    def observe(a, b, **kwargs):
+        calls.append((len(a), len(b), kwargs.get("compute_mode")))
+        return cdist(a, b, **kwargs)
+
+    monkeypatch.setattr(torch, "cdist", observe)
+    xyz = torch.randn(4103, 3, generator=torch.Generator().manual_seed(3))
+    labels = torch.zeros(len(xyz), dtype=torch.long)
+    labels[:4] = 1
+    mm = "use_mm_for_euclid_dist"
+    for method, sizes in [
+        (None, [(2048, 4, mm), (2048, 4, mm), (3, 4, mm)]),
+        ("s3dis", [(4099, 4, None)]),
+        ("scannetpp", [(4096, 4, mm), (3, 4, mm)]),
+    ]:
+        calls.clear()
+        clicks = agile.components(zero_shot=method)["get_simulated_clicks"]
+        got = clicks(torch.zeros_like(labels), labels, xyz, 0, training=False)[0]
+        assert calls == sizes
+        assert got == {"1": [int(cdist(xyz[4:], xyz[:4]).min(0).values.argmax())]}
+
+    calls.clear()
+    clicks(torch.zeros_like(labels[:10]), labels[:10], xyz[:10], 0, training=False)
+    assert calls == [(6, 4, "donot_use_mm_for_euclid_dist")]
 
 
 def test_indoor_initialization_preserves_constructor_weights():
