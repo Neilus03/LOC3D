@@ -283,22 +283,22 @@ function mountParts(root) {
     button.append(el('strong'), el('small')); timeline.append(button);
   }
   root.append(exampleBar, toolbar, screen.node, legend, timeline, note,
-    caption('Supplementary Fig. 2 · ScanNet. Saved AGILE3D predictions from frozen backbones with heads trained on the full ScanNet training set. Both methods receive the same clicks. Each new query clears the earlier clicks.'));
+    caption('Supplementary Fig. 10 · ScanNet. Both AGILE3D heads use frozen backbones and all 1,200 ScanNet training scenes. The figure uses epoch 1,100 for LOC3D and 1,024 for Segment3D. Both methods receive the same clicks. Each new query clears the earlier clicks.'));
   labelSteps(current);
   render();
 }
 
 const dataSets = [
-  {key:'scannet', name:'ScanNet', split:'ScanNet-v2 validation', figure:3, foreground:'ScanNet200',
+  {key:'scannet', name:'ScanNet', split:'ScanNet-v2 validation', figure:13, foreground:'ScanNet200',
     scenes:['scene0187_01','scene0217_00','scene0355_00','scene0549_01','scene0575_01']},
-  {key:'scannetpp', name:'ScanNet++', split:'ScanNet++ validation', figure:4, foreground:'ScanNet++',
+  {key:'scannetpp', name:'ScanNet++', split:'ScanNet++ validation', figure:14, foreground:'ScanNet++',
     scenes:['21d970d8de','09c1414f1b','13c3e046d7','5ee7c22ba0','fb5a96b1a2']},
-  {key:'s3dis', name:'S3DIS', split:'S3DIS Area 5', figure:5, foreground:'S3DIS',
+  {key:'s3dis', name:'S3DIS', split:'S3DIS Area 5', figure:15, foreground:'S3DIS',
     scenes:['lobby_1','office_4','office_25','office_36','office_41']}
 ];
 const galleryModes = [
   {key:'pca', name:'Feature PCA', about:'The first three principal components color the frozen LOC3D features. PCA is fitted independently in each scene.'},
-  {key:'similarity', name:'Query similarity', about:'Cosine similarity to the marked query point. The color scale maps negative values to its lowest color.'},
+  {key:'similarity', name:'Query similarity', about:'Cosine similarity to the marked query point. The web gallery clips cosine values at 0.5 for contrast. The paper uses a lower limit of 0.'},
   {key:'clusters', name:'Spherical k-means', about:'K equals the ground-truth instance count. Colors are matched to instances after fitting. Gray points are outside the evaluation foreground.'}
 ];
 function mountGallery(root) {
@@ -342,7 +342,7 @@ function mountGallery(root) {
     setOrbit(rotate, d.scenes[row], m.key === 'similarity' ? 'query' : m.key);
     note.textContent=m.about;
     simLegend.hidden=m.key!=='similarity';
-    source.textContent='Supplementary Fig. '+d.figure+', row '+(row+1)+' · '+d.split+'. Frozen LOC3D features at 5 cm. Spherical k-means is fitted only on the annotated '+d.foreground+' foreground.';
+    source.textContent='Supplementary Fig. '+d.figure+', row '+(row+1)+' · '+d.split+'. Frozen LOC3D features at 5 cm. Spherical k-means is fitted only on the annotated '+d.foreground+' foreground.' + (d.key === 'scannet' ? ' The interactive 3D view uses 2 cm features and a subset of these objects.' : '');
   });
   function draw() {
     const d=dataSets[ds],m=galleryModes[mode];

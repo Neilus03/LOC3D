@@ -1085,6 +1085,18 @@ function legend(viewer) {
   return node;
 }
 
+// Keep figure numbering in the UI. The packaged scenes use the original supplement labels.
+function sourceLabel(entry) {
+  if (entry.layers.includes('parts')) return 'Supplementary Fig. 10 · objects to parts';
+  const gallery = {'ScanNet': 13, 'ScanNet++': 14, 'S3DIS': 15}[entry.dataset];
+  const source = entry.source || '';
+  if (gallery && source.startsWith('Point queries')) return 'Point queries · Supplementary Fig. ' + gallery;
+  if (gallery && source.startsWith('Supplementary scene gallery')) {
+    return entry.dataset === 'ScanNet' ? 'Fig. 13 scene · 2 cm viewer' : 'Supplementary scene gallery · Fig. ' + gallery;
+  }
+  return source;
+}
+
 function note(viewer) {
   const m = viewer.layer.m, mode = viewer.mode, f = m.features;
   const fid = f.fidelity;
@@ -1095,6 +1107,10 @@ function note(viewer) {
     const q = viewer.query.live ? 'Cosine to the point you picked.' : m.queries[viewer.query.saved].label + ': full ' + f.native_dimensions + '-D cosine, as in the paper.';
     return q + ' ' + reduced;
   }
+  if (m.dataset === 'ScanNet' && m.grid_m === 0.02 && m.pca.protocol.startsWith('paper gallery')) {
+    if (mode === 'pca') return 'The viewer shows the first three principal components of all 2 cm cells with a shared color scale. Figure 13 uses 5 cm cells.';
+    if (mode === 'kmeans') return 'The viewer uses 2 cm cells for a subset of ScanNet200 objects. We fit spherical k-means on foreground cells with one cluster per retained object. We select the highest mean cosine across five runs and match colors after fitting. Figure 13 uses 5 cm cells.';
+  }
   if (mode === 'pca') return 'Feature PCA: ' + m.pca.protocol + '.';
   if (mode === 'kmeans') return m.kmeans.protocol;
   if (mode === 'mask3d' || mode === 'compare') {
@@ -1103,7 +1119,7 @@ function note(viewer) {
       '. Checkpoint ' + k.checkpoint + ' (sha256 ' + k.checkpoint_sha256.slice(0, 12) + '…). Display: ' + k.display + '. Colors: ' + k.colors + '. Vertex order verified against this scan.';
   }
   if (mode === 'agile3d') return m.agile3d.model + '. Recorded clicks from the ' + m.agile3d.simulator + '; ' + m.agile3d.replay + '.';
-  if (mode === 'parts') return m.parts.protocol + ' Left: Segment3D. Right: LOC3D. Same clicks on both.';
+  if (mode === 'parts') return 'Supplementary Fig. 10. We trained both AGILE3D heads on all 1,200 ScanNet training scenes with frozen backbones. Left: Segment3D (epoch 1,024). Right: LOC3D (epoch 1,100). The heads receive the same clicks. Each query clears the previous clicks.';
   if (mode === 'neighbor') return 'Left: input RGB. Right: ' + m.neighbor.score + '.';
   return '';
 }
@@ -1345,7 +1361,8 @@ class Explorer {
     for (const c of this.cards.querySelectorAll('.nx-card')) c.setAttribute('aria-pressed', String(c.dataset.scan === scan));
     this.revealScene();
     const e = this.entry(scan);
-    this.title.replaceChildren(el('strong', '', e.name), el('span', '', e.dataset + (e.source ? ' · ' + e.source : '')));
+    const source = sourceLabel(e);
+    this.title.replaceChildren(el('strong', '', e.name), el('span', '', e.dataset + (source ? ' · ' + source : '')));
     this.modeBar.replaceChildren();
     this.stepsBar.replaceChildren();
     this.legendSlot.replaceChildren();
